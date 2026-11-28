@@ -21,7 +21,9 @@ jobs:
       - name: collect
         run: |
           mkdir _site
-          for f in [0-9]*-*; do cp "$f" "_site/${f#*-}"; done
+          for f in [0-9]*-*; do case "$f" in *.zip) ;; *) cp "$f" "_site/${f#*-}";; esac; done
+          z=$(ls [0-9]*-*.zip 2>/dev/null | sort -n | tail -n 1)
+          if [ -n "$z" ]; then unzip -o "$z" -d _site; fi
           ls -la _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
