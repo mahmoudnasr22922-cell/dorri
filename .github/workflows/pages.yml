@@ -26,6 +26,8 @@ jobs:
           if [ -n "$z" ]; then unzip -o "$z" -d _site; fi
           ls -la _site
           if [ -d preview ]; then mkdir -p _site/preview; cp -r preview/. _site/preview/; fi
+          for f in pva/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/assets/${f#*-}"; done
+          for f in pv/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
