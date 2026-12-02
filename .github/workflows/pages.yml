@@ -35,6 +35,9 @@ jobs:
           cp -r _site/preview/. _site/
           for f in pva79/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/assets/${f#*-}"; done
           for f in pv79/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; done
+          for f in pva80/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/assets/${f#*-}"; done
+          for f in pv80/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; done
+          for f in dv80/[0-9]*-*; do [ -e "$f" ] && mkdir -p _site/preview/voices && cp "$f" "_site/preview/voices/${f#*-}"; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
