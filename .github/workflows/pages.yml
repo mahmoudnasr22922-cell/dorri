@@ -32,7 +32,6 @@ jobs:
           for f in pv77/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; done
           for f in pva78/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/assets/${f#*-}"; done
           for f in pv78/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; done
-          cp -r _site/preview/. _site/
           for f in pva79/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/assets/${f#*-}"; done
           for f in pv79/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; done
           for f in pva80/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/assets/${f#*-}"; done
@@ -54,6 +53,7 @@ jobs:
           for f in pv87/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; done
           for f in pva88/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/assets/${f#*-}"; done
           for f in pv88/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; done
+          cp -r _site/preview/. _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
