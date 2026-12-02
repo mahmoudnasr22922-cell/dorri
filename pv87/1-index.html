@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#2b160b" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<style>html,body{margin:0;background:#2b160b}#root:empty{min-height:100vh;background:radial-gradient(circle at 50% 38%,#5a3416 0%,#2b160b 62%,#1b0e06 100%)}</style>
+<title>دُرّي</title>
+<meta name="apple-mobile-web-app-title" content="دُرّي" />
+  <script type="module" crossorigin src="./assets/index-Zr87js.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Zr87css.css">
+<style>
+#dw{position:fixed;inset:0;z-index:2147483000;background:#2b160b;color:#f3dfa0;font-family:Cairo,"Noto Naskh Arabic",system-ui,sans-serif;display:flex;flex-direction:column;direction:rtl;touch-action:pan-y}
+#dw .sk{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:16px;background:none;border:0;color:#e1d6d1;font:700 15px inherit;font-family:inherit;padding:8px 12px;opacity:.85}
+#dw .sl{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px 28px 8px;text-align:center}
+#dw .sl.on{display:flex;animation:dwin .35s ease}
+@keyframes dwin{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+#dw svg{width:min(78vw,320px);height:auto;max-height:42vh;margin-bottom:22px}
+#dw h2{margin:0 0 10px;font-size:28px;font-weight:800;color:#f3dfa0}
+#dw p{margin:0;font-size:17px;line-height:1.8;color:#e1d6d1;max-width:320px}
+#dw .ft{padding:10px 24px calc(env(safe-area-inset-bottom,0px) + 22px);display:flex;flex-direction:column;align-items:center;gap:16px}
+#dw .dt{display:flex;gap:8px}#dw .dt i{width:9px;height:9px;border-radius:9px;background:#ffffff33;transition:.25s}#dw .dt i.on{width:26px;background:#f3dfa0}
+#dw .nx{width:100%;max-width:340px;border:0;border-radius:16px;background:#f3dfa0;color:#2b160b;font:800 18px inherit;font-family:inherit;padding:14px}
+</style>
+<script>
+(function(){
+try{var q=location.search.indexOf('welcome=1')>=0;if(!q&&localStorage.getItem('dorri.welcome.v1'))return;}catch(e){return}
+var K='dorri.welcome.v1';
+var B='#4a2614',G='#f3dfa0';
+var art=[
+'<svg viewBox="0 0 320 240"><circle cx="160" cy="150" r="62" fill="#f0b43a"/><g stroke="#f0b43a" stroke-width="6" stroke-linecap="round" opacity=".7"><path d="M160 52V30M92 78L78 62M228 78L242 62M60 128H36M260 128H284"/></g><path d="M0 170Q80 130 160 165T320 150V240H0Z" fill="#e2b872"/><path d="M0 200Q100 170 200 205T320 195V240H0Z" fill="#c48f4a"/></svg>',
+'<svg viewBox="0 0 320 240"><circle cx="160" cy="90" r="70" fill="#ffffff10"/><path d="M96 200V120Q96 78 160 70Q224 78 224 120V200Z" fill="#f3dfa0"/><path d="M126 200V150Q160 128 194 150V200Z" fill="#4a2614"/><rect x="60" y="80" width="22" height="120" fill="#e1c882"/><path d="M60 80L71 56L82 80Z" fill="#f3dfa0"/><rect x="238" y="80" width="22" height="120" fill="#e1c882"/><path d="M238 80L249 56L260 80Z" fill="#f3dfa0"/><path d="M168 52a18 18 0 1 0 8 28a14 14 0 1 1 -8 -28Z" fill="#f3dfa0" transform="translate(-12,-18)"/><rect x="30" y="200" width="260" height="8" rx="4" fill="#e1c882"/></svg>',
+'<svg viewBox="0 0 320 240"><circle cx="160" cy="70" r="40" fill="#f0b43a"/><g fill="#f3dfa0" stroke="#4a2614" stroke-width="3">'+(function(){var o='';for(var i=0;i<11;i++){var a=Math.PI*(0.1+i*0.08*1.0);var x=160+Math.cos(a*2+0.3)*0,y=0;}return ''})()+'</g><g stroke="#4a2614" stroke-width="3" fill="#f3dfa0">'+(function(){var o='';for(var i=0;i<12;i++){var t=i/11*Math.PI;var x=60+200*(i/11);var y=170-Math.sin(t)*70;o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="12"/>'}return o})()+'</g><path d="M160 190V225" stroke="#f3dfa0" stroke-width="5"/><ellipse cx="160" cy="235" rx="9" ry="14" fill="#f3dfa0" transform="translate(0,-8)"/></svg>',
+'<svg viewBox="0 0 320 240"><rect width="320" height="240" fill="none"/><circle cx="110" cy="150" r="58" fill="#d9703a"/><path d="M0 170H320V240H0Z" fill="#3a2036"/><path d="M0 188Q90 168 180 190T320 180V240H0Z" fill="#2b1830"/><path d="M236 50a30 30 0 1 0 14 54a24 24 0 1 1 -14 -54Z" fill="#f3dfa0"/><g fill="#f3dfa0"><circle cx="200" cy="40" r="3"/><circle cx="270" cy="120" r="3"/><circle cx="60" cy="50" r="3"/><circle cx="170" cy="100" r="2.5"/></g></svg>',
+'<svg viewBox="0 0 320 240"><path d="M150 40a64 64 0 1 0 50 112a52 52 0 1 1 -50 -112Z" fill="#f3dfa0"/><g fill="#f3dfa0"><path d="M246 60l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/><path d="M60 70l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/><circle cx="270" cy="150" r="3"/><circle cx="40" cy="140" r="3"/><circle cx="220" cy="30" r="2.5"/></g><rect x="40" y="190" width="240" height="18" rx="9" fill="#e1c882"/><rect x="40" y="182" width="90" height="14" rx="7" fill="#fff8e6"/></svg>'];
+var T=[['أذكار الصباح','ابدأ يومك بأذكار الصباح، مرتبة وسهلة القراءة.'],['الصلاة في وقتها','مواقيت الصلاة حسب مدينتك، وتنبيه الأذان على أندرويد.'],['أذكار على مدار اليوم','أذكار وأدعية في أقسام، وسبحة للعد.'],['أذكار المساء','اختم يومك بأذكار المساء.'],['قبل النوم','أذكار النوم والاستيقاظ، وبعدها ختمتك ومصحفك.']];
+var i=0,d=document.createElement('div');d.id='dw';
+var h='<button class="sk" type="button">تخطي</button>';
+for(var k=0;k<5;k++)h+='<div class="sl"><div>'+art[k]+'</div><h2>'+T[k][0]+'</h2><p>'+T[k][1]+'</p></div>';
+h+='<div class="ft"><div class="dt"><i></i><i></i><i></i><i></i><i></i></div><button class="nx" type="button"></button></div>';
+d.innerHTML=h;
+function show(n){i=n;var s=d.querySelectorAll('.sl'),t=d.querySelectorAll('.dt i');for(var k=0;k<5;k++){s[k].classList.toggle('on',k==n);t[k].classList.toggle('on',k==n)}d.querySelector('.nx').textContent=n==4?'ابدأ':'التالي';d.querySelector('.sk').style.visibility=n==4?'hidden':'visible'}
+function close(){try{localStorage.setItem(K,'1')}catch(e){}d.remove()}
+d.querySelector('.sk').onclick=close;
+d.querySelector('.nx').onclick=function(){i==4?close():show(i+1)};
+var x0=null;d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+d.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;if(dx>0&&i>0)show(i-1);else if(dx<0&&i<4)show(i+1)},{passive:true});
+function mount(){document.body.appendChild(d);show(0)}
+if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
+})();
+</script>
+</head>
+<body><div id="root"></div></body>
+</html>
