@@ -1,5 +1,4 @@
--e "$f" ] && cp "$f" "_site/preview/assets/${f#*-}"; done
-for f in pv81/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; donename: pages
+name: pages
 on:
   push:
     branches: [main]
