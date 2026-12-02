@@ -42,6 +42,8 @@ jobs:
           for f in pv81/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; done
           for f in pva82/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/assets/${f#*-}"; done
           for f in pv82/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; done
+          for f in pva83/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/assets/${f#*-}"; done
+          for f in pv83/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
