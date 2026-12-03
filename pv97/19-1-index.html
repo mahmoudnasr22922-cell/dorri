@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#2b160b" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<style>html,body{margin:0;background:#2b160b}#root:empty{min-height:100vh;background:radial-gradient(circle at 50% 38%,#5a3416 0%,#2b160b 62%,#1b0e06 100%)}</style>
+<title>دُرّي</title>
+<meta name="apple-mobile-web-app-title" content="دُرّي" />
+  <script type="module" crossorigin src="./assets/index-Zr96js.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Zr95css.css">
+<style>
+#dw{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;direction:rtl;touch-action:pan-y;font-family:Cairo,"Noto Naskh Arabic",system-ui,sans-serif;transition:background .3s}
+#dw .art{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
+#dw .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;opacity:0;transition:opacity .35s}
+#dw .art img.on{opacity:1}
+#dw .sk{position:absolute;top:calc(env(safe-area-inset-top,0px) + 6px);left:12px;z-index:2;border:0;border-radius:22px;background:rgba(232,226,238,.96);color:#2a2a35;font:800 15px inherit;font-family:inherit;padding:13px 22px;line-height:1}
+#dw .cd{background:var(--c);padding:6px 24px calc(env(safe-area-inset-bottom,0px) + 18px);margin-top:-1px}
+#dw .ic{width:46px;height:46px;border-radius:50%;background:var(--a2);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+#dw .ic svg{width:24px;height:24px}
+#dw h2{margin:0 0 8px;font-size:27px;font-weight:800;color:#1f2430;line-height:1.35}
+#dw p{margin:0;font-size:15.5px;line-height:1.7;color:#5f6470;min-height:52px}
+#dw .rw{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 14px;direction:ltr}
+#dw .rw b{font-size:15px;color:#4b4f5a}
+#dw .dt{display:flex;gap:7px;direction:rtl}#dw .dt i{width:9px;height:9px;border-radius:9px;background:#0000001c;transition:.25s}#dw .dt i.on{width:26px;background:var(--a)}
+#dw .nx{width:100%;border:0;border-radius:17px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;font:800 18px inherit;font-family:inherit;padding:15px;display:flex;align-items:center;justify-content:center;gap:12px}
+</style>
+<script>
+(function(){
+try{var q=location.search.indexOf('welcome=1')>=0;if(!q&&localStorage.getItem('dorri.welcome.v2'))return;}catch(e){return}
+var K='dorri.welcome.v2';
+var S=[
+{c:'#fbede0',a:'#e5894a',b:'#d97040',a2:'#fbe6d8',t:'ابدأ يومك بأذكار الصباح',p:'استيقظ على ذكر الله — أذكار الصباح تُحصّنك وتفتح يومك بالبركة.',i:'<path d="M12 4v2M5 12H3M21 12h-2M6.3 6.3l1.4 1.4M17.7 6.3l-1.4 1.4M8 17a4 4 0 1 1 8 0H8z"/>'},
+{c:'#eaf2e5',a:'#3f8f4a',b:'#2e7033',a2:'#d7e8d4',t:'حافظ على صلواتك في وقتها',p:'مواقيت دقيقة وتنبيهات الأذان تُبقيك على العهد مع كل صلاة.',i:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'},
+{c:'#e2f0f3',a:'#2f9b8c',b:'#24909d',a2:'#d2e8ec',t:'رافقك الذكر طوال نهارك',p:'سبّح واذكر الله أينما كنت، وتتبّع تقدّمك بسهولة وسلاسة.',i:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'},
+{c:'#f7e6df',a:'#c46a50',b:'#a0566f',a2:'#f2d9d0',t:'اختم نهارك بأذكار المساء',p:'مع غروب الشمس، يطمئن قلبك بأذكار المساء وحفظِها لك.',i:'<path d="M17 18a4 4 0 0 0 0-8 5 5 0 0 0-9.6-1A4.5 4.5 0 0 0 7 18h10z"/>'},
+{c:'#e6e8f5',a:'#4b54a1',b:'#5e4a9f',a2:'#d8dbf0',t:'نَم على ذكرٍ ورضا',p:'يومٌ كامل من الذكر والعبادة — ابدأ رحلتك الآن مع دُرّي.',i:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'}];
+var i=0,d=document.createElement('div');d.id='dw';
+var h='<div class="art"><button class="sk" type="button">تخطّي</button>';
+for(var k=0;k<5;k++)h+='<img alt="" src="./assets/wel'+(k+1)+'.jpg">';
+h+='</div><div class="cd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></div><h2></h2><p></p><div class="rw"><b></b><div class="dt"><i></i><i></i><i></i><i></i><i></i></div></div><button class="nx" type="button"><span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>';
+d.innerHTML=h;
+function q1(s){return d.querySelector(s)}
+function show(n){i=n;var s=S[n],im=d.querySelectorAll('img'),t=d.querySelectorAll('.dt i');
+d.style.setProperty('--c',s.c);d.style.setProperty('--a',s.a);d.style.setProperty('--b',s.b);d.style.setProperty('--a2',s.a2);d.style.background=s.c;
+for(var k=0;k<5;k++){im[k].classList.toggle('on',k==n);t[k].classList.toggle('on',k==n)}
+q1('.ic svg').innerHTML=s.i;q1('.ic svg').setAttribute('stroke',s.a);q1('h2').textContent=s.t;q1('p').textContent=s.p;q1('.rw b').textContent=(n+1)+'/5';
+q1('.nx span').textContent=n==4?'ابدأ الآن':'التالي';q1('.sk').style.visibility=n==4?'hidden':'visible'}
+function close(){try{localStorage.setItem(K,'1')}catch(e){}d.remove()}
+q1('.sk').onclick=close;q1('.nx').onclick=function(){i==4?close():show(i+1)};
+var x0=null;d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+d.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;if(dx>0&&i>0)show(i-1);else if(dx<0&&i<4)show(i+1)},{passive:true});
+function mount(){document.body.appendChild(d);show(0)}
+if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
+})();
+</script>
+</head>
+<body><div id="root"></div><style>
+#stb{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:2147482000;border:0;border-radius:24px;background:#3b2a16;color:#fff;font:800 15px Cairo,system-ui,sans-serif;padding:12px 18px;box-shadow:0 3px 10px #0004;direction:rtl}
+#sto{position:fixed;inset:0;z-index:2147483100;background:#faf3e3;direction:rtl;font-family:Cairo,"Noto Naskh Arabic",system-ui,sans-serif;display:none;flex-direction:column;overflow:auto}
+#sto.on{display:flex}
+#sto .hd{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:#3b2a16;color:#fff;font-weight:800;font-size:18px}
+#sto .hd button{border:0;background:#fff2;color:#fff;border-radius:18px;padding:8px 14px;font:700 14px inherit;font-family:inherit}
+#sto .ls{padding:14px;display:grid;gap:12px}
+#sto .ls button{display:flex;align-items:center;gap:12px;border:1px solid #d9c9a3;background:#fff;border-radius:16px;padding:10px;text-align:right;font:inherit;color:#2a2012}
+#sto .ls img{width:84px;height:84px;object-fit:cover;border-radius:12px}
+#sto .ls b{display:block;font-size:17px}#sto .ls span{font-size:13px;color:#7a6a4a}
+#sto .vw{display:none;flex-direction:column;flex:1}
+#sto .vw img{width:100%;display:block}
+#sto .nv{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:10px}
+#sto .nv button{border:0;border-radius:20px;background:#3b2a16;color:#fff;padding:11px 20px;font:800 15px inherit;font-family:inherit}
+#sto .nv button:disabled{opacity:.35}
+#sto .nr{display:none;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px 0}
+#sto .nr button{border:0;border-radius:20px;background:#7a3a1e;color:#fff;padding:11px 18px;font:800 15px inherit;font-family:inherit}
+#sto .nr button:disabled{opacity:.4}
+#sto .nr label{font-size:14px;color:#5a4a2a;display:flex;align-items:center;gap:6px}
+#sto .src{margin:4px 16px 24px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #d9c9a3;font-size:14px;color:#5a4a2a;line-height:1.7}
+.amal-mdv.hv{fill:var(--mdp,#fff)!important;stroke:none}
+body.md-night .amal-mdv.hv{fill:#111!important}
+.amal-mdtabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.amal-mdtabs button{border:0;border-radius:10px;padding:8px 12px;background:rgba(127,127,127,.16);color:inherit;font:inherit;font-size:.9rem}
+.amal-mdtabs button.on{background:#2b160b;color:#fff}
+.amal-mdlist{max-height:44vh;overflow:auto}
+.amal-mdlist button{display:block;width:100%;text-align:right;border:0;border-bottom:1px solid rgba(127,127,127,.25);background:transparent;color:inherit;font:inherit;padding:9px 4px}
+.amal-mdlist small{display:block;opacity:.7;font-size:.8rem}
+.amal-mdlist .q{font-family:"Scheherazade New",serif;font-size:1.1rem;line-height:1.9}
+.amal-mdjuz{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.amal-mdjuz button{border:0;border-radius:10px;padding:10px 0;background:rgba(127,127,127,.16);color:inherit;font:inherit}
+</style>
+<script>
+(function(){
+var ST=[{t:"الرجل الذي سقى كلبًا",p:"dog",n:6,s:"المصدر: صحيح البخاري (6009) وصحيح مسلم (2244)"},
+{t:"أصحاب الغار",p:"cave",n:7,s:"المصدر: صحيح البخاري (2272) وصحيح مسلم (2743)"},
+{t:"أبو بكر الصدّيق رضي الله عنه",p:"abu",n:3,s:"المصدر: صحيح البخاري (4663) وصحيح مسلم (2381)"},
+{t:"قصة سيدنا يونس",p:"yv",n:8,s:"المصدر: القرآن الكريم، الصافات 139–148 والأنبياء 87–88 (الآيات بنصها داخل ﴿ ﴾، والشرح منفصل تحتها)"}];
+function img(i,k){return 'assets/st-'+ST[i].p+k+'.jpg'}
+var b=document.createElement('button');b.id='stb';b.textContent='قصص';
+var o=document.createElement('div');o.id='sto';
+o.innerHTML='<div class="hd"><span id="stt">قصص</span><button id="stx">إغلاق</button></div><div class="ls" id="stl"></div><div class="vw" id="stv"><div id="sti"></div><div class="nr" id="str"><button id="sta">استمع للمشهد</button><label><input type="checkbox" id="stg">تشغيل تلقائي للمشاهد</label></div><div class="nv"><button id="stn">التالي</button><span id="stc"></span><button id="stp">السابق</button></div><div class="src" id="sts"></div></div>';
+function mount(){document.body.appendChild(o);window.__dorriStories=function(){o.classList.add('on');list()};
+var l=o.querySelector('#stl');ST.forEach(function(s,i){var e=document.createElement('button');e.innerHTML='<img alt="" src="'+img(i,1)+'"><div><b>'+s.t+'</b><span>'+s.n+' مشاهد</span></div>';e.onclick=function(){open(i)};l.appendChild(e)});
+b.onclick=function(){o.classList.add('on');list()};
+o.querySelector('#stx').onclick=function(){stopA();if(cur>=0)list();else o.classList.remove('on')};
+o.querySelector('#stn').onclick=function(){stopA();go(1)};o.querySelector('#stp').onclick=function(){stopA();go(-1)};
+o.querySelector('#sta').onclick=function(){if(playing)stopA();else playA()};var g=o.querySelector('#stg');g.checked=auto;g.onchange=function(){auto=g.checked;try{localStorage.setItem('dorri.st.auto',auto?'1':'0')}catch(e){}};}
+var cur=-1,k=1,NAR={dog:5,cave:7,abu:3,yv:8},AU=null,playing=false,NB={},NU={},auto=false;try{auto=localStorage.getItem('dorri.st.auto')==='1'}catch(e){}
+function nsrc(kk){return 'assets/nar-'+ST[cur].p+(kk||k)+'.mp3'}
+function has(kk){return (NAR[ST[cur].p]||0)>=(kk||k)}
+function prep(u){if(NB[u])return;NB[u]=(async function(){try{var c=await caches.open('dorri-nar'),m=await c.match(u);if(!m){var r=await fetch(u);if(!r.ok)throw 0;try{await c.put(u,r.clone())}catch(e){}m=r}var bl=await m.blob();NU[u]=URL.createObjectURL(bl);return NU[u]}catch(e){delete NB[u];return null}})()}
+function narUi(){var row=o.querySelector('#str'),any=(NAR[ST[cur].p]||0)>0;row.style.display=any?'flex':'none';var bt=o.querySelector('#sta');bt.disabled=!has();bt.textContent=playing?'إيقاف':(has()?'استمع للمشهد':'بدون صوت لهذا المشهد');if(has()){prep(nsrc());if(has(k+1))prep(nsrc(k+1))}}
+function stopA(){if(AU){try{AU.pause()}catch(e){}}playing=false;if(cur>=0)narUi()}
+function playA(){if(cur<0||!has())return;var u=nsrc();if(!AU){AU=new Audio();AU.onended=function(){playing=false;var s=ST[cur];if(auto&&cur>=0&&k<s.n&&has(k+1)){go(1);playA()}else narUi()};AU.onerror=function(){playing=false;if(cur>=0)narUi()}}
+AU.src=NU[u]||u;playing=true;narUi();var pr=AU.play();if(pr&&pr.catch)pr.catch(function(){playing=false;narUi()})}
+function list(){stopA();cur=-1;o.querySelector('#stl').style.display='grid';o.querySelector('#stv').style.display='none';o.querySelector('#stt').textContent='قصص';o.querySelector('#stx').textContent='إغلاق';o.scrollTop=0}
+function open(i){cur=i;k=1;o.querySelector('#stl').style.display='none';o.querySelector('#stv').style.display='flex';o.querySelector('#stt').textContent=ST[i].t;o.querySelector('#stx').textContent='القصص';show()}
+function show(){var s=ST[cur];o.querySelector('#sti').innerHTML='<img alt="" src="'+img(cur,k)+'">';o.querySelector('#stc').textContent=k+' / '+s.n;o.querySelector('#stp').disabled=k<=1;o.querySelector('#stn').disabled=k>=s.n;o.querySelector('#sts').textContent=s.s;o.scrollTop=0;narUi()}
+function go(d){var s=ST[cur];k=Math.min(s.n,Math.max(1,k+d));show()}
+if(document.body)mount();else addEventListener('DOMContentLoaded',mount);
+})();
+</script>
+<style>
+body.md-shopen #mdt,body.md-shopen #mds,body.md-shopen #mdp{display:none!important}
+.amal-mdn.amal-mdsel{padding-bottom:0!important}
+.amal-mdpop{position:fixed;font-family:Cairo,system-ui,sans-serif}
+.amal-mdsh .amal-mdrp{max-height:28vh}
+.amal-mdrp{max-height:30vh;overflow:auto;border-top:1px solid #0002;padding-top:6px}
+.amal-mdrp .amal-mrow{display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:0;border-bottom:1px solid #0001;padding:8px 4px;font:inherit;color:#201916;text-align:right}
+.amal-mdrp .amal-mrow.on{font-weight:800}
+.amal-mdrp input{width:100%;box-sizing:border-box;padding:8px;border-radius:10px;border:1px solid #0003;margin-bottom:4px;font:inherit}
+html,body{overscroll-behavior-x:none}
+body.md-on .amal-top,body.md-on .amal-nav,body.md-on .amal-credit{display:none!important}
+body.md-on .amal-shell{max-width:none!important;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);box-sizing:border-box}
+body.md-on .amal-main{padding-bottom:0}
+body.md-on .amal-mdn{padding:4px 0 env(safe-area-inset-bottom,0px)!important;min-height:calc(var(--appH,100dvh) - env(safe-area-inset-top,0px))}
+body.md-on .amal-qhead{padding:0 10px}
+body.md-on .amal-mdbar{margin:4px 8px}
+body.md-on .amal-mdview{border-radius:0;background:#fff}
+body.md-on .amal-mdview:not(.zoom) .amal-mdw{width:100%}
+body.md-hide .amal-qhead,body.md-hide .amal-mdbar,body.md-hide .amal-mdjump{display:none!important}
+body.md-hide .amal-mdn{padding-top:0!important}
+body.md-on .amal-mdn>.amal-note{display:none}
+body.md-on .amal-scroll{background:#fff}
+body.md-hide .amal-mdn{display:flex;flex-direction:column;justify-content:center}
+#mdt{display:none;position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);right:12px;z-index:2147482000;width:40px;height:40px;border-radius:20px;border:0;background:rgba(43,22,11,.72);color:#fff;font:700 18px system-ui;line-height:40px;padding:0}
+body.md-on #mdt{display:block}
+body.md-on #stb{display:none!important}
+@media (orientation:landscape) and (max-height:620px){
+ body.md-on .amal-mdbar button{min-height:38px}
+}
+</style>
+<script>
+(function(){
+var K='dorri.md.hide',b=document.body;
+function sync(){var on=!!document.querySelector('.amal-mdview');b.classList.toggle('md-on',on);
+ b.classList.toggle('md-hide',on&&localStorage.getItem(K)!=='0');}
+var t=document.createElement('button');t.id='mdt';t.setAttribute('aria-label','إظهار أو إخفاء أزرار المصحف');t.textContent='☰';
+t.onclick=function(e){e.stopPropagation();var h=!b.classList.contains('md-hide');localStorage.setItem(K,h?'1':'0');sync()};
+b.appendChild(t);
+document.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('.amal-mdview');if(!v||e.target.tagName==='path'||e.target.closest('button,input'))return;
+ var h=!b.classList.contains('md-hide');localStorage.setItem(K,h?'1':'0');sync()},false);
+new MutationObserver(sync).observe(b,{childList:true,subtree:true});sync();
+})();
+</script>
+<script>
+(function(){
+var sx=0,sy=0,edge=0,E=24;
+function vis(e){return e&&(e.offsetParent!==null||getComputedStyle(e).position==='fixed')}
+function back(){
+ var o=document.getElementById('sto');
+ if(o&&o.classList.contains('on')){document.getElementById('stx').click();return}
+ var pb=document.querySelector('.amal-popback');if(pb){pb.click();return}var sh=document.querySelector('.amal-mdsh button[aria-label="إغلاق"]');if(sh){sh.click();return}
+ var bs=document.querySelectorAll('.amal-back,.amal-hcb,button[aria-label="رجوع"]');
+ for(var i=0;i<bs.length;i++){bs[i].click();return}
+}
+document.addEventListener('touchstart',function(e){
+ if(document.getElementById('dw'))return;
+ var t=e.touches[0];edge=0;
+ if(e.touches.length===1&&(t.clientX<=E||t.clientX>=innerWidth-E)){edge=t.clientX<=E?1:-1;sx=t.clientX;sy=t.clientY;e.stopPropagation()}
+},true);
+document.addEventListener('touchend',function(e){
+ if(!edge)return;var t=e.changedTouches[0],dx=(t.clientX-sx)*edge,dy=Math.abs(t.clientY-sy),d=edge;edge=0;
+ e.stopPropagation();
+ if(dx>=70&&dy<70&&dx>1.5*dy)back();
+},true);
+document.addEventListener('touchmove',function(e){if(edge&&e.cancelable)e.preventDefault()},{capture:true,passive:false});
+document.addEventListener('touchcancel',function(){edge=0},true);
+window.__dorriBack=back;
+})();
+</script>
+<style>
+body.md-on .amal-mdview{background:var(--mdp,#fff)!important}
+body.md-on .amal-scroll{background:var(--mdp,#fff)!important}
+body.md-on .amal-mdw img{mix-blend-mode:multiply;filter:brightness(var(--mdb,1))}
+body.md-night .amal-mdw img{mix-blend-mode:normal;filter:invert(1) hue-rotate(180deg) brightness(var(--mdb,1))}
+body.md-night.md-on .amal-mdview,body.md-night.md-on .amal-scroll{background:#111!important}
+#mds{display:none;position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);right:60px;z-index:2147482000;width:40px;height:40px;border-radius:20px;border:0;background:rgba(43,22,11,.72);color:#fff;font:800 15px Cairo,system-ui,sans-serif;padding:0}
+body.md-on #mds{display:block}
+#mdp{display:none;position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 62px);z-index:2147482100;width:min(300px,calc(100vw - 24px));background:#fffaf0;color:#201916;border-radius:16px;box-shadow:0 6px 24px #0006;padding:12px 14px;direction:rtl;font-family:Cairo,system-ui,sans-serif}
+#mdp.on{display:block}
+#mdp b{display:block;margin:8px 0 6px;font-size:14px}
+#mdp .sw{display:flex;gap:8px;flex-wrap:wrap}
+#mdp .sw button{width:34px;height:34px;border-radius:50%;border:2px solid #0003}
+#mdp .sw button.on{border-color:#2b160b;box-shadow:0 0 0 2px #fff,0 0 0 4px #2b160b}
+#mdp .nt{width:100%;border:0;border-radius:12px;padding:10px;font:inherit;background:#e9dfc6;color:#201916;min-height:44px}
+#mdp .nt.on{background:#2b160b;color:#fff}
+#mdp input[type=range]{width:100%}
+#mdp small{display:block;margin-top:8px;opacity:.7;font-size:12px;line-height:1.6}
+</style>
+<script>
+(function(){
+var SK='amal.mset.v1',BK='dorri.md.bright',b=document.body;
+var P=[['cream','كريمي','#fffaf0'],['white','أبيض','#ffffff'],['sepia','سيبيا','#f1e3c6'],['mint','أخضر هادئ','#f0ebe8'],['rose','وردي هادئ','#f8e9e4'],['sky','أزرق هادئ','#e5eff7']];
+function rd(){try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(e){return null}}
+function wr(o){try{var c=rd()||{};for(var k in o)c[k]=o[k];localStorage.setItem(SK,JSON.stringify(c))}catch(e){}}
+function apply(){var c=rd(),night=!!(c&&c.night),pc='#ffffff';
+ if(c&&c.paper&&!night){for(var i=0;i<P.length;i++)if(P[i][0]===c.paper)pc=P[i][2]}
+ var br=parseFloat(localStorage.getItem(BK));if(!(br>=.5&&br<=1))br=1;
+ b.classList.toggle('md-night',night);b.style.setProperty('--mdp',pc);b.style.setProperty('--mdb',br);return {c:c,night:night,br:br}}
+var s=document.createElement('button');s.id='mds';s.textContent='Aa';s.setAttribute('aria-label','إعدادات عرض المصحف');
+var p=document.createElement('div');p.id='mdp';
+p.innerHTML='<button class="nt" id="mdn">الوضع الليلي</button><b>لون الورقة</b><div class="sw" id="mdw"></div><b>السطوع</b><input type="range" id="mdb" min="50" max="100" step="5" aria-label="السطوع"><button class="nt" id="mdf" style="margin-top:10px">ملء العرض: إخفاء الهوامش البيضاء</button><button class="nt" id="mda" style="margin-top:10px">عن المصحف</button><div id="mdabout" style="display:none;margin-top:8px;font-size:13px;line-height:1.8">مصحف المدينة النبوية، برواية حفص (طبعة ١٤٤١هـ)، من النسخة الرقمية الرسمية لمجمع الملك فهد لطباعة المصحف الشريف، محوَّلة إلى صور للجوال دون أي تغيير في النص. اضغط على أي آية لتحديدها وتعليم «وقفت هنا» وعرض التفسير. <a href="https://qurancomplex.gov.sa/mushaf-printing" target="_blank" rel="noopener" style="color:#7a3a1e">qurancomplex.gov.sa/mushaf-printing</a>. باقي الحقوق والتراخيص: الإعدادات، ثم «حقوق وتراخيص».</div><small>الصفحة تُعرض كاملة في شاشة واحدة بدون تمرير: يكبّر العرض فقط حتى يلمس إطار الصفحة الشاشة، والمتبقي بلون الورقة، ولا يقصّ أو يغيّر ملف صفحة المصحف. </small><small>هذه الإعدادات تغيّر شكل العرض فقط، ولا تغيّر صفحة المصحف. حجم الخط والتفسير بين الأسطر لا يعملان على صور الصفحات.</small>';
+b.appendChild(s);b.appendChild(p);
+function ui(){var a=apply();p.querySelector('#mdn').classList.toggle('on',a.night);
+ var w=p.querySelector('#mdw');w.innerHTML='';P.forEach(function(x){var e=document.createElement('button');e.style.background=x[2];e.setAttribute('aria-label',x[1]);var cur=(a.c&&a.c.paper)||'';if(!a.night&&cur===x[0])e.className='on';e.onclick=function(){wr({paper:x[0],night:false});ui()};w.appendChild(e)});
+ p.querySelector('#mdb').value=Math.round(a.br*100)}
+s.onclick=function(e){e.stopPropagation();p.classList.toggle('on');ui()};
+p.onclick=function(e){e.stopPropagation()};
+p.querySelector('#mdn').onclick=function(){var a=apply();wr({night:!a.night});ui()};
+
+var FK='dorri.md.fill',cache={};
+function bbox(img){var k=img.src;if(cache[k])return cache[k];
+ var c=document.createElement('canvas'),w=190,h=Math.round(190*img.naturalHeight/img.naturalWidth);c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+ var d=x.getImageData(0,0,w,h).data,x0=w,x1=0,y0=h,y1=0;
+ for(var y=0;y<h;y++)for(var i=0;i<w;i++){var o=(y*w+i)*4;if(d[o]<235||d[o+1]<235||d[o+2]<235){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
+ if(x1<=x0||y1<=y0)return null;return cache[k]={a:Math.max(0,x0-1)/w,b:Math.min(w,x1+2)/w,c:Math.max(0,y0-1)/h,d:Math.min(h,y1+2)/h}}
+var LK='dorri.md.land';
+function reset(v,m){if(m.dataset.mdf){m.style.width='';m.style.transform='';m.style.position='';m.style.left='';m.style.top='';v.style.overflow='';v.style.height='';v.style.position='';v.style.direction='';delete m.dataset.mdf}}
+function fit(){var so=!!document.querySelector('.amal-mdsh');if(so!==b.classList.contains('md-shopen'))b.classList.toggle('md-shopen',so);var v=document.querySelector('.amal-mdview');
+ if(!v)return;var m=v.querySelector('.amal-mdw'),img=v.querySelector('img');if(!m)return;
+ var land=innerWidth>innerHeight,mode=localStorage.getItem(LK)||'width';
+ var f=img&&img.complete&&img.naturalWidth>0&&!v.classList.contains('zoom')&&!(land&&mode==='width');
+ if(!f){reset(v,m);return}
+ var bb;try{bb=bbox(img)}catch(e){bb=null}if(!bb){reset(v,m);return}
+ var cs=getComputedStyle(v.parentNode),sb=parseFloat(cs.paddingBottom)||0,r=v.getBoundingClientRect();
+ var Vw=v.parentNode.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0),Vh=Math.floor(innerHeight-r.top-sb-2);
+ if(Vw<50||Vh<50)return;
+ var asp=img.naturalHeight/img.naturalWidth,D=Math.min(Vw/(bb.b-bb.a),Vh/(asp*(bb.d-bb.c)));
+ var L=Vw/2-D*(bb.a+bb.b)/2,T=Vh/2-D*asp*(bb.c+bb.d)/2;
+ v.style.direction='ltr';v.style.position='relative';v.style.overflow='hidden';v.style.height=Vh+'px';
+ m.style.position='absolute';m.style.width=D+'px';m.style.left=L+'px';m.style.top=T+'px';m.style.transform='none';m.dataset.mdf='1';
+ if(!window.__mdRe)setTimeout(function(){var r2=v.getBoundingClientRect();if(Math.abs(r2.top-r.top)>2){window.__mdRe=1;fit();window.__mdRe=0}},30);
+ window.__mdFit={top:r.top,sb:sb,Vw:Vw,Vh:Vh,D:D,framedW:D*(bb.b-bb.a),framedH:D*asp*(bb.d-bb.c),bb:bb}}
+document.addEventListener('load',function(e){if(e.target&&e.target.tagName==='IMG')fit()},true);
+new MutationObserver(fit).observe(b,{childList:true,subtree:true});
+p.querySelector('#mdf').onclick=function(){localStorage.setItem(LK,(localStorage.getItem(LK)||'width')==='fit'?'width':'fit');this.textContent=lt();fit()};
+function lt(){return (localStorage.getItem(LK)||'width')==='fit'?'عند الأفقي: صفحة كاملة بدون تمرير (أصغر)':'عند الأفقي: ملء العرض مع تمرير'}
+p.querySelector('#mdf').textContent=lt();
+window.addEventListener('resize',function(){setTimeout(fit,60)});window.addEventListener('orientationchange',function(){setTimeout(fit,300)});
+new MutationObserver(function(){fit()}).observe(b,{attributes:true,attributeFilter:['class']});
+p.querySelector('#mda').onclick=function(){var d=p.querySelector('#mdabout');d.style.display=d.style.display==='none'?'block':'none'};
+p.querySelector('#mdb').oninput=function(){localStorage.setItem(BK,String(this.value/100));apply()};
+document.addEventListener('click',function(e){if(p.classList.contains('on')&&!e.target.closest('#mdp,#mds'))p.classList.remove('on')},true);
+new MutationObserver(function(){if(!b.classList.contains('md-on'))p.classList.remove('on')}).observe(b,{attributes:true,attributeFilter:['class']});
+apply();
+})();
+</script>
+<script>
+(function(){
+if(!(window.DorriNative&&typeof DorriNative.speechStart==='function'))return;
+function SR(){this.lang='ar-SA';this.continuous=false;this.interimResults=false;this.onresult=null;this.onerror=null;this.onend=null;this.onstart=null}
+SR.prototype.start=function(){window.__dsr=this;try{DorriNative.speechStart(this.lang||'ar-SA')}catch(e){var s=this;setTimeout(function(){s.onerror&&s.onerror({error:'service-not-allowed'});s.onend&&s.onend()},0)}};
+SR.prototype.stop=function(){try{DorriNative.speechStop()}catch(e){}};SR.prototype.abort=SR.prototype.stop;
+window.SpeechRecognition=SR;window.webkitSpeechRecognition=SR;
+window.__dsrEv=function(t,v){var r=window.__dsr;if(!r)return;
+ if(t==='start'){r.onstart&&r.onstart({})}
+ else if(t==='result'){r.onresult&&r.onresult({results:[[{transcript:v,confidence:1}]],resultIndex:0})}
+ else if(t==='error'){r.onerror&&r.onerror({error:v})}
+ else if(t==='end'){r.onend&&r.onend({})}};
+})();
+</script>
+<style>
+#mdtop{display:none;position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:24px;z-index:2147481900;background:transparent;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+#mdtop:after{content:"";position:absolute;left:50%;top:6px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(59,42,22,.55)}
+body.md-on #mdtop{display:block}
+body.md-shopen #mdtop{display:none!important}
+</style>
+<script>
+(function(){var t=document.createElement('button');t.id='mdtop';t.setAttribute('aria-label','إظهار أو إخفاء شريط إعدادات المصحف');
+t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');if(m)m.click()};document.body.appendChild(t)})();
+</script>
+</body>
+</html>
