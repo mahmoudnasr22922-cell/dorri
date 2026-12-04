@@ -65,7 +65,6 @@ jobs:
           for f in pv94/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; done
           for f in pva95/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/assets/${f#*-}"; done
           for f in pv95/[0-9]*-*; do [ -e "$f" ] && cp "$f" "_site/preview/${f#*-}"; done
-          cp -r _site/preview/. _site/
           for f in pva96/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/assets/${n#*-}"; done
           for f in pv96/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/${n#*-}"; done
           for f in pva97/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/assets/${n#*-}"; done
@@ -80,6 +79,9 @@ jobs:
           for f in pv102/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/${n#*-}"; done
           for f in pva103/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/assets/${n#*-}"; done
           for f in pv103/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/${n#*-}"; done
+          for f in pva107/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/assets/${n#*-}"; done
+          for f in pv107/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/${n#*-}"; done
+          cp -r _site/preview/. _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
