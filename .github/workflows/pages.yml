@@ -87,6 +87,8 @@ jobs:
           for f in pv108/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/${n#*-}"; done
           for f in pvc109/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/assets/${n#*-}"; done
           for f in pv109/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/${n#*-}"; done
+          for f in pvd110/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/assets/${n#*-}"; done
+          for f in pv110/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/${n#*-}"; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
