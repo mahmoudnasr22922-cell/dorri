@@ -379,6 +379,12 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     '.sb-card b{font-size:15px;color:#4a2614}',
     '.sb-card small{font-size:11.5px;color:#6b7d75}',
     '.sb-body{font-size:15px;line-height:2}',
+    '.rd-card{position:relative;text-align:start;background:#fff;border:1px solid #ecdfc6;border-radius:14px;padding:12px 14px;font-family:inherit;display:flex;flex-direction:column;gap:3px;cursor:pointer}',
+    '.rd-card b{font-size:15px;color:#4a2614}',
+    '.rd-card small{font-size:11.5px;color:#6b7d75}',
+    '.rd-card i{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:11px;color:#8a6a2a;background:#f6ecd8;border-radius:999px;padding:3px 10px}',
+    '.rd-card.on{border-color:#2f6f55;background:#f2f8f4}',
+    '.rd-card.on i{background:#2f6f55;color:#fff}',
     '.ch-body{font-size:15.5px;line-height:2;color:#2d221c;white-space:pre-wrap}',
     '.ch-src{margin:14px 0 0;font-size:11.5px;color:#8a6a2a;border-top:1px solid #efe5c6;padding-top:10px}',
     '.nt-box{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 0 18px}',
@@ -699,7 +705,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       + '<button type="button" class="lib-card" data-go="nights"><i>ليل</i><b>فرسان الليل</b><small>قيام الليل، ليلة بليلة</small></button>'
       + '<button type="button" class="lib-card" data-go="sahaba"><i>صحب</i><b>الصحابة وآل البيت</b><small class="lib-sub-sahaba">بطاقات بمصادرها</small></button>'
       + '<button type="button" class="lib-card soon" data-go="pod"><i>صوت</i><b>بودكاست</b><small>قريبًا، بعد التحقق من المصادر</small></button>'
-      + '<button type="button" class="lib-card soon" data-go="radio"><i>بث</i><b>إذاعة القرآن</b><small>قريبًا، بعد التحقق من شروط البث</small></button>'
+      + '<button type="button" class="lib-card" data-go="radio"><i>بث</i><b>إذاعة القرآن</b><small class="lib-sub-radio">بث مباشر للقرّاء</small></button>'
       + '</div>'
     );
     back.querySelector('.tad-x').onclick = closeSheet;
@@ -709,6 +715,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
         if(go === 'seerah') openSeerah();
         else if(go === 'nights') openNights();
         else if(go === 'sahaba') openSahabaHome();
+        else if(go === 'radio') openRadio();
       };
     });
     fetch('./assets/seerah.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
@@ -718,6 +725,42 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
         if(sub) sub.textContent = num(d.chapters.length) + ' فصلًا، كل فصل بمصدره';
       }
     }).catch(function(){});
+  }
+  var RADIO = null, radioAudio = null, radioCur = -1;
+  function stopRadio(){ if(radioAudio){ try{ radioAudio.pause(); }catch(e){} } radioCur = -1; }
+  function playRadio(i, repaint){
+    if(!radioAudio){ radioAudio = new Audio(); radioAudio.preload = 'none'; }
+    if(radioCur === i){ stopRadio(); if(repaint) repaint(); return; }
+    radioCur = i;
+    radioAudio.src = RADIO.stations[i].url;
+    var p = radioAudio.play();
+    if(p && p.catch) p.catch(function(){ toast('البث ما اشتغلش، جرّب محطة تانية'); radioCur = -1; if(repaint) repaint(); });
+    if(repaint) repaint();
+  }
+  function openRadio(){
+    var back = libSheet(
+      '<div class="tad-head"><div><b>إذاعة القرآن</b><small class="rd2"></small></div>'
+      + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
+      + '<div class="lib-list rd-list"></div>'
+      + '<p class="tad-foot">البث المباشر من mp3quran.net. المحطات اللي ما بتبثّش في اللحظة دي بتظهر رسالة بدل التشغيل.</p>'
+    );
+    back.querySelector('.tad-x').onclick = function(){ stopRadio(); closeSheet(); };
+    var list = back.querySelector('.rd-list');
+    function paint(){
+      if(!RADIO){ list.innerHTML = '<p class="nt-note">قائمة الإذاعة لسه ما وصلتش</p>'; return; }
+      list.innerHTML = RADIO.stations.map(function(st, i){
+        return '<button type="button" class="rd-card' + (i === radioCur ? ' on' : '') + '" data-i="' + i + '">'
+          + '<b>' + st.name + '</b><small>' + (st.cat || '') + '</small>'
+          + '<i>' + (i === radioCur ? 'بيشتغل الآن' : 'تشغيل') + '</i></button>';
+      }).join('');
+      list.querySelectorAll('.rd-card').forEach(function(b){
+        b.onclick = function(){ playRadio(+b.getAttribute('data-i'), paint); };
+      });
+      var rd2 = back.querySelector('.rd2');
+      if(rd2) rd2.textContent = num(RADIO.stations.length) + ' محطة';
+    }
+    if(RADIO) paint();
+    else fetch('./assets/radio.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.stations) RADIO = d; paint(); }).catch(function(){ paint(); });
   }
   var SAHABA = null;
   function openSahabaHome(){
