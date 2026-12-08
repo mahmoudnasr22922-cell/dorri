@@ -1,0 +1,46 @@
+{
+ "v": 1,
+ "src": "البث من mp3quran.net — قائمة الإذاعة (API v4)",
+ "stations": [
+  {
+   "name": "آيات السكينة",
+   "url": "https://backup.qurango.net/radio/sakeenah",
+   "cat": "الرقية الشرعية"
+  },
+  {
+   "name": "أحمد العجمي",
+   "url": "https://backup.qurango.net/radio/ahmad_alajmy",
+   "cat": "القراء"
+  },
+  {
+   "name": "أحمد الحواشي",
+   "url": "https://backup.qurango.net/radio/ahmad_alhawashi",
+   "cat": "القراء"
+  },
+  {
+   "name": "أحمد الطرابلسي",
+   "url": "https://backup.qurango.net/radio/ahmed_altrabulsi",
+   "cat": "القراء"
+  },
+  {
+   "name": "أحمد خليل شاهين",
+   "url": "https://backup.qurango.net/radio/ahmad_shaheen",
+   "cat": "القراء"
+  },
+  {
+   "name": "أحمد ديبان",
+   "url": "https://backup.qurango.net/radio/ahmad_deban",
+   "cat": "القراء"
+  },
+  {
+   "name": "أحمد صابر",
+   "url": "https://backup.qurango.net/radio/ahmad_saber",
+   "cat": "القراء"
+  },
+  {
+   "name": "إبراهيم الأخضر",
+   "url": "https://backup.qurango.net/radio/ibrahim_alakdar",
+   "cat": "القراء"
+  }
+ ]
+}
