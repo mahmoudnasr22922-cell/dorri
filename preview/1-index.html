@@ -379,10 +379,11 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     '.sb-card b{font-size:15px;color:#4a2614}',
     '.sb-card small{font-size:11.5px;color:#6b7d75}',
     '.sb-body{font-size:15px;line-height:2}',
-    '.rd-card{position:relative;text-align:start;background:#fff;border:1px solid #ecdfc6;border-radius:14px;padding:12px 14px;font-family:inherit;display:flex;flex-direction:column;gap:3px;cursor:pointer}',
+    '.rd-card{text-align:start;background:#fff;border:1px solid #ecdfc6;border-radius:14px;padding:12px 14px;font-family:inherit;display:flex;align-items:center;gap:10px;cursor:pointer}',
+    '.rd-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}',
     '.rd-card b{font-size:15px;color:#4a2614}',
     '.rd-card small{font-size:11.5px;color:#6b7d75}',
-    '.rd-card i{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:11px;color:#8a6a2a;background:#f6ecd8;border-radius:999px;padding:3px 10px}',
+    '.rd-card i{flex:none;font-style:normal;font-size:11px;color:#8a6a2a;background:#f6ecd8;border-radius:999px;padding:4px 11px;white-space:nowrap}',
     '.rd-card.on{border-color:#2f6f55;background:#f2f8f4}',
     '.rd-card.on i{background:#2f6f55;color:#fff}',
     '.ch-body{font-size:15.5px;line-height:2;color:#2d221c;white-space:pre-wrap}',
@@ -750,7 +751,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       if(!RADIO){ list.innerHTML = '<p class="nt-note">قائمة الإذاعة لسه ما وصلتش</p>'; return; }
       list.innerHTML = RADIO.stations.map(function(st, i){
         return '<button type="button" class="rd-card' + (i === radioCur ? ' on' : '') + '" data-i="' + i + '">'
-          + '<b>' + st.name + '</b><small>' + (st.cat || '') + '</small>'
+          + '<span class="rd-t"><b>' + st.name + '</b><small>' + (st.cat || '') + '</small></span>'
           + '<i>' + (i === radioCur ? 'بيشتغل الآن' : 'تشغيل') + '</i></button>';
       }).join('');
       list.querySelectorAll('.rd-card').forEach(function(b){
