@@ -787,8 +787,15 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     if(RADIO) paint();
     else fetch('./assets/radio.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.stations) RADIO = d; paint(); }).catch(function(){ paint(); });
   }
-  var PODCAST = null, podAudio = null, podKey = '';
-  function stopPod(){ if(podAudio){ try{ podAudio.pause(); }catch(e){} } podKey = ''; }
+  var PODCAST = null, podAudio = null, podKey = '', podState = '', podRepaint = null;
+  function stopPod(){ if(podAudio){ try{ podAudio.pause(); }catch(e){} } podKey = ''; podState = ''; }
+  function podInit(){
+    if(podAudio) return;
+    podAudio = new Audio(); podAudio.preload = 'none';
+    podAudio.addEventListener('playing', function(){ podState = 'play'; if(podRepaint) podRepaint(); });
+    podAudio.addEventListener('waiting', function(){ if(podState === 'play'){ podState = 'load'; if(podRepaint) podRepaint(); } });
+    podAudio.addEventListener('error', function(){ podKey = ''; podState = ''; toast('الحلقة ما اشتغلتش، جرّب حلقة تانية'); if(podRepaint) podRepaint(); });
+  }
   function podTotal(){ var n = 0; (PODCAST.groups || []).forEach(function(g){ n += g.eps.length; }); return n; }
   function podLic(g){
     return '<a class="pl" href="' + g.lu + '" target="_blank" rel="noopener">' + g.lic + '</a>'
@@ -797,9 +804,9 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
   function playPod(g, i, repaint){
     if(!PODCAST || !PODCAST.groups) return;
     var e = PODCAST.groups[g].eps[i], k = g + ':' + i;
-    if(!podAudio){ podAudio = new Audio(); podAudio.preload = 'none'; }
+    podInit();
     if(podKey === k){ stopPod(); if(repaint) repaint(); return; }
-    podKey = k;
+    podKey = k; podState = 'load';
     podAudio.src = e.u;
     var p = podAudio.play();
     if(p && p.catch) p.catch(function(){ toast('الحلقة ما اشتغلتش، جرّب حلقة تانية'); podKey = ''; if(repaint) repaint(); });
@@ -815,6 +822,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     back.querySelector('.tad-x').onclick = function(){ stopPod(); closeSheet(); };
     var list = back.querySelector('.pd-list');
     var openG = {};
+    podRepaint = function(){ paint(); };
     function paint(){
       if(!PODCAST || !PODCAST.groups){ list.innerHTML = '<p class="nt-note">قائمة البودكاست لسه ما وصلتش</p>'; return; }
       var pd2 = back.querySelector('.pd2');
@@ -835,7 +843,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
               + '<small>' + g.sh + ' · ' + num(e.d) + ' دقيقة</small>'
               + '<span class="pod-lic">' + podLic(g) + '</span></span>'
               + '<button type="button" class="pd-play" data-g="' + gi + '" data-e="' + ei + '">'
-              + (on ? 'بيشتغل الآن' : 'تشغيل') + '</button></div>';
+              + (on ? (podState === 'play' ? 'بيشتغل الآن' : 'بيجهّز…') : 'تشغيل') + '</button></div>';
           });
           html += '</div>';
         }
