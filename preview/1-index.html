@@ -358,6 +358,11 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     '.ward-chip{position:fixed;top:64px;right:12px;z-index:2147481000;border:1.5px solid #c39a3c;background:#fffaf0;color:#4a2614;',
     '  font-family:AmalUI,system-ui,sans-serif;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(74,38,20,.18);cursor:pointer}',
     '.ward-chip.done{background:#2f6f55;color:#fff;border-color:#2f6f55}',
+    '#sr-btn{position:fixed;top:104px;right:12px;z-index:2147481000;width:34px;height:34px;border-radius:50%;border:1.5px solid #c39a3c;',
+    '  background:#fffaf0;color:#4a2614;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(74,38,20,.18);cursor:pointer;padding:0}',
+    '.tad-search{padding:10px 18px 6px}',
+    '.tad-search input{width:100%;box-sizing:border-box;border:1px solid #e2d5bb;background:#fff;border-radius:14px;padding:11px 14px;font-family:inherit;font-size:14px;outline:none}',
+    '.tad-search input:focus{border-color:#c39a3c}',
     '.ward-lbl{margin:0 0 10px;font-size:14px;color:#4a2614}',
     '.ward-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:8px}',
     '.ward-opt{border:1.5px solid #e2d5bb;background:#fff;color:#4a2614;font-family:inherit;font-size:14.5px;font-weight:700;',
@@ -529,6 +534,70 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     });
   }
 
+
+  // ---------- mushaf search ----------
+  var QURAN = null, QURAN_LOADING = false;
+  function norm(s){
+    return String(s)
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
+      .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+      .replace(/\u0649/g,'\u064A')
+      .replace(/\u0629/g,'\u0647')
+      .replace(/\s+/g,' ')
+      .trim();
+  }
+  function loadQuran(cb){
+    if(QURAN){ cb(QURAN); return; }
+    if(QURAN_LOADING) return;
+    QURAN_LOADING = true;
+    fetch('./assets/quran-text.json').then(function(r){ return r.json(); }).then(function(d){
+      var flat = [];
+      (d.s || []).forEach(function(su){
+        (su.a || []).forEach(function(t, i){
+          flat.push({ s: su.n, name: su.name, a: i + 1, t: t, n: norm(t) });
+        });
+      });
+      QURAN = flat; QURAN_LOADING = false; cb(flat);
+    }).catch(function(){ QURAN_LOADING = false; cb(null); });
+  }
+  function openSearch(){
+    var back = sheet(
+      '<div class="tad-head"><div><b>ابحث في المصحف</b><small class="sr-count">نص المصحف كامل، على جهازك</small></div>'
+      + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
+      + '<div class="tad-search"><input type="search" placeholder="اكتب كلمة أو أكثر" aria-label="ابحث في القرآن"></div>'
+      + '<div class="tad-list sr-list"><p class="tad-empty">جارِ تجهيز النص…</p></div>'
+    );
+    back.querySelector('.tad-x').onclick = closeSheet;
+    var inp = back.querySelector('input');
+    var list = back.querySelector('.sr-list');
+    var cnt = back.querySelector('.sr-count');
+    function run(){
+      var q = norm(inp.value);
+      if(!QURAN){ return; }
+      if(q.length < 2){ list.innerHTML = '<p class="tad-empty">اكتب حرفين على الأقل للبحث في ' + num(QURAN.length) + ' آية.</p>'; cnt.textContent = 'نص المصحف كامل، على جهازك'; return; }
+      var words = q.split(' ').filter(Boolean);
+      var hits = [], i;
+      for(i=0;i<QURAN.length && hits.length<80;i++){
+        var ay = QURAN[i], ok = true;
+        for(var w=0; w<words.length; w++){ if(ay.n.indexOf(words[w]) === -1){ ok = false; break; } }
+        if(ok) hits.push(ay);
+      }
+      if(!hits.length){ list.innerHTML = '<p class="tad-empty">مفيش آية فيها الكلمة دي.</p>'; cnt.textContent = '٠ نتيجة'; return; }
+      list.innerHTML = hits.map(function(h, idx){
+        return '<div class="tad-item sr-item" data-i="' + idx + '"><div class="tad-top"><span class="tad-ref">' + h.name.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'') + ' · آية ' + num(h.a) + '</span></div><div class="tad-txt"></div></div>';
+      }).join('');
+      var txts = list.querySelectorAll('.tad-txt');
+      hits.forEach(function(h, idx){ if(txts[idx]) txts[idx].textContent = h.t; });
+      cnt.textContent = num(hits.length) + (hits.length >= 80 ? '+' : '') + ' نتيجة';
+    }
+    inp.addEventListener('input', run);
+    loadQuran(function(all){
+      if(!all){ list.innerHTML = '<p class="tad-empty">مقدرتش أفتح نص المصحف. اتأكد من الإنترنت وجرّب تاني.</p>'; return; }
+      run();
+      try{ inp.focus(); }catch(e){}
+    });
+  }
+
   // ---------- daily ward ----------
   function wardGet(){ try{ return JSON.parse(localStorage.getItem('dorri.ward.v1') || '{}'); }catch(e){ return {}; } }
   function wardSave(o){ try{ localStorage.setItem('dorri.ward.v1', JSON.stringify(o)); }catch(e){} }
@@ -659,17 +728,29 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     }
     wardTick();
   }
+  function addSearchBtn(){
+    var inMushaf = !!document.querySelector('.amal-mushaf');
+    var b = document.getElementById('sr-btn');
+    if(!inMushaf){ if(b) b.remove(); return; }
+    if(b) return;
+    b = document.createElement('button');
+    b.id = 'sr-btn'; b.type = 'button';
+    b.setAttribute('aria-label','ابحث في المصحف');
+    b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+    b.onclick = openSearch;
+    document.body.appendChild(b);
+  }
   function tick(){
     if(tick.pending) return;
     tick.pending = true;
-    setTimeout(function(){ tick.pending = false; decoratePop(); addFab(); addWard(); }, 90);
+    setTimeout(function(){ tick.pending = false; decoratePop(); addFab(); addWard(); addSearchBtn(); }, 90);
   }
   function mine(node){
     try{
       if(!node) return false;
       var el = node.nodeType === 1 ? node : node.parentElement;
       if(!el || !el.closest) return false;
-      return !!el.closest('#ward-chip,.tad-back,.tad-toast,#tad-fab');
+      return !!el.closest('#ward-chip,.tad-back,.tad-toast,#tad-fab,#sr-btn');
     }catch(e){ return false; }
   }
   tick();
