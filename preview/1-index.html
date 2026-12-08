@@ -1208,7 +1208,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
   }
   function ensureSW(){
     if (reg) return Promise.resolve(reg);
-    return navigator.serviceWorker.register('sw.js', { scope: './' }).then(function(r){ reg = r; return r; });
+    return navigator.serviceWorker.register('push-sw.js', { scope: './push/' }).then(function(r){ reg = r; return r; });
   }
   function say(card, txt){
     var s = card.querySelector('.amal-pushstate');
