@@ -1062,5 +1062,32 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
 })();
 
 </script>
+<script>
+(function(){
+ var MAP=null,busy=false,queued=false;
+ function apply(){
+  if(busy||!MAP)return;
+  var ws=document.querySelectorAll('.amal-w');
+  if(!ws.length)return;
+  busy=true;
+  try{
+   for(var i=0;i<ws.length;i++){
+    var el=ws[i],t=el.textContent,s=t,trail='';
+    while(s.length&&s.charAt(s.length-1)===' '){trail+=' ';s=s.slice(0,-1);}
+    var num='',m=s.match(/(\s[\u0660-\u0669]+)$/);
+    if(m){num=m[1];s=s.slice(0,s.length-num.length);}
+    var rep=MAP[s];
+    if(rep)el.textContent=rep+num+trail;
+   }
+  }finally{busy=false;}
+ }
+ function load(){
+  fetch('assets/qwords.json').then(function(r){return r.json()}).then(function(m){MAP=m;apply();}).catch(function(){});
+ }
+ var mo=new MutationObserver(function(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;apply();});});
+ function boot(){load();mo.observe(document.body,{childList:true,subtree:true});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
 </body>
 </html>
