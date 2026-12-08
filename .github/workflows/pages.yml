@@ -90,7 +90,9 @@ jobs:
           for f in pv110/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/${n#*-}"; done
           for f in pva111/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/assets/${n#*-}"; done
           for f in pv111/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/${n#*-}"; done
+          for f in pv112/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/${n#*-}"; done
           cp -r _site/preview/. _site/
+          cp pv111/7-1-index.html _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
