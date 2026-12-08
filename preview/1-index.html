@@ -305,5 +305,192 @@ body.md-shopen #mdtop{display:none!important}
 (function(){var t=document.createElement('button');t.id='mdtop';t.setAttribute('aria-label','إظهار أو إخفاء شريط إعدادات المصحف');
 t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');if(m)m.click()};document.body.appendChild(t)})();
 </script>
+<script>
+(function(){
+  var KEY = 'dorri.tad.v1';
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function num(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  function toInt(s){
+    s = String(s||'').replace(/[٠-٩]/g, function(d){ return String(AR.indexOf(d)); });
+    return parseInt(s, 10);
+  }
+  function load(){
+    try{ var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; }
+  }
+  function save(list){
+    try{ localStorage.setItem(KEY, JSON.stringify(list)); }catch(e){}
+  }
+  function today(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2);
+  }
+
+  var css = document.createElement('style');
+  css.textContent = [
+    '.tad-back{position:fixed;inset:0;z-index:2147482000;background:rgba(24,15,8,.55);display:flex;align-items:flex-end;justify-content:center}',
+    '.tad-sheet{width:100%;max-width:540px;max-height:92vh;background:#fffaf0;color:#2d221c;border-radius:24px 24px 0 0;display:flex;flex-direction:column;',
+    '  overflow:hidden;direction:rtl;font-family:AmalUI,system-ui,sans-serif;box-shadow:0 -10px 40px rgba(0,0,0,.35);animation:tadup .2s ease-out}',
+    '@keyframes tadup{from{transform:translateY(26px);opacity:.6}to{transform:none;opacity:1}}',
+    '.tad-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px 10px;border-bottom:1px solid #efe5c6}',
+    '.tad-head b{font-size:17px;color:#4a2614}',
+    '.tad-head small{display:block;font-size:12px;color:#6b7d75;font-weight:400;margin-top:3px}',
+    '.tad-x{border:0;background:#f1e7d2;color:#5b4433;width:34px;height:34px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer}',
+    '.tad-body{padding:14px 18px 8px;overflow:auto;-webkit-overflow-scrolling:touch}',
+    '.tad-ta{width:100%;box-sizing:border-box;min-height:130px;border:1px solid #e2d5bb;background:#fff;border-radius:16px;padding:12px 14px;',
+    '  font-family:inherit;font-size:15px;line-height:1.9;color:inherit;outline:none;resize:vertical}',
+    '.tad-ta:focus{border-color:#c39a3c}',
+    '.tad-acts{display:flex;gap:10px;padding:6px 18px 18px}',
+    '.tad-btn{flex:1;border:0;border-radius:16px;padding:13px 10px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}',
+    '.tad-ok{background:#4a2614;color:#f3d98b}',
+    '.tad-ok[disabled]{opacity:.45}',
+    '.tad-no{background:#f1e7d2;color:#5b4433;flex:0 0 38%}',
+    '.tad-list{display:flex;flex-direction:column;gap:10px;padding:12px 18px 18px;overflow:auto}',
+    '.tad-item{background:#fff;border:1px solid #ecdfc6;border-radius:16px;padding:12px 14px}',
+    '.tad-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}',
+    '.tad-ref{font-size:12.5px;font-weight:700;color:#8a6a2a}',
+    '.tad-del{border:0;background:none;color:#a3552f;font-family:inherit;font-size:12px;cursor:pointer;padding:4px}',
+    '.tad-txt{font-size:14.5px;line-height:1.9;color:#2d221c;white-space:pre-wrap;word-break:break-word}',
+    '.tad-date{display:block;margin-top:8px;font-size:11px;color:#6b7d75}',
+    '.tad-empty{text-align:center;color:#6b7d75;font-size:13.5px;line-height:1.9;padding:26px 8px}',
+    '.tad-toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#2f6f55;color:#fff;font-family:AmalUI,system-ui,sans-serif;',
+    '  font-size:13.5px;padding:10px 18px;border-radius:999px;z-index:2147482100;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transition:opacity .2s}',
+    '.tad-toast.on{opacity:1}',
+    '#tad-fab{position:fixed;left:14px;bottom:96px;width:46px;height:46px;border-radius:50%;background:#4a2614;color:#f3d98b;border:1.5px solid #c39a3c;',
+    '  display:flex;align-items:center;justify-content:center;z-index:2147481000;box-shadow:0 6px 18px rgba(74,38,20,.35);cursor:pointer;padding:0}'
+  ].join('\n');
+  document.head.appendChild(css);
+
+  function toast(msg){
+    var t = document.createElement('div');
+    t.className = 'tad-toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    requestAnimationFrame(function(){ t.className = 'tad-toast on'; });
+    setTimeout(function(){ t.className = 'tad-toast'; setTimeout(function(){ t.remove(); }, 250); }, 1900);
+  }
+
+  var openSheet = null;
+  function closeSheet(){
+    if(!openSheet) return;
+    var s = openSheet; openSheet = null;
+    s.parentNode && s.parentNode.removeChild(s);
+  }
+  function sheet(html){
+    closeSheet();
+    var back = document.createElement('div');
+    back.className = 'tad-back';
+    back.innerHTML = '<div class="tad-sheet" role="dialog" aria-modal="true">' + html + '</div>';
+    document.body.appendChild(back);
+    openSheet = back;
+    back.addEventListener('click', function(e){ if(e.target === back) closeSheet(); });
+    return back;
+  }
+
+  function openEditor(surah, ayah){
+    var existing = load().filter(function(x){ return x.s === surah && String(x.a) === String(ayah); })[0];
+    var back = sheet(
+      '<div class="tad-head"><div><b>تدبّر</b><small>' + surah + ' · آية ' + num(ayah) + '</small></div>'
+      + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
+      + '<div class="tad-body"><textarea class="tad-ta" placeholder="اكتب اللي فهمته أو اللي وقفت عنده في الآية…" aria-label="تدبّرك على الآية"></textarea></div>'
+      + '<div class="tad-acts"><button type="button" class="tad-ok">حفظ</button><button type="button" class="tad-no">إلغاء</button></div>'
+    );
+    var ta = back.querySelector('.tad-ta');
+    ta.value = existing ? existing.t : '';
+    back.querySelector('.tad-x').onclick = closeSheet;
+    back.querySelector('.tad-no').onclick = closeSheet;
+    var ok = back.querySelector('.tad-ok');
+    ok.onclick = function(){
+      var text = ta.value.trim();
+      if(!text){ toast('اكتب حاجة الأول'); return; }
+      var list = load().filter(function(x){ return !(x.s === surah && String(x.a) === String(ayah)); });
+      list.unshift({ s: surah, a: ayah, t: text, d: today() });
+      save(list);
+      closeSheet();
+      toast('اتحفظ على جهازك');
+    };
+    setTimeout(function(){ try{ ta.focus(); }catch(e){} }, 250);
+  }
+
+  function openList(){
+    var back = sheet(
+      '<div class="tad-head"><div><b>تدبّراتي</b><small class="tad-count"></small></div>'
+      + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
+      + '<div class="tad-list"></div>'
+    );
+    back.querySelector('.tad-x').onclick = closeSheet;
+    var list = back.querySelector('.tad-list');
+    var cnt = back.querySelector('.tad-count');
+    function draw(){
+      var items = load();
+      cnt.textContent = items.length ? (num(items.length) + ' تدبّر محفوظ') : 'محفوظ على جهازك بس';
+      if(!items.length){
+        list.innerHTML = '<p class="tad-empty">لسه مفيش تدبّرات.<br>اضغط على أي آية في المصحف واختار «تدبّر».</p>';
+        return;
+      }
+      list.innerHTML = items.map(function(x, i){
+        return '<div class="tad-item"><div class="tad-top"><span class="tad-ref">' + x.s + ' · آية ' + num(x.a) + '</span>'
+          + '<button type="button" class="tad-del" data-i="' + i + '">حذف</button></div>'
+          + '<div class="tad-txt"></div><span class="tad-date">' + (x.d || '') + '</span></div>';
+      }).join('');
+      var txts = list.querySelectorAll('.tad-txt');
+      items.forEach(function(x, i){ if(txts[i]) txts[i].textContent = x.t; });
+      list.querySelectorAll('.tad-del').forEach(function(b){
+        b.onclick = function(){
+          var all = load();
+          all.splice(+b.getAttribute('data-i'), 1);
+          save(all);
+          draw();
+        };
+      });
+    }
+    draw();
+  }
+
+  function parseTitle(txt){
+    var m = String(txt||'').match(/^(.*?)\s*·\s*آية\s*([٠-٩0-9]+)/);
+    if(!m) return null;
+    var a = toInt(m[2]);
+    if(!a) return null;
+    return { s: m[1].trim(), a: a };
+  }
+
+  function decoratePop(){
+    var pops = document.querySelectorAll('.amal-pop');
+    for(var i=0;i<pops.length;i++){
+      var pop = pops[i];
+      if(pop.getAttribute('data-tad')) continue;
+      var title = pop.querySelector('.amal-popt');
+      var ref = parseTitle(title && title.textContent);
+      if(!ref) continue;
+      pop.setAttribute('data-tad','1');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M9 7.5h6"/></svg>تدبّر';
+      b.style.borderBottom = '0';
+      b.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); openEditor(ref.s, ref.a); });
+      pop.appendChild(b);
+    }
+  }
+
+  function addFab(){
+    var inMushaf = !!document.querySelector('.amal-mushaf');
+    var fab = document.getElementById('tad-fab');
+    if(!inMushaf){ if(fab) fab.remove(); return; }
+    if(fab) return;
+    fab = document.createElement('button');
+    fab.id = 'tad-fab';
+    fab.type = 'button';
+    fab.setAttribute('aria-label','تدبّراتي');
+    fab.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M9 7.5h6"/></svg>';
+    fab.onclick = openList;
+    document.body.appendChild(fab);
+  }
+
+  function tick(){ decoratePop(); addFab(); }
+  tick();
+  try{ new MutationObserver(tick).observe(document.body, {childList:true, subtree:true}); }catch(e){}
+})();
+
+</script>
 </body>
 </html>
