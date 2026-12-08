@@ -387,7 +387,9 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     '.rd-card.on{border-color:#2f6f55;background:#f2f8f4}',
     '.rd-card.on i{background:#2f6f55;color:#fff}',
     '.sb-card{position:relative}',
-    '.sb-card i.st-n{position:absolute;inset-inline-start:12px;top:12px;font-style:normal;font-size:10.5px;color:#8a6a2a;background:#f6ecd8;border-radius:999px;padding:3px 9px}',
+    '.sb-card{display:flex;align-items:center;gap:10px}',
+    '.sb-t{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}',
+    '.sb-card i.st-n{flex:none;font-style:normal;font-size:10.5px;color:#8a6a2a;background:#f6ecd8;border-radius:999px;padding:4px 10px;white-space:nowrap}',
     '.st-story{margin:0 0 18px}',
     '.st-story b{display:block;font-size:15px;color:#4a2614;margin:0 0 6px}',
     '.st-b{margin:0}',
@@ -803,8 +805,8 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
           html += '<p class="sb-group">' + g + ' · ' + num(n) + '</p>';
           STORIES.people.forEach(function(p, i){
             if(groupOf(p) !== g) return;
-            html += '<button type="button" class="sb-card" data-p="' + i + '"><b>' + p.name + '</b>'
-              + '<small>' + (p.tag || '') + '</small>'
+            html += '<button type="button" class="sb-card" data-p="' + i + '"><span class="sb-t"><b>' + p.name + '</b>'
+              + '<small>' + (p.tag || '') + '</small></span>'
               + '<i class="st-n">' + num((p.stories || []).length) + ' قصة</i></button>';
           });
         });
