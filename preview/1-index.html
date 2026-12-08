@@ -364,6 +364,22 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     '.tad-search input{width:100%;box-sizing:border-box;border:1px solid #e2d5bb;background:#fff;border-radius:14px;padding:11px 14px;font-family:inherit;font-size:14px;outline:none}',
     '.tad-search input:focus{border-color:#c39a3c}',
     '.tad-foot{margin:0;padding:8px 18px 16px;font-size:10.5px;line-height:1.7;color:#6b7d75;border-top:1px solid #efe5c6}',
+    '.lib-list{display:flex;flex-direction:column;gap:10px;padding:12px 18px 18px;overflow:auto}',
+    '.lib-card{text-align:start;background:#fff;border:1px solid #ecdfc6;border-radius:18px;padding:14px;font-family:inherit;display:flex;flex-direction:column;gap:4px;cursor:pointer}',
+    '.lib-card i{font-style:normal;font-size:11px;color:#8a6a2a;background:#f6ecd8;border-radius:999px;padding:2px 8px;align-self:flex-start}',
+    '.lib-card b{font-size:15.5px;color:#4a2614}',
+    '.lib-card small{font-size:12px;color:#6b7d75}',
+    '.lib-card.soon{opacity:.62}',
+    '.lib-row{text-align:start;background:#fff;border:1px solid #ecdfc6;border-radius:14px;padding:12px;font-family:inherit;display:flex;flex-direction:column;gap:4px;cursor:pointer}',
+    '.lib-row b{font-size:14.5px;color:#4a2614}',
+    '.lib-row small{font-size:11px;color:#8a6a2a}',
+    '.ch-body{font-size:15.5px;line-height:2;color:#2d221c;white-space:pre-wrap}',
+    '.ch-src{margin:14px 0 0;font-size:11.5px;color:#8a6a2a;border-top:1px solid #efe5c6;padding-top:10px}',
+    '.nt-box{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 0 18px}',
+    '.nt-box b{font-size:44px;color:#4a2614;line-height:1}',
+    '.nt-box small{font-size:12px;color:#6b7d75}',
+    '.nt-mark.done{background:#2f6f55;color:#fff}',
+    '.nt-note{font-size:11.5px;line-height:1.8;color:#6b7d75;margin:12px 0 0}',
     '.ward-lbl{margin:0 0 10px;font-size:14px;color:#4a2614}',
     '.ward-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:8px}',
     '.ward-opt{border:1.5px solid #e2d5bb;background:#fff;color:#4a2614;font-family:inherit;font-size:14.5px;font-weight:700;',
@@ -664,6 +680,114 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     paint();
   }
 
+
+  // ---------- library ----------
+  var SEERAH = null;
+  function libSheet(html){ return sheet(html); }
+  function libHome(){
+    var back = libSheet(
+      '<div class="tad-head"><div><b>المكتبة</b><small>سيرة، صحابة، بودكاست، راديو</small></div>'
+      + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
+      + '<div class="lib-list">'
+      + '<button type="button" class="lib-card" data-go="seerah"><i>سيرة</i><b>السيرة النبوية</b><small class="lib-sub-seerah">الفصول لسه ما وصلتش</small></button>'
+      + '<button type="button" class="lib-card" data-go="nights"><i>ليل</i><b>فرسان الليل</b><small>قيام الليل، ليلة بليلة</small></button>'
+      + '<button type="button" class="lib-card soon" data-go="sahaba"><i>صحب</i><b>الصحابة وآل البيت</b><small>قريبًا إن شاء الله</small></button>'
+      + '<button type="button" class="lib-card soon" data-go="pod"><i>صوت</i><b>بودكاست</b><small>قريبًا، بعد التحقق من المصادر</small></button>'
+      + '<button type="button" class="lib-card soon" data-go="radio"><i>بث</i><b>إذاعة القرآن</b><small>قريبًا، بعد التحقق من شروط البث</small></button>'
+      + '</div>'
+    );
+    back.querySelector('.tad-x').onclick = closeSheet;
+    back.querySelectorAll('.lib-card').forEach(function(b){
+      b.onclick = function(){
+        var go = b.getAttribute('data-go');
+        if(go === 'seerah') openSeerah();
+        else if(go === 'nights') openNights();
+      };
+    });
+    fetch('./assets/seerah.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if(d && d.chapters && d.chapters.length){
+        SEERAH = d;
+        var sub = back.querySelector('.lib-sub-seerah');
+        if(sub) sub.textContent = num(d.chapters.length) + ' فصلًا، كل فصل بمصدره';
+      }
+    }).catch(function(){});
+  }
+  function openSeerah(){
+    if(!SEERAH){
+      fetch('./assets/seerah.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+        if(d && d.chapters){ SEERAH = d; openSeerah(); }
+        else { toast('فصول السيرة لسه ما وصلتش'); }
+      }).catch(function(){ toast('فصول السيرة لسه ما وصلتش'); });
+      return;
+    }
+    var back = libSheet(
+      '<div class="tad-head"><div><b>السيرة النبوية</b><small class="sr2"></small></div>'
+      + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
+      + '<div class="lib-list sr-list2"></div>'
+    );
+    back.querySelector('.tad-x').onclick = closeSheet;
+    back.querySelector('.sr2').textContent = num(SEERAH.chapters.length) + ' فصلًا';
+    var list = back.querySelector('.sr-list2');
+    list.innerHTML = SEERAH.chapters.map(function(c, i){
+      return '<button type="button" class="lib-row" data-i="' + i + '"><b>' + num(c.n || (i+1)) + '. ' + (c.title || '') + '</b><small>' + (c.source || '') + '</small></button>';
+    }).join('');
+    list.querySelectorAll('.lib-row').forEach(function(b){
+      b.onclick = function(){ openChapter(SEERAH.chapters[+b.getAttribute('data-i')]); };
+    });
+  }
+  function openChapter(c){
+    var back = libSheet(
+      '<div class="tad-head"><div><b>' + (c.title || '') + '</b><small>' + num(c.n || '') + '</small></div>'
+      + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
+      + '<div class="tad-body"><div class="ch-body"></div><p class="ch-src"></p></div>'
+    );
+    back.querySelector('.tad-x').onclick = closeSheet;
+    var body = back.querySelector('.ch-body');
+    body.textContent = c.body || '';
+    back.querySelector('.ch-src').textContent = 'المصدر: ' + (c.source || 'غير مذكور');
+    back.querySelector('.tad-body').scrollTop = 0;
+  }
+  function nightsGet(){ try{ return JSON.parse(localStorage.getItem('dorri.nights.v1') || '{"days":[]}'); }catch(e){ return {days:[]}; } }
+  function nightsSave(o){ try{ localStorage.setItem('dorri.nights.v1', JSON.stringify(o)); }catch(e){} }
+  function nightsStreak(days){
+    var d = new Date(), n = 0;
+    for(var i=0;i<400;i++){
+      var k = d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2);
+      if(days.indexOf(k) > -1){ n++; d.setDate(d.getDate()-1); }
+      else if(i === 0){ d.setDate(d.getDate()-1); }
+      else break;
+    }
+    return n;
+  }
+  function openNights(){
+    var st = nightsGet();
+    var back = libSheet(
+      '<div class="tad-head"><div><b>فرسان الليل</b><small>قيام الليل، ليلة بليلة</small></div>'
+      + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
+      + '<div class="tad-body"><div class="nt-box"><b class="nt-streak"></b><small>ليلة متتابعة</small></div>'
+      + '<button type="button" class="tad-btn tad-ok nt-mark"></button>'
+      + '<p class="nt-note">العدّ محفوظ على جهازك بس، وبيتحسب لما تعلّم إنك قمت الليلة.</p></div>'
+    );
+    back.querySelector('.tad-x').onclick = closeSheet;
+    function paint(){
+      var s2 = nightsGet();
+      var t = today();
+      back.querySelector('.nt-streak').textContent = num(nightsStreak(s2.days));
+      var b = back.querySelector('.nt-mark');
+      if(s2.days.indexOf(t) > -1){ b.textContent = 'قمت الليلة ✓ (اضغط للتراجع)'; b.className = 'tad-btn nt-mark done'; }
+      else { b.textContent = 'صلّيت الليلة'; b.className = 'tad-btn tad-ok nt-mark'; }
+      b.onclick = function(){
+        var s3 = nightsGet();
+        var d = today();
+        var i = s3.days.indexOf(d);
+        if(i > -1) s3.days.splice(i,1); else s3.days.push(d);
+        s3.days = s3.days.slice(-400);
+        nightsSave(s3); paint();
+      };
+    }
+    paint();
+  }
+
   function parseTitle(txt){
     var m = String(txt||'').match(/^(.*?)\s*·\s*آية\s*([٠-٩0-9]+)/);
     if(!m) return null;
@@ -730,6 +854,19 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     }
     wardTick();
   }
+  function addLibTile(){
+    var first = document.querySelector('.amal-tile');
+    if(!first || document.querySelector('[data-libtile]')) return;
+    var grid = first.parentElement;
+    if(!grid) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'amal-tile g1';
+    b.setAttribute('data-libtile','1');
+    b.innerHTML = '<i>📚</i><span>المكتبة</span>';
+    b.onclick = libHome;
+    grid.appendChild(b);
+  }
   function addSearchBtn(){
     var inMushaf = !!document.querySelector('.amal-mushaf');
     var b = document.getElementById('sr-btn');
@@ -745,14 +882,14 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
   function tick(){
     if(tick.pending) return;
     tick.pending = true;
-    setTimeout(function(){ tick.pending = false; decoratePop(); addFab(); addWard(); addSearchBtn(); }, 90);
+    setTimeout(function(){ tick.pending = false; decoratePop(); addFab(); addWard(); addSearchBtn(); addLibTile(); }, 90);
   }
   function mine(node){
     try{
       if(!node) return false;
       var el = node.nodeType === 1 ? node : node.parentElement;
       if(!el || !el.closest) return false;
-      return !!el.closest('#ward-chip,.tad-back,.tad-toast,#tad-fab,#sr-btn');
+      return !!el.closest('#ward-chip,.tad-back,.tad-toast,#tad-fab,#sr-btn,[data-libtile]');
     }catch(e){ return false; }
   }
   tick();
