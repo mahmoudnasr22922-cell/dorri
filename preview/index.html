@@ -387,6 +387,18 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     '.rd-card.on{border-color:#2f6f55;background:#f2f8f4}',
     '.rd-card.on i{background:#2f6f55;color:#fff}',
     '.pod-lic{font-size:10.5px;color:#6b7d75;margin-top:3px}',
+    '.pd-g{background:#fff;border:1px solid #ecdfc6;border-radius:14px;margin:0 0 10px;overflow:hidden}',
+    '.pd-g-h{width:100%;text-align:start;background:none;border:0;font-family:inherit;padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer}',
+    '.pd-g-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}',
+    '.pd-g-t b{font-size:15px;color:#4a2614}',
+    '.pd-g-t small{font-size:11.5px;color:#6b7d75}',
+    '.pd-g-h i{flex:none;font-style:normal;font-size:16px;line-height:1;color:#8a6a2a;background:#f6ecd8;border-radius:999px;width:26px;height:26px;display:flex;align-items:center;justify-content:center}',
+    '.pd-g.on .pd-g-h{border-bottom:1px solid #f1e7d4}',
+    '.pd-g-b{padding:10px;display:flex;flex-direction:column;gap:8px}',
+    '.pd-g-b .rd-card{border-color:#f1e7d4}',
+    '.pd-play{flex:none;font-family:inherit;font-size:11px;color:#8a6a2a;background:#f6ecd8;border:0;border-radius:999px;padding:5px 12px;white-space:nowrap;cursor:pointer}',
+    '.rd-card.on .pd-play{background:#2f6f55;color:#fff}',
+    '.pl{color:#8a6a2a;text-decoration:none}',
     '.sb-card{position:relative}',
     '.sb-card{display:flex;align-items:center;gap:10px}',
     '.sb-t{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}',
@@ -714,7 +726,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       + '<button type="button" class="lib-card" data-go="seerah"><i>سيرة</i><b>السيرة النبوية</b><small class="lib-sub-seerah">الفصول لسه ما وصلتش</small></button>'
       + '<button type="button" class="lib-card" data-go="nights"><i>ليل</i><b>فرسان الليل</b><small>قيام الليل، ليلة بليلة</small></button>'
       + '<button type="button" class="lib-card" data-go="sahaba"><i>صحب</i><b>الصحابة وآل البيت</b><small class="lib-sub-sahaba">بطاقات بمصادرها</small></button>'
-      + '<button type="button" class="lib-card" data-go="pod"><i>صوت</i><b>بودكاست</b><small class="lib-sub-pod">حلقات قصيرة بترخيص مفتوح</small></button>'
+      + '<button type="button" class="lib-card" data-go="pod"><i>صوت</i><b>بودكاست</b><small class="lib-sub-pod">١٣ سلسلة · ٦٠ حلقة</small></button>'
       + '<button type="button" class="lib-card" data-go="radio"><i>بث</i><b>إذاعة القرآن</b><small class="lib-sub-radio">بث مباشر للقرّاء</small></button>'
       + '</div>'
     );
@@ -773,16 +785,22 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     if(RADIO) paint();
     else fetch('./assets/radio.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.stations) RADIO = d; paint(); }).catch(function(){ paint(); });
   }
-  var PODCAST = null, podAudio = null, podCur = -1;
-  function stopPod(){ if(podAudio){ try{ podAudio.pause(); }catch(e){} } podCur = -1; }
-  function playPod(i, repaint){
-    if(!PODCAST || !PODCAST.eps) return;
+  var PODCAST = null, podAudio = null, podKey = '';
+  function stopPod(){ if(podAudio){ try{ podAudio.pause(); }catch(e){} } podKey = ''; }
+  function podTotal(){ var n = 0; (PODCAST.groups || []).forEach(function(g){ n += g.eps.length; }); return n; }
+  function podLic(g){
+    return '<a class="pl" href="' + g.lu + '" target="_blank" rel="noopener">' + g.lic + '</a>'
+      + ' · <a class="pl" href="' + g.src + '" target="_blank" rel="noopener">archive.org</a>';
+  }
+  function playPod(g, i, repaint){
+    if(!PODCAST || !PODCAST.groups) return;
+    var e = PODCAST.groups[g].eps[i], k = g + ':' + i;
     if(!podAudio){ podAudio = new Audio(); podAudio.preload = 'none'; }
-    if(podCur === i){ stopPod(); if(repaint) repaint(); return; }
-    podCur = i;
-    podAudio.src = PODCAST.eps[i].u;
+    if(podKey === k){ stopPod(); if(repaint) repaint(); return; }
+    podKey = k;
+    podAudio.src = e.u;
     var p = podAudio.play();
-    if(p && p.catch) p.catch(function(){ toast('الحلقة ما اشتغلتش، جرّب حلقة تانية'); podCur = -1; if(repaint) repaint(); });
+    if(p && p.catch) p.catch(function(){ toast('الحلقة ما اشتغلتش، جرّب حلقة تانية'); podKey = ''; if(repaint) repaint(); });
     if(repaint) repaint();
   }
   function openPodcast(){
@@ -790,26 +808,47 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       '<div class="tad-head"><div><b>بودكاست</b><small class="pd2"></small></div>'
       + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
       + '<div class="lib-list pd-list"></div>'
-      + '<p class="tad-foot">الحلقات من archive.org، وتحت كل حلقة اسم الشيخ وترخيصها. اللي ترخيصه مش واضح مش موجود هنا.</p>'
+      + '<p class="tad-foot">الحلقات من archive.org، والترخيص مكتوب على صفحة كل مادة. تحت كل حلقة اسم الشيخ والترخيص والمصدر.</p>'
     );
     back.querySelector('.tad-x').onclick = function(){ stopPod(); closeSheet(); };
     var list = back.querySelector('.pd-list');
+    var openG = {};
     function paint(){
-      if(!PODCAST || !PODCAST.eps){ list.innerHTML = '<p class="nt-note">قائمة البودكاست لسه ما وصلتش</p>'; return; }
+      if(!PODCAST || !PODCAST.groups){ list.innerHTML = '<p class="nt-note">قائمة البودكاست لسه ما وصلتش</p>'; return; }
       var pd2 = back.querySelector('.pd2');
-      if(pd2) pd2.textContent = num(PODCAST.eps.length) + ' حلقات قصيرة';
-      list.innerHTML = PODCAST.eps.map(function(e, i){
-        return '<button type="button" class="rd-card' + (i === podCur ? ' on' : '') + '" data-i="' + i + '">'
-          + '<span class="rd-t"><b>' + e.t + '</b><small>' + e.sh + ' · ' + num(e.d) + ' دقيقة</small>'
-          + '<span class="pod-lic">' + e.lic + ' · archive.org</span></span>'
-          + '<i>' + (i === podCur ? 'بيشتغل الآن' : 'تشغيل') + '</i></button>';
-      }).join('');
-      list.querySelectorAll('.rd-card').forEach(function(b){
-        b.onclick = function(){ playPod(+b.getAttribute('data-i'), paint); };
+      if(pd2) pd2.textContent = num(PODCAST.groups.length) + ' سلسلة · ' + num(podTotal()) + ' حلقة';
+      var html = '';
+      PODCAST.groups.forEach(function(g, gi){
+        var isOpen = !!openG[gi];
+        html += '<div class="pd-g' + (isOpen ? ' on' : '') + '">'
+          + '<button type="button" class="pd-g-h" data-h="' + gi + '">'
+          + '<span class="pd-g-t"><b>' + g.t + '</b><small>' + num(g.eps.length) + ' حلقات · ' + g.lic + '</small></span>'
+          + '<i>' + (isOpen ? '−' : '+') + '</i></button>';
+        if(isOpen){
+          html += '<div class="pd-g-b">';
+          g.eps.forEach(function(e, ei){
+            var on = podKey === gi + ':' + ei;
+            html += '<div class="rd-card' + (on ? ' on' : '') + '">'
+              + '<span class="rd-t"><b>' + e.t + '</b>'
+              + '<small>' + g.sh + ' · ' + num(e.d) + ' دقيقة</small>'
+              + '<span class="pod-lic">' + podLic(g) + '</span></span>'
+              + '<button type="button" class="pd-play" data-g="' + gi + '" data-e="' + ei + '">'
+              + (on ? 'بيشتغل الآن' : 'تشغيل') + '</button></div>';
+          });
+          html += '</div>';
+        }
+        html += '</div>';
+      });
+      list.innerHTML = html;
+      list.querySelectorAll('[data-h]').forEach(function(b){
+        b.onclick = function(){ var gi = +b.getAttribute('data-h'); openG[gi] = !openG[gi]; paint(); };
+      });
+      list.querySelectorAll('.pd-play').forEach(function(b){
+        b.onclick = function(){ playPod(+b.getAttribute('data-g'), +b.getAttribute('data-e'), paint); };
       });
     }
     if(PODCAST) paint();
-    else fetch('./assets/podcast.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.eps) PODCAST = d; paint(); }).catch(function(){ paint(); });
+    else fetch('./assets/podcast.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.groups) PODCAST = d; paint(); }).catch(function(){ paint(); });
   }
   var SAHABA = null, STORIES = null;
   function groupOf(p){
