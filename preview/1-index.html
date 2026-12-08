@@ -386,6 +386,12 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     '.rd-card i{flex:none;font-style:normal;font-size:11px;color:#8a6a2a;background:#f6ecd8;border-radius:999px;padding:4px 11px;white-space:nowrap}',
     '.rd-card.on{border-color:#2f6f55;background:#f2f8f4}',
     '.rd-card.on i{background:#2f6f55;color:#fff}',
+    '.sb-card{position:relative}',
+    '.sb-card i.st-n{position:absolute;inset-inline-start:12px;top:12px;font-style:normal;font-size:10.5px;color:#8a6a2a;background:#f6ecd8;border-radius:999px;padding:3px 9px}',
+    '.st-story{margin:0 0 18px}',
+    '.st-story b{display:block;font-size:15px;color:#4a2614;margin:0 0 6px}',
+    '.st-b{margin:0}',
+    '.st-intro{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #efe5c6;color:#4a2614}',
     '.ch-body{font-size:15.5px;line-height:2;color:#2d221c;white-space:pre-wrap}',
     '.ch-src{margin:14px 0 0;font-size:11.5px;color:#8a6a2a;border-top:1px solid #efe5c6;padding-top:10px}',
     '.nt-box{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 0 18px}',
@@ -763,40 +769,75 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     if(RADIO) paint();
     else fetch('./assets/radio.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.stations) RADIO = d; paint(); }).catch(function(){ paint(); });
   }
-  var SAHABA = null;
+  var SAHABA = null, STORIES = null;
   function openSahabaHome(){
     var back = libSheet(
       '<div class="tad-head"><div><b>الصحابة وآل البيت</b><small class="sb2"></small></div>'
       + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
-      + '<div class="lib-list sb-list"></div>'
-      + '<p class="tad-foot">كل بطاقة معها مصدرها: حديث برقمه، أو سيرة ابن هشام بالجزء والصفحة.</p>'
+      + '<div class="lib-list sb-list"><div class="st-list"></div><div class="sb-cards"></div></div>'
+      + '<p class="tad-foot">كل قصة وبطاقة معها مصدرها: حديث برقمه، أو سيرة ابن هشام بالجزء والصفحة.</p>'
     );
     back.querySelector('.tad-x').onclick = closeSheet;
-    var list = back.querySelector('.sb-list');
+    var stBox = back.querySelector('.st-list');
+    var cardBox = back.querySelector('.sb-cards');
     function paint(){
-      if(!SAHABA){ list.innerHTML = '<p class="nt-note">البطاقات لسه ما وصلتش</p>'; return; }
-      var groups = [];
-      SAHABA.cards.forEach(function(c){ if(groups.indexOf(c.group) < 0) groups.push(c.group); });
       var html = '';
-      groups.forEach(function(g){
-        html += '<p class="sb-group">' + g + '</p>';
-        SAHABA.cards.forEach(function(c, i){
-          if(c.group !== g) return;
-          html += '<button type="button" class="sb-card" data-i="' + i + '"><b>' + c.name + '</b><small>' + (c.role || '') + '</small></button>';
+      if(STORIES && STORIES.people && STORIES.people.length){
+        var tags = [];
+        STORIES.people.forEach(function(p){ var t = p.tag || 'قصص'; if(tags.indexOf(t) < 0) tags.push(t); });
+        tags.forEach(function(t){
+          html += '<p class="sb-group">' + t + '</p>';
+          STORIES.people.forEach(function(p, i){
+            if((p.tag || 'قصص') !== t) return;
+            var intro = p.intro || '';
+            html += '<button type="button" class="sb-card" data-p="' + i + '"><b>' + p.name + '</b>'
+              + '<small>' + intro.slice(0, 70) + (intro.length > 70 ? '…' : '') + '</small>'
+              + '<i class="st-n">' + num((p.stories || []).length) + ' قصة</i></button>';
+          });
         });
+      } else {
+        html = '<p class="nt-note">قصص الصحابة لسه ما وصلتش</p>';
+      }
+      stBox.innerHTML = html;
+      stBox.querySelectorAll('.sb-card').forEach(function(b){
+        b.onclick = function(){ openPerson(STORIES.people[+b.getAttribute('data-p')]); };
       });
-      list.innerHTML = html;
-      list.querySelectorAll('.sb-card').forEach(function(b){
-        b.onclick = function(){ openSahabaCard(SAHABA.cards[+b.getAttribute('data-i')]); };
-      });
+      if(SAHABA && SAHABA.cards && SAHABA.cards.length){
+        var ch = '<p class="sb-group">بطاقات سريعة</p>';
+        SAHABA.cards.forEach(function(c, i){
+          ch += '<button type="button" class="sb-card" data-i="' + i + '"><b>' + c.name + '</b><small>' + (c.role || '') + '</small></button>';
+        });
+        cardBox.innerHTML = ch;
+        cardBox.querySelectorAll('.sb-card').forEach(function(b){
+          b.onclick = function(){ openSahabaCard(SAHABA.cards[+b.getAttribute('data-i')]); };
+        });
+      } else { cardBox.innerHTML = ''; }
       var sb2 = back.querySelector('.sb2');
-      if(sb2) sb2.textContent = num(SAHABA.cards.length) + ' بطاقة';
+      if(sb2) sb2.textContent = (STORIES && STORIES.people ? num(STORIES.people.length) + ' شخصًا · ' : '') + (SAHABA && SAHABA.cards ? num(SAHABA.cards.length) + ' بطاقة' : '');
     }
-    if(SAHABA) paint();
-    else fetch('./assets/sahaba.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-      if(d && d.cards){ SAHABA = d; }
-      paint();
-    }).catch(function(){ paint(); });
+    fetch('./assets/stories.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.people) STORIES = d; }).catch(function(){}).then(function(){
+      return fetch('./assets/sahaba.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.cards) SAHABA = d; }).catch(function(){});
+    }).then(paint).catch(paint);
+  }
+  function openPerson(p){
+    var back = libSheet(
+      '<div class="tad-head"><div><b>' + p.name + '</b><small>' + (p.tag || '') + '</small></div>'
+      + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
+      + '<div class="tad-body"><div class="ch-body st-intro"></div><div class="st-stories"></div></div>'
+    );
+    back.querySelector('.tad-x').onclick = closeSheet;
+    back.querySelector('.st-intro').textContent = p.intro || '';
+    var box = back.querySelector('.st-stories');
+    box.innerHTML = (p.stories || []).map(function(st, i){
+      return '<div class="st-story"><b>' + (st.title || ('قصة ' + num(i + 1))) + '</b><p class="ch-body st-b"></p><p class="ch-src st-s"></p></div>';
+    }).join('');
+    var nodes = box.querySelectorAll('.st-story');
+    (p.stories || []).forEach(function(st, i){
+      if(!nodes[i]) return;
+      nodes[i].querySelector('.st-b').textContent = st.body || '';
+      nodes[i].querySelector('.st-s').textContent = 'المصدر: ' + (st.source || 'غير مذكور');
+    });
+    back.querySelector('.tad-body').scrollTop = 0;
   }
   function openSahabaCard(c){
     var back = libSheet(
