@@ -770,6 +770,13 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     else fetch('./assets/radio.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.stations) RADIO = d; paint(); }).catch(function(){ paint(); });
   }
   var SAHABA = null, STORIES = null;
+  function groupOf(p){
+    var t = (p && p.tag) ? p.tag : '';
+    if(t.indexOf('آل البيت') > -1) return 'آل البيت';
+    if(t.indexOf('الخلفاء الراشدين') > -1) return 'الخلفاء الراشدون';
+    if(t.indexOf('أم المؤمنين') > -1) return 'أمهات المؤمنين';
+    return 'الصحابة';
+  }
   function openSahabaHome(){
     var back = libSheet(
       '<div class="tad-head"><div><b>الصحابة وآل البيت</b><small class="sb2"></small></div>'
@@ -783,15 +790,21 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     function paint(){
       var html = '';
       if(STORIES && STORIES.people && STORIES.people.length){
+        var order = ['آل البيت', 'الخلفاء الراشدون', 'أمهات المؤمنين', 'الصحابة'];
         var tags = [];
-        STORIES.people.forEach(function(p){ var t = p.tag || 'قصص'; if(tags.indexOf(t) < 0) tags.push(t); });
-        tags.forEach(function(t){
-          html += '<p class="sb-group">' + t + '</p>';
+        STORIES.people.forEach(function(p){ var g = groupOf(p); if(tags.indexOf(g) < 0) tags.push(g); });
+        tags.sort(function(a, b){
+          var ia = order.indexOf(a), ib = order.indexOf(b);
+          if(ia < 0) ia = 99; if(ib < 0) ib = 99;
+          return ia - ib;
+        });
+        tags.forEach(function(g){
+          var n = STORIES.people.filter(function(p){ return groupOf(p) === g; }).length;
+          html += '<p class="sb-group">' + g + ' · ' + num(n) + '</p>';
           STORIES.people.forEach(function(p, i){
-            if((p.tag || 'قصص') !== t) return;
-            var intro = p.intro || '';
+            if(groupOf(p) !== g) return;
             html += '<button type="button" class="sb-card" data-p="' + i + '"><b>' + p.name + '</b>'
-              + '<small>' + intro.slice(0, 70) + (intro.length > 70 ? '…' : '') + '</small>'
+              + '<small>' + (p.tag || '') + '</small>'
               + '<i class="st-n">' + num((p.stories || []).length) + ' قصة</i></button>';
           });
         });
