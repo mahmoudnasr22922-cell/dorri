@@ -352,7 +352,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     '.tad-txt{font-size:14.5px;line-height:1.9;color:#2d221c;white-space:pre-wrap;word-break:break-word}',
     '.tad-date{display:block;margin-top:8px;font-size:11px;color:#6b7d75}',
     '.tad-empty{text-align:center;color:#6b7d75;font-size:13.5px;line-height:1.9;padding:26px 8px}',
-    '.tad-toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#2f6f55;color:#fff;font-family:AmalUI,system-ui,sans-serif;',
+    '.tad-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#2f6f55;color:#fff;font-family:AmalUI,system-ui,sans-serif;',
     '  font-size:13.5px;padding:10px 18px;border-radius:999px;z-index:2147482100;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transition:opacity .2s}',
     '.tad-toast.on{opacity:1}',
     '#tad-fab{position:fixed;left:14px;bottom:96px;width:46px;height:46px;border-radius:50%;background:#4a2614;color:#f3d98b;border:1.5px solid #c39a3c;',
@@ -392,7 +392,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       '<div class="tad-head"><div><b>تدبّر</b><small>' + surah + ' · آية ' + num(ayah) + '</small></div>'
       + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
       + '<div class="tad-body"><textarea class="tad-ta" placeholder="اكتب اللي فهمته أو اللي وقفت عنده في الآية…" aria-label="تدبّرك على الآية"></textarea></div>'
-      + '<div class="tad-acts"><button type="button" class="tad-ok">حفظ</button><button type="button" class="tad-no">إلغاء</button></div>'
+      + '<div class="tad-acts"><button type="button" class="tad-btn tad-ok">حفظ</button><button type="button" class="tad-btn tad-no">إلغاء</button></div>'
     );
     var ta = back.querySelector('.tad-ta');
     ta.value = existing ? existing.t : '';
@@ -466,9 +466,9 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       var b = document.createElement('button');
       b.type = 'button';
       b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M9 7.5h6"/></svg>تدبّر';
-      b.style.borderBottom = '0';
       b.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); openEditor(ref.s, ref.a); });
-      pop.appendChild(b);
+      var t0 = pop.querySelector('.amal-popt');
+      if(t0 && t0.nextSibling) pop.insertBefore(b, t0.nextSibling); else pop.appendChild(b);
     }
   }
 
