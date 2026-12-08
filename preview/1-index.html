@@ -386,6 +386,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     '.rd-card i{flex:none;font-style:normal;font-size:11px;color:#8a6a2a;background:#f6ecd8;border-radius:999px;padding:4px 11px;white-space:nowrap}',
     '.rd-card.on{border-color:#2f6f55;background:#f2f8f4}',
     '.rd-card.on i{background:#2f6f55;color:#fff}',
+    '.pod-lic{font-size:10.5px;color:#6b7d75;margin-top:3px}',
     '.sb-card{position:relative}',
     '.sb-card{display:flex;align-items:center;gap:10px}',
     '.sb-t{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}',
@@ -713,7 +714,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       + '<button type="button" class="lib-card" data-go="seerah"><i>سيرة</i><b>السيرة النبوية</b><small class="lib-sub-seerah">الفصول لسه ما وصلتش</small></button>'
       + '<button type="button" class="lib-card" data-go="nights"><i>ليل</i><b>فرسان الليل</b><small>قيام الليل، ليلة بليلة</small></button>'
       + '<button type="button" class="lib-card" data-go="sahaba"><i>صحب</i><b>الصحابة وآل البيت</b><small class="lib-sub-sahaba">بطاقات بمصادرها</small></button>'
-      + '<button type="button" class="lib-card soon" data-go="pod"><i>صوت</i><b>بودكاست</b><small>قريبًا، بعد التحقق من المصادر</small></button>'
+      + '<button type="button" class="lib-card" data-go="pod"><i>صوت</i><b>بودكاست</b><small class="lib-sub-pod">حلقات قصيرة بترخيص مفتوح</small></button>'
       + '<button type="button" class="lib-card" data-go="radio"><i>بث</i><b>إذاعة القرآن</b><small class="lib-sub-radio">بث مباشر للقرّاء</small></button>'
       + '</div>'
     );
@@ -725,6 +726,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
         else if(go === 'nights') openNights();
         else if(go === 'sahaba') openSahabaHome();
         else if(go === 'radio') openRadio();
+        else if(go === 'pod') openPodcast();
       };
     });
     fetch('./assets/seerah.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
@@ -770,6 +772,44 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     }
     if(RADIO) paint();
     else fetch('./assets/radio.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.stations) RADIO = d; paint(); }).catch(function(){ paint(); });
+  }
+  var PODCAST = null, podAudio = null, podCur = -1;
+  function stopPod(){ if(podAudio){ try{ podAudio.pause(); }catch(e){} } podCur = -1; }
+  function playPod(i, repaint){
+    if(!PODCAST || !PODCAST.eps) return;
+    if(!podAudio){ podAudio = new Audio(); podAudio.preload = 'none'; }
+    if(podCur === i){ stopPod(); if(repaint) repaint(); return; }
+    podCur = i;
+    podAudio.src = PODCAST.eps[i].u;
+    var p = podAudio.play();
+    if(p && p.catch) p.catch(function(){ toast('الحلقة ما اشتغلتش، جرّب حلقة تانية'); podCur = -1; if(repaint) repaint(); });
+    if(repaint) repaint();
+  }
+  function openPodcast(){
+    var back = libSheet(
+      '<div class="tad-head"><div><b>بودكاست</b><small class="pd2"></small></div>'
+      + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
+      + '<div class="lib-list pd-list"></div>'
+      + '<p class="tad-foot">الحلقات من archive.org، وتحت كل حلقة اسم الشيخ وترخيصها. اللي ترخيصه مش واضح مش موجود هنا.</p>'
+    );
+    back.querySelector('.tad-x').onclick = function(){ stopPod(); closeSheet(); };
+    var list = back.querySelector('.pd-list');
+    function paint(){
+      if(!PODCAST || !PODCAST.eps){ list.innerHTML = '<p class="nt-note">قائمة البودكاست لسه ما وصلتش</p>'; return; }
+      var pd2 = back.querySelector('.pd2');
+      if(pd2) pd2.textContent = num(PODCAST.eps.length) + ' حلقات قصيرة';
+      list.innerHTML = PODCAST.eps.map(function(e, i){
+        return '<button type="button" class="rd-card' + (i === podCur ? ' on' : '') + '" data-i="' + i + '">'
+          + '<span class="rd-t"><b>' + e.t + '</b><small>' + e.sh + ' · ' + num(e.d) + ' دقيقة</small>'
+          + '<span class="pod-lic">' + e.lic + ' · archive.org</span></span>'
+          + '<i>' + (i === podCur ? 'بيشتغل الآن' : 'تشغيل') + '</i></button>';
+      }).join('');
+      list.querySelectorAll('.rd-card').forEach(function(b){
+        b.onclick = function(){ playPod(+b.getAttribute('data-i'), paint); };
+      });
+    }
+    if(PODCAST) paint();
+    else fetch('./assets/podcast.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.eps) PODCAST = d; paint(); }).catch(function(){ paint(); });
   }
   var SAHABA = null, STORIES = null;
   function groupOf(p){
