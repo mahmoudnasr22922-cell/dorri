@@ -535,6 +535,11 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
   function pageNow(){
     var e = document.querySelector('.dp-pn');
     if(!e) return 0;
+    var kids = e.children;
+    if(kids && kids.length > 1){
+      var last = kids[kids.length - 1].textContent.match(/[\u0660-\u0669]+/g);
+      if(last && last.length) return toInt(last[last.length - 1]) || 0;
+    }
     var runs = String(e.textContent).match(/[\u0660-\u0669]+/g);
     if(!runs || !runs.length) return 0;
     return toInt(runs[runs.length - 1]) || 0;
