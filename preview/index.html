@@ -2279,14 +2279,14 @@ function reset(){
 function marker(){ var h=document.querySelector('.amal-pad h3'); return h?(h.textContent||'').trim():''; }
 function doBack(){
   log.back++;
+  /* الأمان أولًا: نستخدم زر الرجوع بتاع الشاشة نفسه (نفس توجيه التطبيق)،
+     وhistory.back كخطة بديلة لو مفيش زر — عشان ما نخرجش من التطبيق */
+  var b=backEl();
+  if(b){ log.click=(log.click||0)+1; try{ b.click(); return; }catch(e){} }
   var before=marker();
   try{ history.back(); }catch(e){}
-  /* لو الشاشة ما اتغيّرتش (تطبيق صفحة واحدة)، اضغط زر الرجوع بتاع الشاشة */
   setTimeout(function(){
-    if(marker()!==before) return;
-    if(!backable()) return;
-    var b=backEl();
-    if(b){ log.fallback=(log.fallback||0)+1; try{ b.click(); }catch(e){} }
+    if(marker()===before && backable()){ var c=backEl(); if(c){ log.click=(log.click||0)+1; try{ c.click(); }catch(e){} } }
   },300);
 }
 function onStart(e){
@@ -2344,7 +2344,7 @@ attach();
 window.__swipeBack={
   enabled:backable,
   reset:reset,
-  log:function(){ return {start:log.start,move:log.move,end:log.end,back:log.back,fallback:log.fallback||0,blocked:log.blocked}; },
+  log:function(){ return {start:log.start,move:log.move,end:log.end,back:log.back,click:log.click||0,blocked:log.blocked}; },
   sim:function(x0,x1){ /* للتجربة فقط */
     function T(x,y){ return new Touch({identifier:1,target:document.body,clientX:x,clientY:y,pageX:x,pageY:y}); }
     function fire(type,touches,changed){ document.body.dispatchEvent(new TouchEvent(type,{touches:touches,changedTouches:changed||touches,targetTouches:touches,bubbles:true,cancelable:true})); }
