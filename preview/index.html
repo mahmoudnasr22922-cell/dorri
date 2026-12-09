@@ -1777,5 +1777,276 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
  setTimeout(apply,600); setTimeout(apply,1800); setTimeout(apply,4000);
 })();
 </script>
+<script id="ts-js">
+/* التسميع — شاشة جديدة: نطاق محدّد، تعرّف مستمر، أمان النص، تعافي تلقائي */
+(function(){
+if(window.__TS_LOADED) return; window.__TS_LOADED=1;
+var KEY='dorri.tasmee.v2';
+var S={s:1,from:1,to:7,pos:1,word:0};
+var listening=false, wantListen=false, rec=null, restartN=0, lastEv=0, startT=null, silT=null, mounted=false;
+var mode='idle', msg='', errMsg='', hint=false, engineTxt='';
+var root=null, hostEl=null, unsub=null, note='';
+
+var DATA=null;
+function QS(){ return DATA; }
+function PG(){ return null; }
+function cnt(s){ var q=DATA; return q&&q.surahs[s-1]?q.surahs[s-1].ayat.length:0; }
+function ayahWords(s,a){ var q=DATA; if(!q||!q.surahs[s-1])return[]; var t=q.surahs[s-1].ayat[a-1]||''; return t.split(/\s+/).map(function(w){return {raw:w,n:norm(w)}}).filter(function(x){return x.n}); }
+function norm(s){ return String(s||'').replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064A]/g,''); }
+function lev(a,b){ var m=Array.from({length:b.length+1},function(_,i){return i}); for(var i=1;i<=a.length;i++){ var p=m[0]; m[0]=i; for(var j=1;j<=b.length;j++){ var t=m[j]; m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } return m[b.length]; }
+function near(a,b){ if(!a||!b) return false; if(a===b) return true; return lev(a,b)<=(b.length>=7?2:b.length>=4?1:0); }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify({s:S.s,from:S.from,to:S.to,pos:S.pos})) }catch(e){} }
+function loadSaved(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'null'); if(o&&o.s>=1&&o.s<=114){ S.s=o.s; var c=cnt(o.s)||1; S.from=Math.min(Math.max(1,o.from||1),c); S.to=Math.min(Math.max(S.from,o.to||c),c); S.pos=Math.min(Math.max(S.from,o.pos||S.from),S.to); } }catch(e){} }
+
+var AC=null;
+function beep(freq,dur,when){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); var t0=AC.currentTime+(when||0); var o=AC.createOscillator(), g=AC.createGain(); o.type='sine'; o.frequency.value=freq; g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(0.25,t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur); o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0+dur+0.05); }catch(e){} }
+function cueOk(){ beep(880,0.10,0); beep(1320,0.12,0.12); }
+function cueBad(){ beep(320,0.18,0); beep(220,0.22,0.20); }
+function buzz(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+
+function engineName(){
+ if(window.DorriNative&&typeof window.DorriNative.speechStart==='function') return 'محرك الكلام في تطبيق دُرّي (أندرويد)';
+ if(window.SpeechRecognition||window.webkitSpeechRecognition) return 'محرك المتصفح (SpeechRecognition)';
+ return 'مش متاح على المتصفح ده';
+}
+function supported(){ return !!(window.SpeechRecognition||window.webkitSpeechRecognition); }
+
+/* ---------- التعرف ---------- */
+function clearTimers(){ clearTimeout(startT); clearTimeout(silT); startT=null; silT=null; }
+function armStart(){ clearTimeout(startT); startT=setTimeout(function(){ if(listening&&Date.now()-lastEv>4500){ softRestart('start'); } },4500); }
+function armSilence(){ clearTimeout(silT); silT=setTimeout(function(){ if(listening&&Date.now()-lastEv>12000){ softRestart('silence'); } },12000); }
+function softRestart(why){
+ restartN++;
+ if(restartN>4){ stopListen(); mode='error'; errMsg='التعرّف على الصوت واقف مش بيسمع ('+(why==='start'?'المحرك مش بيدأ':'مفيش صوت واصل')+'). اتأكد من إذن الميكروفون والإنترنت، وجرّب تاني.'; render(); return; }
+ try{ rec&&rec.abort&&rec.abort(); }catch(e){}
+ setTimeout(function(){ if(wantListen){ try{ rec&&rec.start(); }catch(e){} armStart(); armSilence(); } },250);
+}
+function stopListen(){ wantListen=false; listening=false; clearTimers(); try{ rec&&rec.abort&&rec.abort(); }catch(e){} rec=null; }
+function startListen(){
+ if(!supported()){ mode='error'; errMsg=(/Android/i.test(navigator.userAgent)?'التعرّف على الصوت مش متاح على الجهاز ده.':'المتصفح مش بيدعم التعرّف على الصوت. جرّب Safari.'); render(); return; }
+ errMsg=''; hint=false; mode='listen'; wantListen=true; listening=true; restartN=0; lastEv=Date.now();
+ beep(660,0.08,0);
+ var C=window.SpeechRecognition||window.webkitSpeechRecognition;
+ try{ rec=new C(); }catch(e){ mode='error'; errMsg='تعذّر تشغيل التعرّف على الصوت.'; listening=false; wantListen=false; render(); return; }
+ rec.lang='ar-SA'; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=1;
+ var seen=0;
+ rec.onstart=function(){ lastEv=Date.now(); restartN=0; clearTimeout(startT); armSilence(); };
+ rec.onresult=function(e){ lastEv=Date.now(); restartN=0; armSilence();
+  var txt='';
+  for(var i=e.resultIndex;i<e.results.length;i++){ var r=e.results[i]; if(r.isFinal){ txt+=' '+r[0].transcript; } }
+  if(txt) feed(txt);
+ };
+ rec.onerror=function(e){ var er=e&&e.error||'';
+  if(er==='no-speech'||er==='aborted'){ return; }
+  if(er==='not-allowed'||er==='service-not-allowed'){ stopListen(); mode='error'; errMsg=/Android/i.test(navigator.userAgent)?'مفيش إذن للميكروفون أو خدمة الكلام. من إعدادات الأندرويد: التطبيقات > دُرّي > الأذونات > الميكروفون، وتأكد إن خدمة الكلام من جوجل شغالة.':'مفيش إذن للميكروفون. لازم تفتح التطبيق من Safari نفسه (مش من أيقونة على الشاشة)، وتسمح بالميكروفون، وتكون السيري/الإملاء مفعّلين في إعدادات الآيفون.'; render(); return; }
+  if(er==='network'){ stopListen(); mode='error'; errMsg='التعرّف محتاج إنترنت ومش لاقي اتصال.'; render(); return; }
+  if(er==='audio-capture'){ stopListen(); mode='error'; errMsg='مفيش ميكروفون متاح للقراءة.'; render(); return; }
+ };
+ rec.onend=function(){ if(wantListen){ setTimeout(function(){ if(wantListen){ try{ rec&&rec.start(); armStart(); armSilence(); }catch(e){ softRestart('restart'); } } },300); } };
+ try{ rec.start(); }catch(e){ setTimeout(function(){ try{ rec.start(); }catch(e2){ stopListen(); mode='error'; errMsg='تعذّر تشغيل الميكروفون.'; render(); } },200); }
+ armStart(); armSilence(); render();
+}
+function feed(txt){
+ var ws=txt.split(/\s+/).map(norm).filter(Boolean);
+ for(var k=0;k<ws.length;k++){
+  var w=ws[k];
+  if(mode!=='listen') return;
+  var L=ayahWords(S.s,S.pos);
+  if(S.word>=L.length){ nextAyah(); L=ayahWords(S.s,S.pos); if(mode!=='listen') return; }
+  if(near(w,L[S.word].n)){ S.word++; save(); render(); if(S.word>=L.length){ nextAyah(); } }
+  else { mismatch(L[S.word].raw); return; }
+ }
+}
+function mismatch(word){
+ stopListen();
+ mode='mismatch';
+ msg=word;
+ cueBad(); buzz([120,60,120]);
+ render();
+}
+function nextAyah(){
+ var L=ayahWords(S.s,S.pos);
+ if(S.pos>=S.to){ stopListen(); mode='done'; cueOk(); buzz(40); save(); render(); return; }
+ S.pos++; S.word=0; save(); cueOk(); render();
+}
+function resumeSameWord(){
+ mode='listen'; errMsg=''; msg=''; startListen();
+}
+
+/* ---------- واجهة ---------- */
+function fmtNum(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}); }
+function surahName(i){ var q=DATA; return q&&q.surahs[i-1]?q.surahs[i-1].name:''; }
+function total(){ return Math.max(0,S.to-S.from+1); }
+function done(){ return Math.max(0,S.pos-S.from); }
+
+function css(){ if(document.getElementById('ts-css'))return; var st=document.createElement('style'); st.id='ts-css'; st.textContent=[
+'.ts-wrap{padding:2px 0 18px}',
+'.ts-card{background:#fffdf7;border:1px solid #e8dfc9;border-radius:16px;padding:12px;margin:10px 0}',
+'.ts-lbl{display:block;font-size:12px;color:#7b7165;margin:8px 0 4px}',
+'.ts-sel{width:100%;padding:10px;border:1px solid #e0d6c0;border-radius:12px;background:#fff;font:inherit;color:#3b3128}',
+'.ts-row{display:flex;gap:8px}.ts-row>div{flex:1}',
+'.ts-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}',
+'.ts-q{flex:1 1 auto;padding:8px 10px;border-radius:12px;border:1px dashed #cdbf9d;background:#fbf7ea;font:inherit;font-size:13px;color:#5a4a33}',
+'.ts-q:active{background:#f2e9d2}',
+'.ts-bar{height:10px;border-radius:6px;background:#efe7d3;overflow:hidden;margin:8px 0}',
+'.ts-bar i{display:block;height:100%;background:#1f6b4a;transition:width .3s}',
+'.ts-meta{display:flex;justify-content:space-between;font-size:12px;color:#7b7165}',
+'.ts-words{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0;direction:rtl}',
+'.ts-w{padding:5px 9px;border-radius:10px;font-size:17px;line-height:1.9;border:1px solid transparent}',
+'.ts-w.ok{background:#e7f3ec;color:#1f6b4a;border-color:#cbe4d6}',
+'.ts-w.cur{background:#fff3d6;border-color:#e8c983;color:#8a6b25;min-width:44px;text-align:center}',
+'.ts-w.hid{background:#f2eee4;color:#b9ae97;min-width:34px;text-align:center;letter-spacing:2px}',
+'.ts-big{width:100%;padding:14px;border-radius:16px;border:0;font:inherit;font-size:17px;font-weight:700;color:#fff;background:#1f6b4a;margin-top:6px}',
+'.ts-big.stop{background:#8a3b2e}',
+'.ts-big.warn{background:#a8442f}',
+'.ts-alt{width:100%;padding:11px;border-radius:14px;border:1px solid #d9cdb2;background:#fff;font:inherit;color:#3b3128;margin-top:8px}',
+'.ts-bad{background:#fdecea;border:1px solid #f0b7ae;color:#8a2f20;border-radius:14px;padding:12px;margin:10px 0;font-size:14px;line-height:1.9}',
+'.ts-bad b{font-size:19px;color:#7a1f12}',
+'.ts-ok{background:#eaf6ee;border:1px solid #bfe0cb;color:#1f6b4a;border-radius:14px;padding:12px;margin:10px 0;font-size:15px}',
+'.ts-live{display:flex;align-items:center;gap:8px;font-size:13px;color:#1f6b4a;margin:6px 0}',
+'.ts-dot{width:9px;height:9px;border-radius:50%;background:#1f6b4a;animation:tsb 1.1s infinite}',
+'@keyframes tsb{0%,100%{opacity:.25}50%{opacity:1}}',
+'.ts-eng{font-size:11px;color:#9a8f7d;margin-top:10px;line-height:1.8}',
+'.ts-note{font-size:12px;color:#7b7165;line-height:1.9}'
+].join(''); document.head.appendChild(st); }
+
+function render(){
+ if(!root) return;
+ css();
+ var q=QS();
+ var L=ayahWords(S.s,S.pos);
+ var words='';
+ for(var i=0;i<L.length;i++){
+  var cls = i<S.word ? 'ok' : (i===S.word ? 'cur' : 'hid');
+  var txt = i<S.word ? L[i].raw : (i===S.word ? (hint? L[i].raw : '•••') : '••');
+  words+='<span class="ts-w '+cls+'">'+esc(txt)+'</span>';
+ }
+ var pct = total()? Math.round(done()/total()*100) : 0;
+ var selS='', selF='', selT='';
+ var maxA=cnt(S.s)||1;
+ if(q){ for(var k=1;k<=114;k++){ selS+='<option value="'+k+'"'+(k===S.s?' selected':'')+'>'+fmtNum(k)+'. '+esc(q.surahs[k-1].name)+'</option>'; } }
+ for(var a=1;a<=maxA;a++){ selF+='<option value="'+a+'"'+(a===S.from?' selected':'')+'>'+fmtNum(a)+'</option>'; }
+ for(var b=S.from;b<=maxA;b++){ selT+='<option value="'+b+'"'+(b===S.to?' selected':'')+'>'+fmtNum(b)+'</option>'; }
+
+ var h='';
+ h+='<div class="ts-wrap">';
+ h+='<h3 class="amal-h" style="margin:0 0 6px">التسميع</h3>';
+ h+='<p class="ts-note">اختار النطاق اللي عايز تسمّعه، وبعدين اضغط ابدأ. النص اللي بيظهر دايمًا من نص المصحف المخزّن في التطبيق، والتعرّف على الصوت بيحدد مكانك بس.</p>';
+
+ h+='<div class="ts-card">';
+ h+='<label class="ts-lbl">السورة</label><select class="ts-sel" id="ts-s" '+(listening?'disabled':'')+'>'+selS+'</select>';
+ h+='<div class="ts-row"><div><label class="ts-lbl">من آية</label><select class="ts-sel" id="ts-f" '+(listening?'disabled':'')+'>'+selF+'</select></div>';
+ h+='<div><label class="ts-lbl">لآية</label><select class="ts-sel" id="ts-t" '+(listening?'disabled':'')+'>'+selT+'</select></div></div>';
+ h+='<div class="ts-quick"><button class="ts-q" id="ts-q1" '+(listening?'disabled':'')+'>الصفحة الحالية</button><button class="ts-q" id="ts-q2" '+(listening?'disabled':'')+'>آخر ٥ آيات</button><button class="ts-q" id="ts-q3" '+(listening?'disabled':'')+'>من الآية الحالية لآخر السورة</button></div>';
+ h+='<div class="ts-meta" style="margin-top:10px"><span>النطاق: '+esc(surahName(S.s))+' · من '+fmtNum(S.from)+' لـ '+fmtNum(S.to)+'</span><span>'+fmtNum(total())+' آية</span></div>';
+ h+='</div>';
+
+ h+='<div class="ts-card">';
+ h+='<div class="ts-meta"><span>الآية '+fmtNum(S.pos)+' من '+fmtNum(S.to)+'</span><span>'+fmtNum(pct)+'٪</span></div>';
+ h+='<div class="ts-bar"><i style="width:'+pct+'%"></i></div>';
+ h+='<div class="ts-words">'+words+'</div>';
+ if(mode==='listen') h+='<div class="ts-live"><span class="ts-dot"></span> بيسمع... اتلُ عادي وهو بيسجّل وراك</div>';
+ if(mode==='mismatch') h+='<div class="ts-bad">مش واضح، أعد من الكلمة دي: <b>'+esc(msg)+'</b><br>وقفت التسميع لحد ما تعيدها.</div>';
+ if(mode==='done') h+='<div class="ts-ok">ما شاء الله، خلّصت النطاق كله. تقبّل الله منك.</div>';
+ if(errMsg) h+='<div class="ts-bad">'+esc(errMsg)+'</div>';
+ if(note) h+='<div class="ts-note" style="color:#8a6b25">'+esc(note)+'</div>';
+ h+='</div>';
+
+ h+='<div>';
+ if(mode==='listen'){ h+='<button class="ts-big stop" id="ts-stop">⏹ إيقاف</button>'; }
+ else if(mode==='mismatch'){ h+='<button class="ts-big warn" id="ts-again">🎙 أعد من الكلمة دي</button>'; }
+ else { h+='<button class="ts-big" id="ts-start">🎙 ابدأ التسميع</button>'; }
+ h+='<button class="ts-alt" id="ts-hint">تلميح: الكلمة الجاية</button>';
+ if(mode==='listen'||mode==='mismatch') h+='<button class="ts-alt" id="ts-restart">ابدأ الآية دي من أولها</button>';
+ h+='</div>';
+
+ h+='<div class="ts-eng">المحرك: '+esc(engineName())+'. التعرّف على الصوت محتاج إنترنت وإذن الميكروفون. لو علّق، الشاشة بتوقف وترجع لوحدها من نفس الكلمة، وتقدمك محفوظ على الجهاز.</div>';
+ h+='</div>';
+ root.innerHTML=h;
+
+ var g=function(id){ return document.getElementById(id) };
+ if(g('ts-s')) g('ts-s').onchange=function(){ if(listening)return; S.s=+this.value; var c=cnt(S.s)||1; S.from=1; S.to=Math.min(7,c); S.pos=1; S.word=0; mode='idle'; msg=''; save(); render(); };
+ if(g('ts-f')) g('ts-f').onchange=function(){ if(listening)return; S.from=+this.value; if(S.to<S.from) S.to=S.from; S.pos=S.from; S.word=0; mode='idle'; save(); render(); };
+ if(g('ts-t')) g('ts-t').onchange=function(){ if(listening)return; S.to=+this.value; if(S.pos>S.to) S.pos=S.from; save(); render(); };
+ if(g('ts-q1')) g('ts-q1').onclick=function(){ quickPage(); };
+ if(g('ts-q2')) g('ts-q2').onclick=function(){ var c=cnt(S.s)||1; S.from=Math.max(1,c-4); S.to=c; S.pos=S.from; S.word=0; mode='idle'; save(); render(); };
+ if(g('ts-q3')) g('ts-q3').onclick=function(){ var c=cnt(S.s)||1; S.from=S.pos; S.to=c; S.word=0; mode='idle'; save(); render(); };
+ if(g('ts-start')) g('ts-start').onclick=function(){ mode='listen'; startListen(); };
+ if(g('ts-stop')) g('ts-stop').onclick=function(){ stopListen(); mode='idle'; render(); };
+ if(g('ts-again')) g('ts-again').onclick=function(){ resumeSameWord(); };
+ if(g('ts-hint')) g('ts-hint').onclick=function(){ hint=!hint; render(); };
+ if(g('ts-restart')) g('ts-restart').onclick=function(){ stopListen(); S.word=0; mode='listen'; startListen(); };
+}
+function setNote(t){ note=t||''; render(); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function quickPage(){
+ var pg=1; try{ var r=JSON.parse(localStorage.getItem('amal.reader.v1')||'null'); if(r&&r.page>0) pg=r.page; }catch(e){}
+ if(!DATA||!DATA.surahs){ setNote('البيانات لسه بتتحمّل، جرّب تاني بعد لحظة.'); return; }
+ var hitS=-1, hitA=-1, lastS=-1, lastA=-1;
+ for(var i=0;i<DATA.surahs.length;i++){
+  var pp=DATA.surahs[i].p||[];
+  for(var j=0;j<pp.length;j++){
+   if(pp[j]===pg){ if(hitS<0){ hitS=i; hitA=j; } lastS=i; lastA=j; }
+  }
+ }
+ if(hitS<0){ setNote('مش لاقي آيات على الصفحة '+pg+'، اختار السورة والآيات يدوي.'); return; }
+ S.s=hitS+1;
+ var c=cnt(S.s)||1;
+ S.from=hitA+1;
+ S.to = (lastS===hitS) ? lastA+1 : c;
+ if(S.to<S.from) S.to=S.from;
+ S.pos=S.from; S.word=0; mode='idle'; msg=''; note=''; save(); render();
+}
+
+/* ---------- mount ---------- */
+function mount(el){
+ hostEl=el; root=document.createElement('div'); root.className='ts-host'; el.appendChild(root);
+ loadSaved(); mounted=true; mode='idle'; render();
+}
+function unmount(){
+ stopListen(); mounted=false;
+ if(root&&root.parentNode) root.parentNode.removeChild(root);
+ if(hostEl){
+  var pad=hostEl.__pad; if(pad&&pad.style) pad.style.display='';
+  if(hostEl.parentNode) hostEl.parentNode.removeChild(hostEl);
+ }
+ root=null; hostEl=null;
+}
+function appPanel(){
+ var pads=document.querySelectorAll('.amal-pad');
+ for(var i=0;i<pads.length;i++){
+  var h=pads[i].querySelector('h3');
+  if(h && (h.textContent||'').trim()==='التسميع') return pads[i];
+ }
+ return null;
+}
+function scan(){
+ if(!DATA) return;
+ var pad=appPanel();
+ if(!pad){ if(hostEl){ unmount(); } return; }
+ if(hostEl && hostEl.__pad===pad && hostEl.isConnected && pad.isConnected) return;
+ if(hostEl){ unmount(); }
+ var host=document.createElement('div');
+ host.className='amal-pad'; host.__pad=pad;
+ if(pad.parentNode) pad.parentNode.insertBefore(host, pad.nextSibling);
+ try{ mount(host); }catch(e){ if(host.parentNode) host.parentNode.removeChild(host); return; }
+ if(root && root.children.length){ pad.style.display='none'; }
+ else { if(host.parentNode) host.parentNode.removeChild(host); hostEl=null; root=null; }
+}
+function boot(){
+ fetch('./assets/quran.json',{cache:'force-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+  if(!d||!d.surahs){ return; }
+  DATA=d; loadSaved(); scan();
+ }).catch(function(){});
+ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('visibilitychange',function(){ if(document.hidden&&listening){ stopListen(); mode='idle'; render(); } });
+ scan(); setTimeout(scan,1200); setTimeout(scan,3000);
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+window.__tasmee={feed:function(t){ if(mode==='listen') feed(t); }, state:function(){ return {s:S.s,from:S.from,to:S.to,pos:S.pos,word:S.word,mode:mode,engine:engineName(),listening:listening,err:errMsg,msg:msg}; }, start:function(){ mode='listen'; startListen(); }, stop:function(){ stopListen(); mode='idle'; render(); }};
+})();
+
+</script>
 </body>
 </html>
