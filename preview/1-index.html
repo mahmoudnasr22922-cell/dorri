@@ -743,6 +743,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       + '<button type="button" class="lib-card" data-go="grp:الصحابة"><i>صحب</i><b>الصحابة</b><small>٢٦٧ صحابيًّا</small></button>'
       + '<button type="button" class="lib-card" data-go="pod"><i>صوت</i><b>بودكاست</b><small class="lib-sub-pod">١٣ سلسلة · ٦٠ حلقة</small></button>'
       + '<button type="button" class="lib-card" data-go="radio"><i>بث</i><b>إذاعة القرآن</b><small class="lib-sub-radio">بث مباشر للقرّاء</small></button>'
+      + '<button type="button" class="lib-card" data-go="prayer"><i>وقت</i><b>مواقيت الصلاة</b><small>الوقت والجرس</small></button>'
       + '<button type="button" class="lib-card" data-go="adhan"><i>أذن</i><b>صوت المؤذن</b><small>اختار الصوت واسمعه</small></button>'
       + '<button type="button" class="lib-card" data-go="zakat"><i>زكا</i><b>حاسبة الزكاة</b><small>المال والأنعام والثمار</small></button>'
       + '</div>'
@@ -1614,6 +1615,88 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
  },true);
  window.openAdhanSound=function(){ document.getElementById('ad').classList.add('on'); render(); };
  render();
+})();
+</script>
+
+<style id="pt-css">
+#pt{position:fixed;inset:0;z-index:99997;background:#f7f2e9;display:none;overflow:auto;direction:rtl;font-family:Cairo,system-ui,sans-serif;color:#241d16}
+#pt.on{display:block}
+#pt .pt-top{position:sticky;top:0;background:#f7f2e9;padding:14px;border-bottom:1px solid #e6dccb;z-index:2}
+#pt .pt-top h3{margin:0;font-size:18px}
+#pt .pt-x{position:absolute;left:14px;top:14px;background:#fff;border:1px solid #e0d6c6;border-radius:50%;width:32px;height:32px;font-size:16px;line-height:1}
+#pt .pt-hero{margin:12px 14px;padding:16px;border-radius:18px;background:#12372a;color:#fff}
+#pt .pt-hero small{color:#a9c9b8;font-size:12px;display:block}
+#pt .pt-hero .nm{font-size:20px;font-weight:800;margin-top:2px}
+#pt .pt-hero .cd{font-size:26px;font-weight:800;color:#f2d17a;letter-spacing:1px;margin-top:2px}
+#pt .pt-hero .dt{font-size:12px;color:#cfe0d6;margin-top:8px}
+#pt .pt-list{padding:0 14px 90px}
+#pt .pt-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e8dfd1;border-radius:16px;padding:12px 14px;margin-bottom:8px}
+#pt .pt-row.next{border-color:#1f6b4a;background:#eef6f1}
+#pt .pt-row .t{flex:1;text-align:left;font-weight:700;font-variant-numeric:tabular-nums}
+#pt .pt-row .n{font-weight:700}
+#pt .pt-bell{width:38px;height:38px;border-radius:50%;border:1px solid #ded4c4;background:#fdfbf7;font-size:16px;color:#9a9184}
+#pt .pt-bell.on{background:#1f6b4a;border-color:#1f6b4a;color:#fff}
+#pt .pt-note{padding:0 18px 24px;font-size:12px;color:#6d6459;line-height:1.9}
+</style>
+<div id="pt">
+ <div class="pt-top">
+  <button class="pt-x" id="ptx" aria-label="إغلاق">✕</button>
+  <h3>مواقيت الصلاة</h3>
+ </div>
+ <div class="pt-hero" id="pt-hero"></div>
+ <div class="pt-list" id="pt-list"></div>
+ <div class="pt-note" id="pt-note">الجرس بيتفعّل ويتقفل باللمس، والاختيار بيتحفظ على جهازك. الشروق مش صلاة، فمالوش جرس.</div>
+</div>
+<script id="pt-js">
+(function(){
+ var BK='dorri.bells.v1';
+ var NAMES=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+ var bells={};
+ try{ bells=JSON.parse(localStorage.getItem(BK)||'{}')||{}; }catch(e){ bells={}; }
+ if(!Object.keys(bells).length){ bells={Fajr:true,Dhuhr:true,Asr:true,Maghrib:true,Isha:true}; }
+ function today(){
+  var d=new Date(), y=d.getFullYear(), m=('0'+(d.getMonth()+1)).slice(-2), day=String(d.getDate());
+  var key=null;
+  for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k && k.indexOf('amal.cal.v1:')===0 && k.slice(-7)===y+'-'+m){ key=k; break; } }
+  if(!key) return null;
+  var all={}; try{ all=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){ return null; }
+  var t=all[day]||all[String(parseInt(day,10))];
+  if(!t) return null;
+  return t;
+}
+ function mins(hhmm){ var p=String(hhmm).split(':'); return (+p[0])*60+(+p[1]); }
+ function fmtLeft(sec){ var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60; return (h?h+':':'')+('0'+m).slice(-2)+':'+('0'+s).slice(-2); }
+ var timer=null;
+ function paint(){
+  var t=today();
+  var hero=document.getElementById('pt-hero'), list=document.getElementById('pt-list');
+  if(!t){ hero.innerHTML='<small>مواقيت اليوم</small><div class="nm">لسه ما وصلتش</div><div class="dt">افتح الرئيسية مرة عشان المواقيت تتحمّل</div>'; list.innerHTML=''; return; }
+  var now=new Date(), nowMin=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+  var next=null;
+  for(var i=0;i<NAMES.length;i++){ var k=NAMES[i][0]; if(k==='Sunrise') continue; if(mins(t[k])>nowMin){ next=[k,NAMES[i][1],t[k]]; break; } }
+  if(!next){ next=['Fajr','الفجر',t.Fajr]; }
+  var leftMin=Math.round((mins(next[2])-nowMin)*60);
+  if(leftMin<0) leftMin+=86400;
+  var hij='';
+  try{ hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now); }catch(e){}
+  var gre=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
+  hero.innerHTML='<small>الصلاة القادمة</small><div class="nm">'+next[1]+' · '+next[2]+'</div><div class="cd" id="pt-cd">بعد '+fmtLeft(Math.max(0,leftMin))+'</div><div class="dt">'+gre+(hij?' · '+hij+' هـ':'')+'</div>';
+  list.innerHTML=NAMES.map(function(p){
+   var k=p[0], nm=p[1], isNext=(k===next[0]);
+   var bell=(k==='Sunrise')? '<button class="pt-bell" disabled aria-label="الشروق">—</button>'
+    : '<button class="pt-bell'+(bells[k]?' on':'')+'" data-bell="'+k+'" aria-label="جرس '+nm+'">'+(bells[k]?'🔔':'🔕')+'</button>';
+   return '<div class="pt-row'+(isNext?' next':'')+'"><span class="n">'+nm+'</span><span class="t">'+t[k]+'</span>'+bell+'</div>';
+  }).join('');
+ }
+ function tick(){ var el=document.getElementById('pt-cd'); if(!el) return; }
+ function open(){ document.getElementById('pt').classList.add('on'); paint(); if(timer) clearInterval(timer); timer=setInterval(function(){ if(!document.getElementById('pt').classList.contains('on')){ clearInterval(timer); timer=null; return; } paint(); }, 1000); }
+ document.addEventListener('click',function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  if(t.id==='ptx'){ document.getElementById('pt').classList.remove('on'); if(timer){ clearInterval(timer); timer=null; } return; }
+  var b=t.closest('[data-bell]'); if(b){ var k=b.getAttribute('data-bell'); bells[k]=!bells[k]; try{ localStorage.setItem(BK, JSON.stringify(bells)); }catch(e){} paint(); return; }
+  var c=t.closest('[data-go="prayer"]'); if(c){ e.preventDefault(); open(); return; }
+ },true);
+ window.openPrayerTimes=open;
 })();
 </script>
 
