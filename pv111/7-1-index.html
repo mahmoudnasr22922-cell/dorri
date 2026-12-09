@@ -60,6 +60,11 @@ function mount(){document.body.appendChild(d);show(0)}
 if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
 })();
 </script>
+<style>
+/* adhkar / dua text: AmalUI has no glyphs for tanzil marks (U+06E2 small high meem, U+06E5)
+   or for the double damma ligature, so Quranic words rendered like «أَحَدُ» instead of «أَحَدٌۢ». */
+.amal-dua, .amal-dua p { font-family: 'AmalQuran', 'Noto Naskh Arabic', serif; }
+</style>
 </head>
 <body><div id="root"></div><style>
 #stb{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:2147482000;border:0;border-radius:24px;background:#3b2a16;color:#fff;font:800 15px Cairo,system-ui,sans-serif;padding:12px 18px;box-shadow:0 3px 10px #0004;direction:rtl}
