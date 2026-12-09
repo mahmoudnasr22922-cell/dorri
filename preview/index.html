@@ -2225,5 +2225,248 @@ window.__adhkarAudio={play:function(n){queue=null;play(n,false);},stop:stopAll,m
 })();
 
 </script>
+<script id="swipe-js">
+(function(){
+'use strict';
+/* السحب للرجوع: من حرف الشاشة أو سحب سريع، مع سحب مرئي، من غير ما يعطل التمرير العمودي */
+var EDGE=44;          /* عرض منطقة الحرف */
+var TRIG=70;          /* أقل مسافة أفقية للرجوع */
+var FAST=0.55;        /* سرعة بكسل/مللي للرجوع السريع */
+var startX=0,startY=0,startT=0,tracking=false,decided=false,active=false,axis=null;
+var ghost=null, layer=null;
+
+function isBackable(){
+  /* فيه شاشة جوّه؟ التطبيق بيحط زر رجوع في الشاشات المفتوحة */
+  if(document.querySelector('.amal-akback')) return true;
+  if(document.querySelector('[data-back], .amal-back, .amal-settitle + .amal-chips')) return false;
+  return false;
+}
+function scrollableX(node){
+  var el=node;
+  while(el&&el!==document.body){
+    if(el.nodeType===1){
+      var st=getComputedStyle(el);
+      if((st.overflowX==='auto'||st.overflowX==='scroll') && el.scrollWidth>el.clientWidth+4) return true;
+      if(el.classList && (el.classList.contains('amal-chips')||el.classList.contains('amal-settitle')||el.tagName==='SELECT'||el.tagName==='INPUT'||el.tagName==='TEXTAREA')) return true;
+    }
+    el=el.parentNode;
+  }
+  return false;
+}
+function mainLayer(){
+  return document.querySelector('.amal-scroll') || document.querySelector('.amal-pad') || document.body.firstElementChild;
+}
+function clearGhost(){
+  if(ghost&&ghost.parentNode) ghost.parentNode.removeChild(ghost);
+  ghost=null;
+}
+function showGhost(x){
+  if(!ghost){
+    ghost=document.createElement('div');
+    ghost.style.cssText='position:fixed;top:0;bottom:0;width:3px;background:#1f7a4d;opacity:.55;z-index:99999;pointer-events:none;transition:opacity .12s';
+    document.body.appendChild(ghost);
+  }
+  ghost.style.left=(x-1)+'px';
+  ghost.style.opacity=String(Math.min(.75, .25+x/260));
+}
+function drag(x){
+  layer=layer||mainLayer();
+  if(!layer) return;
+  var d=Math.min(Math.max(0,x), 140);
+  layer.style.transition='none';
+  layer.style.transform='translateX('+d+'px)';
+  layer.style.opacity=String(Math.max(.55, 1-d/420));
+  showGhost(x);
+}
+function reset(){
+  if(layer){ layer.style.transition='transform .16s ease, opacity .16s ease'; layer.style.transform=''; layer.style.opacity=''; }
+  clearGhost();
+  layer=null; tracking=false; decided=false; active=false; axis=null;
+}
+function onStart(e){
+  if(e.touches.length!==1) return;
+  var t=e.touches[0];
+  startX=t.clientX; startY=t.clientY; startT=Date.now();
+  decided=false; active=false; axis=null;
+  tracking=!scrollableX(e.target);
+}
+function onMove(e){
+  if(!tracking||e.touches.length!==1) return;
+  var t=e.touches[0], dx=t.clientX-startX, dy=t.clientY-startY;
+  if(!decided){
+    if(Math.abs(dx)<8 && Math.abs(dy)<8) return;
+    decided=true;
+    if(Math.abs(dx) > Math.abs(dy)*1.4){
+      /* لازم يبدأ من حرف الشاشة أو يكون سريع جدًا */
+      var fromEdge = startX <= EDGE || startX >= (window.innerWidth-EDGE);
+      var dt=Math.max(1, Date.now()-startT);
+      var fast=Math.abs(dx)/dt > 0.9;
+      var dirOk = (startX<=EDGE && dx>0) || (startX>=(window.innerWidth-EDGE) && dx<0) || (fast && dx>0);
+      active = (fromEdge||fast) && dirOk && isBackable();
+    }
+    if(!active){ tracking=false; return; }
+  }
+  if(!active) return;
+  if(e.cancelable) e.preventDefault();
+  drag(Math.abs(dx));
+}
+function onEnd(e){
+  if(!tracking){ return; }
+  var t=(e.changedTouches&&e.changedTouches[0])||null;
+  var dx=t?t.clientX-startX:0;
+  var dt=Math.max(1, Date.now()-startT);
+  var speed=Math.abs(dx)/dt;
+  var go = active && (Math.abs(dx)>=TRIG || speed>=FAST);
+  reset();
+  if(go){ try{ history.back(); }catch(err){} }
+}
+function boot(){
+  document.addEventListener('touchstart',onStart,{passive:true});
+  document.addEventListener('touchmove',onMove,{passive:false});
+  document.addEventListener('touchend',onEnd,{passive:true});
+  document.addEventListener('touchcancel',function(){ reset(); },{passive:true});
+  window.addEventListener('popstate',function(){ reset(); });
+  window.__swipeBack={enabled:function(){return isBackable()},reset:reset};
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+
+</script>
+<script id="rem-js">
+(function(){
+'use strict';
+/* تذكيرات: الأيام البيض، الاثنين والخميس، الأشهر الحرم */
+var MONTHS=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+var HURUM=[11,12,1,7];
+var HADITH={
+ white:{
+  t:'صيام الأيام البيض',
+  body:'عَنْ أَبِي ذَرٍّ رَضِيَ اللَّهُ عَنْهُ قَالَ: أَمَرَنَا رَسُولُ اللَّهِ ﷺ أَنْ نَصُومَ مِنَ الشَّهْرِ ثَلاَثَةَ أَيَّامِ الْبِيضِ: ثَلاَثَ عَشْرَةَ وَأَرْبَعَ عَشْرَةَ وَخَمْسَ عَشْرَةَ.',
+  src:'رواه النسائي (٢٤٢٢) وحسّنه الألباني في صحيح سنن النسائي.'
+ },
+ monthday:{
+  t:'صيام الاثنين والخميس',
+  body:'عَنْ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا قَالَتْ: كَانَ النَّبِيُّ ﷺ يَتَحَرَّى صَوْمَ الاِثْنَيْنِ وَالْخَمِيسِ.',
+  src:'رواه الترمذي (٧٤٥) وقال: حديث حسن غريب من هذا الوجه.'
+ },
+ hurum:{
+  t:'الأشهر الحرم',
+  body:'قَالَ رَسُولُ اللَّهِ ﷺ: «إِنَّ الزَّمَانَ قَدِ اسْتَدَارَ كَهَيْئَتِهِ يَوْمَ خَلَقَ اللَّهُ السَّمَواتِ وَالأَرْضَ، السَّنَةُ اثْنَا عَشَرَ شَهْرًا، مِنْهَا أَرْبَعَةٌ حُرُمٌ، ثَلاَثَةٌ مُتَوَالِيَاتٌ: ذُو القَعْدَةِ، وَذُو الحِجَّةِ، وَالمُحَرَّمُ، وَرَجَبُ مُضَرَ الَّذِي بَيْنَ جُمَادَى وَشَعْبَانَ».',
+  src:'رواه البخاري (٣١٩٧) ومسلم (١٦٧٩).\nوقَالَ اللَّهُ تَعَالَى: ﴿إِنَّ عِدَّةَ ٱلشُّهُورِ عِندَ ٱللَّهِ ٱثْنَا عَشَرَ شَهْرًا فِى كِتَٰبِ ٱللَّهِ يَوْمَ خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ مِنْهَآ أَرْبَعَةٌ حُرُمٌ﴾ [التوبة: ٣٦].'
+ }
+};
+function ar(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}); }
+function hijri(d){
+  try{
+    var f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'Africa/Cairo'});
+    var p=f.formatToParts(d), o={};
+    for(var i=0;i<p.length;i++) o[p[i].type]=p[i].value;
+    return {d:parseInt(o.day,10),m:parseInt(o.month,10),y:parseInt(o.year,10)};
+  }catch(e){ return null; }
+}
+function dayKey(d){ return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function dismissed(key){ try{ return localStorage.getItem('dorri.rem.d.'+dayKey(new Date()))===key; }catch(e){ return false; } }
+function dismiss(key){ try{ localStorage.setItem('dorri.rem.d.'+dayKey(new Date()),key); }catch(e){} }
+
+function el(tag,cls,txt){ var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e; }
+function css(){
+  if(document.getElementById('rem-css')) return;
+  var st=document.createElement('style'); st.id='rem-css';
+  st.textContent=[
+   '.rem-wrap{margin:10px 0 4px}',
+   '.rem-card{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;background:#fffdf5;border:1px solid #e6dcc2;margin:8px 0;cursor:pointer}',
+   '.rem-ic{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#eef6ea;display:flex;align-items:center;justify-content:center;font-size:16px;color:#1f7a4d}',
+   '.rem-tx{flex:1 1 auto;min-width:0}',
+   '.rem-tx b{display:block;font-size:13px;color:#3b3128}',
+   '.rem-tx small{display:block;font-size:11px;color:#7b7165;margin-top:2px}',
+   '.rem-x{border:0;background:transparent;font-size:16px;color:#a99c86;padding:4px 6px;cursor:pointer}',
+   '.rem-ov{position:fixed;inset:0;background:rgba(30,24,16,.55);display:flex;align-items:flex-end;justify-content:center;z-index:99998}',
+   '.rem-sheet{background:#fffdf7;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px 16px 22px;max-height:80vh;overflow:auto}',
+   '.rem-sheet h3{margin:0 0 8px;font-size:15px;color:#3b3128}',
+   '.rem-sheet p{margin:8px 0;font-size:14px;line-height:1.9;color:#3b3128}',
+   '.rem-sheet .src{font-size:11px;color:#8a8172;white-space:pre-line;line-height:1.7;margin-top:10px}',
+   '.rem-sheet button{margin-top:14px;width:100%;padding:11px;border-radius:12px;border:1px solid #1f7a4d;background:#1f7a4d;color:#fff;font:inherit;cursor:pointer}'
+  ].join('\n');
+  document.head.appendChild(st);
+}
+
+function build(){
+  var now=new Date();
+  var h=hijri(now); if(!h) return null;
+  var t=new Date(now.getTime()+86400000); var ht=hijri(t);
+  var items=[];
+  /* الأيام البيض */
+  if(h.d>=12 && h.d<=15){
+    var sub = h.d===12 ? ('غدًا ' + ar(13) + ' من ' + MONTHS[h.m-1] + ' — أول الأيام البيض') : ('اليوم ' + ar(h.d) + ' من ' + MONTHS[h.m-1] + ' — من الأيام البيض');
+    items.push({k:'white', ic:'🌙', title:HADITH.white.t, sub:sub, data:HADITH.white});
+  }
+  /* الاثنين والخميس */
+  var wd=now.getDay(), twd=t.getDay();
+  if(wd===1||wd===4){
+    items.push({k:'md', ic:'📅', title:HADITH.monthday.t, sub:'اليوم ' + (wd===1?'الاثنين':'الخميس') + ' — صيام تطوّع', data:HADITH.monthday});
+  } else if(twd===1||twd===4){
+    items.push({k:'md', ic:'📅', title:HADITH.monthday.t, sub:'غدًا ' + (twd===1?'الاثنين':'الخميس') + ' — صيام تطوّع', data:HADITH.monthday});
+  }
+  /* الأشهر الحرم */
+  if(HURUM.indexOf(h.m)>=0){
+    items.push({k:'hr', ic:'🕌', title:HADITH.hurum.t, sub:'إحنا في شهر ' + MONTHS[h.m-1] + ' — أحد الأشهر الحرم', data:HADITH.hurum});
+  } else if(h.m===6 && h.d>=28 && ht && ht.m===7){
+    items.push({k:'hr', ic:'🕌', title:HADITH.hurum.t, sub:'بعد ' + (30-h.d<=1?'يوم':'يومين') + ' يبدأ شهر رجب — أحد الأشهر الحرم', data:HADITH.hurum});
+  }
+  return items;
+}
+
+function openSheet(data){
+  var ov=el('div','rem-ov');
+  var sh=el('div','rem-sheet');
+  sh.appendChild(el('h3',null,data.t));
+  sh.appendChild(el('p',null,data.body));
+  var s=el('div','src',data.src); sh.appendChild(s);
+  var b=el('button',null,'تمام'); b.type='button';
+  b.addEventListener('click',function(){ if(ov.parentNode) ov.parentNode.removeChild(ov); });
+  sh.appendChild(b);
+  ov.appendChild(sh);
+  ov.addEventListener('click',function(e){ if(e.target===ov && ov.parentNode) ov.parentNode.removeChild(ov); });
+  document.body.appendChild(ov);
+}
+
+function mount(){
+  var items=build(); if(!items||!items.length) return;
+  var scroll=document.querySelector('.amal-scroll'); if(!scroll) return;
+  if(!document.querySelector('.amal-tile')) return;   /* الرئيسية بس */
+  if(scroll.querySelector('.rem-wrap')) return;
+  css();
+  var wrap=el('div','rem-wrap');
+  var shown=0;
+  for(var i=0;i<items.length;i++){
+    (function(it){
+      if(dismissed(it.k)) return;
+      var c=el('div','rem-card');
+      c.appendChild(el('div','rem-ic',it.ic));
+      var tx=el('div','rem-tx');
+      tx.appendChild(el('b',null,it.title));
+      tx.appendChild(el('small',null,it.sub));
+      c.appendChild(tx);
+      var x=el('button','rem-x','✕'); x.type='button'; x.setAttribute('aria-label','إخفاء');
+      x.addEventListener('click',function(e){ e.stopPropagation(); dismiss(it.k); if(c.parentNode) c.parentNode.removeChild(c); });
+      c.appendChild(x);
+      c.addEventListener('click',function(){ openSheet(it.data); });
+      wrap.appendChild(c); shown++;
+    })(items[i]);
+  }
+  if(!shown) return;
+  scroll.insertBefore(wrap, scroll.firstChild);
+}
+
+function boot(){
+  mount();
+  new MutationObserver(function(){ if(!document.querySelector('.rem-wrap')) mount(); }).observe(document.body,{childList:true,subtree:true});
+  setInterval(function(){ if(!document.querySelector('.rem-wrap')) mount(); }, 2500);
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+window.__reminders={build:build, hijri:function(){return hijri(new Date())}};
+})();
+
+</script>
 </body>
 </html>
