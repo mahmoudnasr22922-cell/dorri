@@ -2035,7 +2035,7 @@ function scan(){
  else { if(host.parentNode) host.parentNode.removeChild(host); hostEl=null; root=null; }
 }
 function boot(){
- fetch('./assets/quran.json',{cache:'force-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+ (fetch('./quran.json',{cache:'force-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(d){ if(d&&d.surahs) return d; return fetch('./assets/quran.json',{cache:'force-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}); })).then(function(d){
   if(!d||!d.surahs){ return; }
   DATA=d; loadSaved(); scan();
  }).catch(function(){});
