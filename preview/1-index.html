@@ -1654,16 +1654,27 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
  var bells={};
  try{ bells=JSON.parse(localStorage.getItem(BK)||'{}')||{}; }catch(e){ bells={}; }
  if(!Object.keys(bells).length){ bells={Fajr:true,Dhuhr:true,Asr:true,Maghrib:true,Isha:true}; }
+ var LIVE=null, COORDS=null;
+ function cacheKey(){ var d=new Date(), y=d.getFullYear(), m=('0'+(d.getMonth()+1)).slice(-2);
+  for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k && k.indexOf('amal.cal.v1:')===0 && k.slice(-7)===y+'-'+m) return k; } return null; }
  function today(){
-  var d=new Date(), y=d.getFullYear(), m=('0'+(d.getMonth()+1)).slice(-2), day=String(d.getDate());
-  var key=null;
-  for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k && k.indexOf('amal.cal.v1:')===0 && k.slice(-7)===y+'-'+m){ key=k; break; } }
-  if(!key) return null;
+  var d=new Date(), day=String(d.getDate());
+  if(LIVE) return LIVE;
+  var key=cacheKey(); if(!key) return null;
   var all={}; try{ all=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){ return null; }
   var t=all[day]||all[String(parseInt(day,10))];
-  if(!t) return null;
-  return t;
-}
+  return t||null;
+ }
+ function loadLive(){
+  var key=cacheKey(); if(!key) return;
+  var parts=key.split(':');
+  COORDS={lat:parts[1], lng:parts[2], method:parts[3]||'5'};
+  var d=new Date(), ds=('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear();
+  var u='https://api.aladhan.com/v1/timings/'+ds+'?latitude='+COORDS.lat+'&longitude='+COORDS.lng+'&method='+COORDS.method;
+  fetch(u).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    if(j && j.data && j.data.timings){ var t=j.data.timings; LIVE={Fajr:t.Fajr,Sunrise:t.Sunrise,Dhuhr:t.Dhuhr,Asr:t.Asr,Maghrib:t.Maghrib,Isha:t.Isha}; paint(); }
+  }).catch(function(){});
+ }
  function mins(hhmm){ var p=String(hhmm).split(':'); return (+p[0])*60+(+p[1]); }
  function fmtLeft(sec){ var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60; return (h?h+':':'')+('0'+m).slice(-2)+':'+('0'+s).slice(-2); }
  var timer=null;
@@ -1689,7 +1700,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
   }).join('');
  }
  function tick(){ var el=document.getElementById('pt-cd'); if(!el) return; }
- function open(){ document.getElementById('pt').classList.add('on'); paint(); if(timer) clearInterval(timer); timer=setInterval(function(){ if(!document.getElementById('pt').classList.contains('on')){ clearInterval(timer); timer=null; return; } paint(); }, 1000); }
+ function open(){ document.getElementById('pt').classList.add('on'); paint(); loadLive(); if(timer) clearInterval(timer); timer=setInterval(function(){ if(!document.getElementById('pt').classList.contains('on')){ clearInterval(timer); timer=null; return; } paint(); }, 1000); }
  document.addEventListener('click',function(e){
   var t=e.target; if(!t||!t.closest) return;
   if(t.id==='ptx'){ document.getElementById('pt').classList.remove('on'); if(timer){ clearInterval(timer); timer=null; } return; }
