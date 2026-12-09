@@ -1,0 +1,36 @@
+name: apk105-publish
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: join parts
+        run: |
+          cat apk105/part01.bin apk105/part02.bin apk105/part03.bin apk105/part04.bin apk105/part05.bin apk105/part06.bin > dorri.apk
+          ls -l dorri.apk
+          echo "4a296f23a35a0b15229c2baaf6bbcf4bd55248b09ebaf5766c7b31879d0ee93c  dorri.apk" | sha256sum -c -
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > notes.md <<'EOF'
+          دُرّي 105
+          - قصص الصحابة: ٢٨٨ شخصًا و٥٨٥ قصة
+          - تصحيح خط النص القرآني في الأذكار
+          - إذاعة القرآن الكريم من القاهرة ضمن الإذاعات
+          - تنبيهات الصلاة والبوصكاست
+          EOF
+          gh release create v105 --target main --title "دُرّي 105" --notes-file notes.md ./dorri.apk#dorri.apk
+      - name: cleanup
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git rm -r -q apk105 || true
+          git commit -m "cleanup apk105 chunks" || true
+          git push || true
