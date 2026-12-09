@@ -745,7 +745,6 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       + '<button type="button" class="lib-card" data-go="radio"><i>بث</i><b>إذاعة القرآن</b><small class="lib-sub-radio">بث مباشر للقرّاء</small></button>'
       + '<button type="button" class="lib-card" data-go="prayer"><i>وقت</i><b>مواقيت الصلاة</b><small>الوقت والجرس</small></button>'
       + '<button type="button" class="lib-card" data-go="adhan"><i>أذن</i><b>صوت المؤذن</b><small>اختار الصوت واسمعه</small></button>'
-      + '<button type="button" class="lib-card" data-go="zakat"><i>زكا</i><b>حاسبة الزكاة</b><small>المال والأنعام والثمار</small></button>'
       + '</div>'
     );
     back.querySelector('.tad-x').onclick = closeSheet;
@@ -1151,6 +1150,11 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
         if(RADIO){ done(); } else { fetch('./assets/radio.json').then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d&&d.stations){ RADIO=d; done(); } }).catch(function(){}); }
       };
       grid.appendChild(t2);
+      var t3 = document.createElement('button');
+      t3.type='button'; t3.className='amal-tile g1'; t3.setAttribute('data-hometile','zakat');
+      t3.setAttribute('data-go','zakat');
+      t3.innerHTML='<i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M7 7.5h7.5a2.5 2.5 0 0 1 0 5H9.5a2.5 2.5 0 0 0 0 5H17"/></svg></i><span>حاسبة الزكاة</span>';
+      grid.appendChild(t3);
     }
   }
   function addSearchBtn(){
