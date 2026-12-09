@@ -67,6 +67,10 @@ if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount
 .amal-setbar .amal-chips{scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent 100%)}
 .amal-setbar .amal-chips button{scroll-snap-align:start}
 </style>
+<style id="amal-quran-map">
+/* خريطة تصحيح نص القرآن: أي نص فيه علامات قرآنية يتعرض بخط المصحف */
+.amal-q,.amal-dua,.amal-dua p,.amal-dua div{font-family:'AmalQuran','AmalNaskhB','Noto Naskh Arabic',serif!important;}
+</style>
 </head>
 <body><div id="root"></div><style>
 #stb{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:2147482000;border:0;border-radius:24px;background:#3b2a16;color:#fff;font:800 15px Cairo,system-ui,sans-serif;padding:12px 18px;box-shadow:0 3px 10px #0004;direction:rtl}
@@ -1318,6 +1322,27 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     if (mo) mo.observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<script id="amal-quran-tagger">
+(function(){
+  var RE=/[\u0671\u06E2\u06E5\u06E6\uFDFA]/;
+  var raf=0;
+  function tag(){
+    raf=0;
+    var els=document.body.querySelectorAll('*');
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      if(e.children.length) continue;
+      var t=e.textContent;
+      if(!t) continue;
+      if(RE.test(t)){ if(!e.classList.contains('amal-q')) e.classList.add('amal-q'); }
+    }
+  }
+  function queue(){ if(!raf) raf=requestAnimationFrame(tag); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',queue);
+  else queue();
+  new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })();
 </script>
 </body>
