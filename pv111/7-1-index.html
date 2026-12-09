@@ -60,10 +60,9 @@ function mount(){document.body.appendChild(d);show(0)}
 if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
 })();
 </script>
-<style>
-/* adhkar / dua text: AmalUI has no glyphs for tanzil marks (U+06E2 small high meem, U+06E5)
-   or for the double damma ligature, so Quranic words rendered like «أَحَدُ» instead of «أَحَدٌۢ». */
-.amal-dua, .amal-dua p { font-family: 'AmalQuran', 'Noto Naskh Arabic', serif; }
+<style id="amal-quran-map">
+/* خريطة تصحيح نص القرآن: أي نص فيه علامات قرآنية يتعرض بخط المصحف */
+.amal-q,.amal-dua,.amal-dua p,.amal-dua div{font-family:'AmalQuran','AmalNaskhB','Noto Naskh Arabic',serif!important;}
 </style>
 </head>
 <body><div id="root"></div><style>
@@ -302,6 +301,27 @@ body.md-shopen #mdtop{display:none!important}
 <script>
 (function(){var t=document.createElement('button');t.id='mdtop';t.setAttribute('aria-label','إظهار أو إخفاء شريط إعدادات المصحف');
 t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');if(m)m.click()};document.body.appendChild(t)})();
+</script>
+<script id="amal-quran-tagger">
+(function(){
+  var RE=/[\u0671\u06E2\u06E5\u06E6\uFDFA]/;
+  var raf=0;
+  function tag(){
+    raf=0;
+    var els=document.body.querySelectorAll('*');
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      if(e.children.length) continue;
+      var t=e.textContent;
+      if(!t) continue;
+      if(RE.test(t)){ if(!e.classList.contains('amal-q')) e.classList.add('amal-q'); }
+    }
+  }
+  function queue(){ if(!raf) raf=requestAnimationFrame(tag); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',queue);
+  else queue();
+  new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
 </script>
 </body>
 </html>
