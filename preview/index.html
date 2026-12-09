@@ -1390,6 +1390,12 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
 #zk .zk-warn{margin-top:10px;padding:12px;border-radius:12px;background:#fff5e6;border:1px solid #f0c98a;color:#7a4b00;line-height:1.8;font-size:14px}
 #zk .zk-src{margin:14px 2px 0;font-size:12px;color:#6d6459;line-height:1.9}
 #zk .zk-src a{color:#1f6b4a}
+#zk .zk-meth{display:flex;gap:8px;margin:6px 0 4px}
+#zk .zk-mbtn{flex:1;text-align:right;padding:10px 12px;border-radius:14px;border:1px solid #e5dbcb;background:#fff;font:inherit;color:#3b3128;line-height:1.5}
+#zk .zk-mbtn b{display:block;font-size:14px}
+#zk .zk-mbtn small{color:#7b7165;font-size:11px}
+#zk .zk-mbtn.on{background:#1f6b4a;border-color:#1f6b4a;color:#fff}
+#zk .zk-mbtn.on small{color:#cfe6d8}
 #zk .zk-bar{position:fixed;bottom:0;right:0;left:0;background:#241d16;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;z-index:3}
 #zk .zk-bar small{display:block;font-weight:500;color:#c9c0b2;font-size:11px}
 #zk table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
@@ -1410,20 +1416,29 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
  <div class="zk-pane on" id="zk-mal">
   <div class="zk-card open"><div class="zk-head">المال النقدي <span>نصاب وحول</span></div>
    <div class="zk-body">
+    <label>طريقة الحساب</label>
+    <div class="zk-meth">
+     <button type="button" class="zk-mbtn" data-meth="dar"><b>دار الإفتاء المصرية</b><small>٨٥ جم ذهب عيار ٢١ · حول قمري · ٢٫٥٪</small></button>
+     <button type="button" class="zk-mbtn" data-meth="lower"><b>الأدنى بين الذهب والفضة</b><small>الأحظ للفقراء · مذهب الجمهور</small></button>
+    </div>
     <label>المبلغ المتوفر</label>
     <div class="zk-row">
      <div><input id="zk-amt" type="number" inputmode="decimal" placeholder="0" value=""></div>
      <div><select id="zk-cur"><option>EGP</option><option>SAR</option><option>AED</option><option>USD</option><option>KWD</option><option>QAR</option><option>JOD</option></select></div>
     </div>
-    <label>سعر جرام الذهب عيار ٢٤ الآن (بعملة الحساب)</label>
-    <input id="zk-gold" type="number" inputmode="decimal" placeholder="مثال ٤٨٠٠">
-    <label>سعر جرام الفضة الآن (اختياري — الأدنى هو الأحظ للفقراء)</label>
-    <input id="zk-silver" type="number" inputmode="decimal" placeholder="مثال ٦٠">
+    <div class="zk-row">
+     <div><label>سعر جرام الذهب الآن (بعملة الحساب)</label><input id="zk-gold" type="number" inputmode="decimal" placeholder="مثال ٤٨٠٠"></div>
+     <div><label>العيار</label><select id="zk-karat"><option value="21">٢١</option><option value="24">٢٤</option></select></div>
+    </div>
+    <div id="zk-silver-wrap" style="display:none">
+     <label>سعر جرام الفضة الآن (بعملة الحساب)</label>
+     <input id="zk-silver" type="number" inputmode="decimal" placeholder="مثال ٦٠">
+    </div>
     <label><input id="zk-haul" type="checkbox" style="width:auto;margin-inline-end:6px">مرَّ على المال حول هجري كامل</label>
     <div id="zk-mal-out"></div>
    </div>
   </div>
-  <div class="zk-src">المصدر: نصاب الذهب ٨٥ جرامًا، والفضة ٥٩٥ جرامًا، والأوراق النقدية بقيمة أدنى النصابين، والمقدار ربع العشر (٢٫٥٪) بعد حولان الحول — إسلام ويب، فتوى ٤١٥٤٧ وفتوى ٣٦٨٥٠٦ (مذهب الجمهور).</div>
+  <div class="zk-src">المصدر: دار الإفتاء المصرية — فتوى «مقدار نصاب زكاة المال» رقم ١١٦٥٣: النصاب ٨٥ جرامًا من الذهب عيار ٢١، وربع العشر ٢٫٥٪ بعد حول قمري. وطريقة الأدنى: إسلام ويب فتوى ٤١٥٤٧ وفتوى ٣٦٨٥٠٦ (٨٥ جم ذهب أو ٥٩٥ جم فضة، والأقل، وهو الأحظ للفقراء).</div>
  </div>
 
  <div class="zk-pane" id="zk-anam">
@@ -1472,23 +1487,34 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
  function fmt(n){ if(!isFinite(n)) return '—'; var r=Math.round(n*100)/100; return r.toLocaleString('en-US'); }
  var ACT='mal';
  function setTotal(v,note,t){ if(t&&t!==ACT) return; $('zk-total').textContent=v; $('zk-note').textContent=note||''; }
+ var METH='';
  function calcMal(){
-  var a=parseFloat($('zk-amt').value||'0'), g=parseFloat($('zk-gold').value||'0'), s=parseFloat($('zk-silver').value||'0');
-  var out=$('zk-mal-out'); var cur=$('zk-cur').value;
+  var a=parseFloat($('zk-amt').value||'0'), g=parseFloat($('zk-gold').value||'0'), sv=parseFloat($('zk-silver').value||'0');
+  var karat=$('zk-karat').value, cur=$('zk-cur').value, out=$('zk-mal-out');
+  if(!METH){ out.innerHTML='<div class="zk-warn">اختار طريقة الحساب الأول: دار الإفتاء المصرية، أو الأدنى بين الذهب والفضة. من غير اختيار مفيش رقم.</div>'; setTotal('—','اختار طريقة الحساب','mal'); return; }
   if(!(a>0)){ out.innerHTML=''; setTotal('—','املأ المبلغ','mal'); return; }
-  var nis=[];
-  if(g>0) nis.push({k:'الذهب (٨٥ جم)', v:85*g});
-  if(s>0) nis.push({k:'الفضة (٥٩٥ جم)', v:595*s});
-  if(!nis.length){ out.innerHTML='<div class="zk-warn">لازم تدخل سعر جرام الذهب أو الفضة النهاردة، عشان نحدد النصاب بعملة الحساب. مفيش سعر افتراضي، ومن غير سعر النهاردة مفيش رقم نطلعه.</div>'; setTotal('—','محتاج سعر الذهب أو الفضة','mal'); return; }
-  nis.sort(function(x,y){return x.v-y.v});
-  var n=nis[0], due=a*0.025;
+  if(!(g>0)){ out.innerHTML='<div class="zk-warn">لازم تدخل سعر جرام الذهب عيار '+karat+' النهاردة بعملة الحساب. مفيش سعر افتراضي.</div>'; setTotal('—','محتاج سعر الذهب','mal'); return; }
+  var nisab=0, how='';
+  if(METH==='dar'){
+   nisab=85*g; how='دار الإفتاء المصرية — ٨٥ جرام ذهب عيار '+karat;
+  } else {
+   if(!(sv>0)){ out.innerHTML='<div class="zk-warn">في طريقة الأدنى لازم سعر جرام الفضة كمان، عشان نقارن نصاب الذهب بنصاب الفضة وناخد الأقل.</div>'; setTotal('—','محتاج سعر الفضة','mal'); return; }
+   var ng=85*g, ns=595*sv;
+   nisab=Math.min(ng,ns);
+   how='الأدنى بين نصاب الذهب ('+fmt(ng)+' '+cur+' = ٨٥ جم × عيار '+karat+') ونصاب الفضة ('+fmt(ns)+' '+cur+' = ٥٩٥ جم)';
+  }
   var html='<div class="zk-res">';
-  html+='النصاب: '+fmt(n.v)+' '+cur+' ('+n.k+')<br>';
+  html+='النصاب: '+fmt(nisab)+' '+cur+'<br>';
   html+='المال: '+fmt(a)+' '+cur+'<br>';
-  if(a<n.v){ html+='</div><div class="zk-warn">المال أقل من النصاب، فلا زكاة فيه.</div>'; setTotal('لا زكاة','أقل من النصاب','mal'); out.innerHTML=html; return; }
+  if(a<nisab){ html+='</div><div class="zk-warn">المال أقل من النصاب، فلا زكاة فيه.</div>'; setTotal('لا زكاة','أقل من النصاب','mal'); out.innerHTML=html; return; }
   if(!$('zk-haul').checked){ html+='</div><div class="zk-warn">المال بلغ النصاب، لكن لسه ما مرّش عليه حول هجري كامل، فما تجبش الزكاة إلا بعد الحول.</div>'; setTotal('لسه','الحول ما تمّ','mal'); out.innerHTML=html; return; }
+  var due=a*0.025;
   html+='الواجب (٢٫٥٪): <b>'+fmt(due)+' '+cur+'</b></div>';
+  html+='<div class="zk-src" style="margin-top:8px">اتحسبت بطريقة '+(METH==='dar'?'دار الإفتاء المصرية':'الأدنى بين الذهب والفضة (الأحظ للفقراء)')+' بعيار '+karat+' ونصاب '+fmt(nisab)+' '+cur+'.';
+  if(METH==='lower') html+='<br>دي طريقة الأحظ للفقراء، وفي رأي تاني عند بعض أهل العلم بيعتبر نصاب الذهب لوحده.';
+  html+='</div>';
   out.innerHTML=html; setTotal(fmt(due)+' '+cur,'ربع العشر','mal');
+ }
  }
  function calcAnam(){
   var kind=$('zk-kind').value, c=parseInt($('zk-cnt').value||'0',10);
@@ -1528,6 +1554,13 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
   if(t.closest && t.closest('[data-go="zakat"]')){ e.preventDefault(); open(); return; }
   if(t.id==='zkx'){ $('zk').classList.remove('on'); return; }
   var tb=t.closest && t.closest('#zk .zk-tab'); if(tb){ tab(tb.getAttribute('data-zt')); return; }
+  var mb=t.closest && t.closest('#zk .zk-mbtn');
+  if(mb){
+   METH=mb.getAttribute('data-meth');
+   document.querySelectorAll('#zk .zk-mbtn').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-meth')===METH); });
+   var sw=document.getElementById('zk-silver-wrap'); if(sw) sw.style.display=(METH==='lower')?'block':'none';
+   calcMal(); return;
+  }
   var hd=t.closest && t.closest('#zk .zk-head'); if(hd){ hd.parentNode.classList.toggle('open'); return; }
  },true);
  function zkTopAll(){ var sc=document.querySelector('.amal-scroll'); if(sc) sc.scrollTop=0; try{ window.scrollTo(0,0); }catch(e){} if(document.documentElement) document.documentElement.scrollTop=0; if(document.body) document.body.scrollTop=0; }
