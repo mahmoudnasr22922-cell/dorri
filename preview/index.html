@@ -737,8 +737,10 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
       + '<div class="lib-list">'
       + '<button type="button" class="lib-card" data-go="seerah"><i>سيرة</i><b>السيرة النبوية</b><small class="lib-sub-seerah">الفصول لسه ما وصلتش</small></button>'
-      + '<button type="button" class="lib-card" data-go="nights"><i>ليل</i><b>فرسان الليل</b><small>قيام الليل، ليلة بليلة</small></button>'
-      + '<button type="button" class="lib-card" data-go="sahaba"><i>صحب</i><b>الصحابة وآل البيت</b><small class="lib-sub-sahaba">بطاقات بمصادرها</small></button>'
+      + '<button type="button" class="lib-card" data-go="grp:آل البيت"><i>آل</i><b>آل البيت</b><small>٧ أشخاص</small></button>'
+      + '<button type="button" class="lib-card" data-go="grp:أمهات المؤمنين"><i>أمه</i><b>أمهات المؤمنين</b><small>١١ أمًّا</small></button>'
+      + '<button type="button" class="lib-card" data-go="grp:الخلفاء الراشدون"><i>خلف</i><b>الخلفاء الراشدون</b><small>٣ خلفاء</small></button>'
+      + '<button type="button" class="lib-card" data-go="grp:الصحابة"><i>صحب</i><b>الصحابة</b><small>٢٦٧ صحابيًّا</small></button>'
       + '<button type="button" class="lib-card" data-go="pod"><i>صوت</i><b>بودكاست</b><small class="lib-sub-pod">١٣ سلسلة · ٦٠ حلقة</small></button>'
       + '<button type="button" class="lib-card" data-go="radio"><i>بث</i><b>إذاعة القرآن</b><small class="lib-sub-radio">بث مباشر للقرّاء</small></button>'
       + '<button type="button" class="lib-card" data-go="zakat"><i>زكا</i><b>حاسبة الزكاة</b><small>المال والأنعام والثمار</small></button>'
@@ -749,7 +751,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       b.onclick = function(){
         var go = b.getAttribute('data-go');
         if(go === 'seerah') openSeerah();
-        else if(go === 'nights') openNights();
+        else if(go.indexOf('grp:') === 0) openSahabaHome(go.slice(4));
         else if(go === 'sahaba') openSahabaHome();
         else if(go === 'radio') openRadio();
         else if(go === 'pod') openPodcast();
@@ -885,7 +887,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     var s = t.replace(/^(آل البيت|الخلفاء الراشدون|الخلفاء الراشدين|أمهات المؤمنين)\s*[،,]\s*/, '').trim();
     return s || t;
   }
-  function openSahabaHome(){
+  function openSahabaHome(onlyGroup){
     var back = libSheet(
       '<div class="tad-head"><div><b>الصحابة وآل البيت</b><small class="sb2"></small></div>'
       + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
@@ -906,6 +908,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
           if(ia < 0) ia = 99; if(ib < 0) ib = 99;
           return ia - ib;
         });
+        if(onlyGroup){ tags = tags.filter(function(g){ return g === onlyGroup; }); }
         tags.forEach(function(g){
           var n = STORIES.people.filter(function(p){ return groupOf(p) === g; }).length;
           html += '<p class="sb-group">' + g + ' · ' + num(n) + '</p>';
@@ -1133,6 +1136,20 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     b.innerHTML = '<i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-1.5-1.6-3.4-2.3-6-2.3H4v12.6h2c2.6 0 4.5.7 6 2.3 1.5-1.6 3.4-2.3 6-2.3h2V4.7h-2c-2.6 0-4.5.7-6 2.3z"/><path d="M12 7v12.6"/></svg></i><span>المكتبة</span>';
     b.onclick = libHome;
     grid.appendChild(b);
+    if(!document.querySelector('[data-hometile]')){
+      var t1 = document.createElement('button');
+      t1.type='button'; t1.className='amal-tile g1'; t1.setAttribute('data-hometile','nights');
+      t1.innerHTML='<i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg></i><span>فرسان الليل</span>';
+      t1.onclick = openNights; grid.appendChild(t1);
+      var t2 = document.createElement('button');
+      t2.type='button'; t2.className='amal-tile g1'; t2.setAttribute('data-hometile','radio');
+      t2.innerHTML='<i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></i><span class="rd-tile-lbl">إذاعة القرآن الكريم</span>';
+      t2.onclick = function(){
+        var done = function(){ var i = (radioCur === 0) ? -1 : 0; playRadio(i, function(){ var l=t2.querySelector('.rd-tile-lbl'); if(l) l.textContent = (radioCur===0?'إيقاف الإذاعة':'إذاعة القرآن الكريم'); }); var l=t2.querySelector('.rd-tile-lbl'); if(l) l.textContent = (radioCur===0?'إيقاف الإذاعة':'إذاعة القرآن الكريم'); };
+        if(RADIO){ done(); } else { fetch('./assets/radio.json').then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d&&d.stations){ RADIO=d; done(); } }).catch(function(){}); }
+      };
+      grid.appendChild(t2);
+    }
   }
   function addSearchBtn(){
     var inMushaf = !!document.querySelector('.amal-mushaf');
@@ -1396,7 +1413,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
      <div><input id="zk-amt" type="number" inputmode="decimal" placeholder="0" value=""></div>
      <div><select id="zk-cur"><option>EGP</option><option>SAR</option><option>AED</option><option>USD</option><option>KWD</option><option>QAR</option><option>JOD</option></select></div>
     </div>
-    <label>سعر جرام الذهب عيار ٢٤ الآن (بنفس العملة)</label>
+    <label>سعر جرام الذهب عيار ٢٤ الآن (بعملة الحساب)</label>
     <input id="zk-gold" type="number" inputmode="decimal" placeholder="مثال ٤٨٠٠">
     <label>سعر جرام الفضة الآن (اختياري — الأدنى هو الأحظ للفقراء)</label>
     <input id="zk-silver" type="number" inputmode="decimal" placeholder="مثال ٦٠">
@@ -1460,7 +1477,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
   var nis=[];
   if(g>0) nis.push({k:'الذهب (٨٥ جم)', v:85*g});
   if(s>0) nis.push({k:'الفضة (٥٩٥ جم)', v:595*s});
-  if(!nis.length){ out.innerHTML='<div class="zk-warn">لازم سعر جرام الذهب أو الفضة عشان نحدد النصاب بالعملة. من غير سعر معلوم مفيش رقم نطلعه.</div>'; setTotal('—','محتاج سعر الذهب أو الفضة','mal'); return; }
+  if(!nis.length){ out.innerHTML='<div class="zk-warn">لازم تدخل سعر جرام الذهب أو الفضة النهاردة، عشان نحدد النصاب بعملة الحساب. مفيش سعر افتراضي، ومن غير سعر النهاردة مفيش رقم نطلعه.</div>'; setTotal('—','محتاج سعر الذهب أو الفضة','mal'); return; }
   nis.sort(function(x,y){return x.v-y.v});
   var n=nis[0], due=a*0.025;
   var html='<div class="zk-res">';
