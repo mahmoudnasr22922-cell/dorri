@@ -2066,6 +2066,7 @@ var SRC='https://archive.org/details/2_20250602_20250602_0958';
 var audio=null, curNum=0, queue=null, qi=0;
 
 function ar(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}); }
+function cardNum(zn){ return zn?num(String(zn.textContent).split('/')[0]):0; }
 function num(txt){ var s=String(txt||''), o='', i, ch; for(i=0;i<s.length;i++){ ch=s.charAt(i); var k='٠١٢٣٤٥٦٧٨٩'.indexOf(ch); if(k>=0) o+=k; } return o?parseInt(o,10):0; }
 function el(tag,cls,txt){ var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e; }
 function padTitle(pad){ var h=pad.querySelector('h3'); return h?(h.textContent||'').trim():''; }
@@ -2102,7 +2103,7 @@ function ensureAudio(){
 function markCard(n,on){
   var cards=document.querySelectorAll('.amal-dua'); var i,c;
   for(i=0;i<cards.length;i++){ c=cards[i]; if(c.classList.contains('amal-aq'))continue;
-    var zn=c.querySelector('.amal-zn'); if(zn&&num(zn.textContent)===n){ if(on)c.classList.add('ad-card-on'); else c.classList.remove('ad-card-on'); }
+    var zn=c.querySelector('.amal-zn'); if(zn&&cardNum(zn)===n){ if(on)c.classList.add('ad-card-on'); else c.classList.remove('ad-card-on'); }
   }
 }
 function setBtn(n,on){
@@ -2143,7 +2144,7 @@ function syncAll(){
 function cardNums(pad){
   var out=[], cards=pad.querySelectorAll('.amal-dua'), i, zn, n;
   for(i=0;i<cards.length;i++){ if(cards[i].classList.contains('amal-aq'))continue;
-    zn=cards[i].querySelector('.amal-zn'); n=zn?num(zn.textContent):0;
+    zn=cards[i].querySelector('.amal-zn'); n=cardNum(zn);
     if(n&&AUDIO[n]) out.push(n);
   }
   return out;
@@ -2172,7 +2173,7 @@ function buildPad(pad){
   for(i=0;i<cards.length;i++){
     c=cards[i]; if(c.classList.contains('amal-aq')) continue;
     if(c.querySelector('.ad-btn')) continue;
-    zn=c.querySelector('.amal-zn'); n=zn?num(zn.textContent):0;
+    zn=c.querySelector('.amal-zn'); n=cardNum(zn);
     if(!n||!AUDIO[n]) continue;
     row=el('div','ad-row');
     btn=el('button','ad-btn','▶ سماع الذكر');
