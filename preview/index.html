@@ -2228,107 +2228,129 @@ window.__adhkarAudio={play:function(n){queue=null;play(n,false);},stop:stopAll,m
 <script id="swipe-js">
 (function(){
 'use strict';
-/* السحب للرجوع: من حرف الشاشة أو سحب سريع، مع سحب مرئي، من غير ما يعطل التمرير العمودي */
-var EDGE=44;          /* عرض منطقة الحرف */
-var TRIG=70;          /* أقل مسافة أفقية للرجوع */
-var FAST=0.55;        /* سرعة بكسل/مللي للرجوع السريع */
-var startX=0,startY=0,startT=0,tracking=false,decided=false,active=false,axis=null;
-var ghost=null, layer=null;
+/* السحب للرجوع: من حرف الشاشة أو سحب سريع، مع مؤشر مرئي، من غير ما يعطل التمرير العمودي */
+var EDGE=48, TRIG=70, FAST=0.5;
+var sx=0, sy=0, st=0, tracking=false, decided=false, active=false;
+var ghost=null, layer=null, log={start:0,move:0,end:0,back:0,blocked:0};
 
-function isBackable(){
-  /* فيه شاشة جوّه؟ التطبيق بيحط زر رجوع في الشاشات المفتوحة */
+function backable(){
   if(document.querySelector('.amal-akback')) return true;
-  if(document.querySelector('[data-back], .amal-back, .amal-settitle + .amal-chips')) return false;
+  if(document.querySelector('[data-back]')) return true;
+  if(document.querySelector('.amal-back')) return true;
   return false;
 }
+function backEl(){ return document.querySelector('.amal-akback') || document.querySelector('[data-back]') || document.querySelector('.amal-back'); }
 function scrollableX(node){
   var el=node;
-  while(el&&el!==document.body){
-    if(el.nodeType===1){
-      var st=getComputedStyle(el);
-      if((st.overflowX==='auto'||st.overflowX==='scroll') && el.scrollWidth>el.clientWidth+4) return true;
-      if(el.classList && (el.classList.contains('amal-chips')||el.classList.contains('amal-settitle')||el.tagName==='SELECT'||el.tagName==='INPUT'||el.tagName==='TEXTAREA')) return true;
-    }
+  while(el && el!==document.body && el.nodeType===1){
+    var st2=getComputedStyle(el);
+    if((st2.overflowX==='auto'||st2.overflowX==='scroll') && el.scrollWidth>el.clientWidth+4){ return true; }
+    if(el.tagName==='SELECT'||el.tagName==='INPUT'||el.tagName==='TEXTAREA') return true;
+    if(el.classList && (el.classList.contains('amal-chips')||el.classList.contains('amal-settitle')||el.classList.contains('ts-quick')||el.classList.contains('ad-row'))) return true;
     el=el.parentNode;
   }
   return false;
 }
-function mainLayer(){
-  return document.querySelector('.amal-scroll') || document.querySelector('.amal-pad') || document.body.firstElementChild;
-}
-function clearGhost(){
-  if(ghost&&ghost.parentNode) ghost.parentNode.removeChild(ghost);
-  ghost=null;
-}
+function mainLayer(){ return document.querySelector('.amal-scroll') || document.querySelector('.amal-pad') || null; }
+function clearGhost(){ if(ghost&&ghost.parentNode) ghost.parentNode.removeChild(ghost); ghost=null; }
 function showGhost(x){
   if(!ghost){
     ghost=document.createElement('div');
-    ghost.style.cssText='position:fixed;top:0;bottom:0;width:3px;background:#1f7a4d;opacity:.55;z-index:99999;pointer-events:none;transition:opacity .12s';
+    ghost.style.cssText='position:fixed;top:0;bottom:0;width:3px;background:#1f7a4d;z-index:99999;pointer-events:none;border-radius:2px';
     document.body.appendChild(ghost);
   }
   ghost.style.left=(x-1)+'px';
-  ghost.style.opacity=String(Math.min(.75, .25+x/260));
+  ghost.style.opacity=String(Math.min(.8,.25+x/240));
 }
 function drag(x){
   layer=layer||mainLayer();
   if(!layer) return;
-  var d=Math.min(Math.max(0,x), 140);
+  var d=Math.min(Math.max(0,x),150);
   layer.style.transition='none';
   layer.style.transform='translateX('+d+'px)';
-  layer.style.opacity=String(Math.max(.55, 1-d/420));
+  layer.style.opacity=String(Math.max(.6,1-d/420));
   showGhost(x);
 }
 function reset(){
   if(layer){ layer.style.transition='transform .16s ease, opacity .16s ease'; layer.style.transform=''; layer.style.opacity=''; }
   clearGhost();
-  layer=null; tracking=false; decided=false; active=false; axis=null;
+  layer=null; tracking=false; decided=false; active=false;
+}
+function doBack(){
+  log.back++;
+  try{ history.back(); }catch(e){}
+  /* لو المتصفح ما رجعش (تطبيق صفحة واحدة)، اضغط زر الرجوع بتاع الشاشة */
+  setTimeout(function(){
+    if(backable()){
+      var b=backEl();
+      if(b){ log.back++; try{ b.click(); }catch(e){} }
+    }
+  },260);
 }
 function onStart(e){
-  if(e.touches.length!==1) return;
+  if(!e.touches || e.touches.length!==1) return;
   var t=e.touches[0];
-  startX=t.clientX; startY=t.clientY; startT=Date.now();
-  decided=false; active=false; axis=null;
+  sx=t.clientX; sy=t.clientY; st=Date.now();
+  decided=false; active=false;
   tracking=!scrollableX(e.target);
+  if(tracking) log.start++;
 }
 function onMove(e){
-  if(!tracking||e.touches.length!==1) return;
-  var t=e.touches[0], dx=t.clientX-startX, dy=t.clientY-startY;
+  if(!tracking || !e.touches || e.touches.length!==1) return;
+  var t=e.touches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+  log.move++;
   if(!decided){
     if(Math.abs(dx)<8 && Math.abs(dy)<8) return;
     decided=true;
-    if(Math.abs(dx) > Math.abs(dy)*1.4){
-      /* لازم يبدأ من حرف الشاشة أو يكون سريع جدًا */
-      var fromEdge = startX <= EDGE || startX >= (window.innerWidth-EDGE);
-      var dt=Math.max(1, Date.now()-startT);
-      var fast=Math.abs(dx)/dt > 0.9;
-      var dirOk = (startX<=EDGE && dx>0) || (startX>=(window.innerWidth-EDGE) && dx<0) || (fast && dx>0);
-      active = (fromEdge||fast) && dirOk && isBackable();
-    }
-    if(!active){ tracking=false; return; }
+    var horizontal = Math.abs(dx) > Math.abs(dy)*1.4;
+    var fromEdge = sx<=EDGE || sx>=(window.innerWidth-EDGE);
+    var dt=Math.max(1,Date.now()-st);
+    var fast=Math.abs(dx)/dt > 0.9;
+    var dirOk = (sx<=EDGE && dx>0) || (sx>=(window.innerWidth-EDGE) && dx<0) || (fast && dx>0);
+    active = horizontal && (fromEdge||fast) && dirOk && backable();
+    if(!active){ log.blocked++; tracking=false; return; }
   }
   if(!active) return;
   if(e.cancelable) e.preventDefault();
   drag(Math.abs(dx));
 }
 function onEnd(e){
-  if(!tracking){ return; }
-  var t=(e.changedTouches&&e.changedTouches[0])||null;
-  var dx=t?t.clientX-startX:0;
-  var dt=Math.max(1, Date.now()-startT);
+  if(!tracking) return;
+  var t=(e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : (e.touches&&e.touches[0]);
+  var dx=t?(t.clientX-sx):0;
+  var dt=Math.max(1,Date.now()-st);
   var speed=Math.abs(dx)/dt;
   var go = active && (Math.abs(dx)>=TRIG || speed>=FAST);
+  log.end++;
   reset();
-  if(go){ try{ history.back(); }catch(err){} }
+  if(go) doBack();
 }
-function boot(){
-  document.addEventListener('touchstart',onStart,{passive:true});
-  document.addEventListener('touchmove',onMove,{passive:false});
-  document.addEventListener('touchend',onEnd,{passive:true});
-  document.addEventListener('touchcancel',function(){ reset(); },{passive:true});
+function attach(){
+  var opts1={passive:true}, opts2={passive:false};
+  document.addEventListener('touchstart',onStart,opts1);
+  document.addEventListener('touchmove',onMove,opts2);
+  document.addEventListener('touchend',onEnd,opts1);
+  document.addEventListener('touchcancel',function(){ reset(); },opts1);
+  window.addEventListener('touchstart',onStart,opts1);
+  window.addEventListener('touchmove',onMove,opts2);
+  window.addEventListener('touchend',onEnd,opts1);
   window.addEventListener('popstate',function(){ reset(); });
-  window.__swipeBack={enabled:function(){return isBackable()},reset:reset};
 }
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+attach();
+window.__swipeBack={
+  enabled:backable,
+  reset:reset,
+  log:function(){ return {start:log.start,move:log.move,end:log.end,back:log.back,blocked:log.blocked}; },
+  sim:function(x0,x1){ /* للتجربة فقط */
+    function T(x,y){ return new Touch({identifier:1,target:document.body,clientX:x,clientY:y,pageX:x,pageY:y}); }
+    function fire(type,touches,changed){ document.body.dispatchEvent(new TouchEvent(type,{touches:touches,changedTouches:changed||touches,targetTouches:touches,bubbles:true,cancelable:true})); }
+    var a=T(x0,400); fire('touchstart',[a],[a]);
+    var b=T((x0+x1)/2,402); fire('touchmove',[b],[b]);
+    var c=T(x1,404); fire('touchmove',[c],[c]);
+    fire('touchend',[],[c]);
+    return true;
+  }
+};
 })();
 
 </script>
