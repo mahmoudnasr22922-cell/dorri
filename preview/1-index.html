@@ -1884,6 +1884,21 @@ function resumeSameWord(){
 function fmtNum(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}); }
 var FIXN={'ال عمران':'آل عمران','المائـدة':'المائدة','سبإ':'سبأ','النبإ':'النبأ'};
 function fixName(n){ n=String(n||'').replace(/\u0640/g,''); return FIXN[n]||n; }
+
+/* ---------- تصحيح أسماء السور في قوائم التطبيق ---------- */
+function cleanNames(){
+  try{
+    var bad=FIXN, opts=document.querySelectorAll('option');
+    for(var i=0;i<opts.length;i++){
+      var t=opts[i].textContent||'';
+      if(!t) continue;
+      var n=t;
+      for(var k in bad){ if(n.indexOf(k)>=0) n=n.split(k).join(bad[k]); }
+      if(n.indexOf('\u0640')>=0) n=n.split('\u0640').join('');
+      if(n!==t) opts[i].textContent=n;
+    }
+  }catch(e){}
+}
 function surahName(i){ var q=DATA; return q&&q.surahs[i-1]?fixName(q.surahs[i-1].name):''; }
 function total(){ return Math.max(0,S.to-S.from+1); }
 function done(){ return Math.max(0,S.pos-S.from); }
@@ -2050,9 +2065,10 @@ function boot(){
   if(!d||!d.surahs){ return; }
   DATA=d; loadSaved(); scan();
  }).catch(function(){});
+ setInterval(cleanNames,1500);
  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
  document.addEventListener('visibilitychange',function(){ if(document.hidden&&listening){ stopListen(); mode='idle'; render(); } });
- scan(); setTimeout(scan,1200); setTimeout(scan,3000);
+ scan(); cleanNames(); setTimeout(scan,1200); setTimeout(scan,3000); setTimeout(cleanNames,1600); setTimeout(cleanNames,3400);
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 window.__tasmee={feed:function(t){ if(mode==='listen') feed(t); }, state:function(){ return {s:S.s,from:S.from,to:S.to,pos:S.pos,word:S.word,mode:mode,engine:engineName(),listening:listening,err:errMsg,msg:msg}; }, start:function(){ mode='listen'; startListen(); }, stop:function(){ stopListen(); mode='idle'; render(); }};
