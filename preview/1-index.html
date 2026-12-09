@@ -1446,29 +1446,30 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
  var cam=[[5,9,'شاة واحدة'],[10,14,'شاتان'],[15,19,'ثلاث شياه'],[20,24,'أربع شياه'],[25,35,'بنت مخاض (أتمت سنة)'],[36,45,'بنت لبون (أتمت سنتين)'],[46,60,'حِقّة (أتمت ثلاثًا)'],[61,75,'جذعة (أتمت أربعًا)'],[76,90,'بنتَا لبون'],[91,120,'حِقّتان']];
  var cow=[[30,39,'تبيع أو تبيعة (له سنة)'],[40,59,'مسنّة (لها سنتان)'],[60,69,'تبيعان'],[70,79,'مسنّة وتبيع'],[80,89,'مسنّتان'],[90,99,'ثلاثة تبايع'],[100,109,'مسنّة وتبيعان'],[110,119,'مسنّتان وتبيع'],[120,120,'ثلاث مسنّات أو أربعة تبايع']];
  var shp=[[40,120,'شاة واحدة'],[121,200,'شاتان'],[201,300,'ثلاث شياه']];
- function tab(name){
+ function tab(name){ ACT=name;
   document.querySelectorAll('#zk .zk-tab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-zt')===name)});
   document.querySelectorAll('#zk .zk-pane').forEach(function(p){p.classList.toggle('on',p.id==='zk-'+name)});
  }
  function fmt(n){ if(!isFinite(n)) return '—'; var r=Math.round(n*100)/100; return r.toLocaleString('en-US'); }
- function setTotal(v,note){ $('zk-total').textContent=v; $('zk-note').textContent=note||''; }
+ var ACT='mal';
+ function setTotal(v,note,t){ if(t&&t!==ACT) return; $('zk-total').textContent=v; $('zk-note').textContent=note||''; }
  function calcMal(){
   var a=parseFloat($('zk-amt').value||'0'), g=parseFloat($('zk-gold').value||'0'), s=parseFloat($('zk-silver').value||'0');
   var out=$('zk-mal-out'); var cur=$('zk-cur').value;
-  if(!(a>0)){ out.innerHTML=''; setTotal('—','املأ المبلغ'); return; }
+  if(!(a>0)){ out.innerHTML=''; setTotal('—','املأ المبلغ','mal'); return; }
   var nis=[];
   if(g>0) nis.push({k:'الذهب (٨٥ جم)', v:85*g});
   if(s>0) nis.push({k:'الفضة (٥٩٥ جم)', v:595*s});
-  if(!nis.length){ out.innerHTML='<div class="zk-warn">لازم سعر جرام الذهب أو الفضة عشان نحدد النصاب بالعملة. من غير سعر معلوم مفيش رقم نطلعه.</div>'; setTotal('—','محتاج سعر الذهب أو الفضة'); return; }
+  if(!nis.length){ out.innerHTML='<div class="zk-warn">لازم سعر جرام الذهب أو الفضة عشان نحدد النصاب بالعملة. من غير سعر معلوم مفيش رقم نطلعه.</div>'; setTotal('—','محتاج سعر الذهب أو الفضة','mal'); return; }
   nis.sort(function(x,y){return x.v-y.v});
   var n=nis[0], due=a*0.025;
   var html='<div class="zk-res">';
   html+='النصاب: '+fmt(n.v)+' '+cur+' ('+n.k+')<br>';
   html+='المال: '+fmt(a)+' '+cur+'<br>';
-  if(a<n.v){ html+='</div><div class="zk-warn">المال أقل من النصاب، فلا زكاة فيه.</div>'; setTotal('لا زكاة','أقل من النصاب'); out.innerHTML=html; return; }
-  if(!$('zk-haul').checked){ html+='</div><div class="zk-warn">المال بلغ النصاب، لكن لسه ما مرّش عليه حول هجري كامل، فما تجبش الزكاة إلا بعد الحول.</div>'; setTotal('لسه','الحول ما تمّ'); out.innerHTML=html; return; }
+  if(a<n.v){ html+='</div><div class="zk-warn">المال أقل من النصاب، فلا زكاة فيه.</div>'; setTotal('لا زكاة','أقل من النصاب','mal'); out.innerHTML=html; return; }
+  if(!$('zk-haul').checked){ html+='</div><div class="zk-warn">المال بلغ النصاب، لكن لسه ما مرّش عليه حول هجري كامل، فما تجبش الزكاة إلا بعد الحول.</div>'; setTotal('لسه','الحول ما تمّ','mal'); out.innerHTML=html; return; }
   html+='الواجب (٢٫٥٪): <b>'+fmt(due)+' '+cur+'</b></div>';
-  out.innerHTML=html; setTotal(fmt(due)+' '+cur,'ربع العشر');
+  out.innerHTML=html; setTotal(fmt(due)+' '+cur,'ربع العشر','mal');
  }
  function calcAnam(){
   var kind=$('zk-kind').value, c=parseInt($('zk-cnt').value||'0',10);
@@ -1483,23 +1484,23 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
   if(kind==='cow'&&c>120){ hit=99; tb+='<tr class="hit"><td>أكثر من ١٢٠</td><td>في كل ٣٠ تبيع، وفي كل ٤٠ مسنّة</td></tr>'; }
   if(kind==='sheep'&&c>300){ hit=99; tb+='<tr class="hit"><td>أكثر من ٣٠٠</td><td>في كل مائة شاة شاة</td></tr>'; }
   tb+='</table>'; tbl.innerHTML=tb;
-  if(!(c>0)){ out.innerHTML=''; setTotal('—','حدد النوع والعدد'); return; }
-  if(c<first){ out.innerHTML='<div class="zk-warn">أقل من أول النصاب في '+label+' ('+first+')، فلا زكاة.</div>'; setTotal('لا زكاة','أقل من النصاب'); return; }
-  if(!$('zk-saima').checked){ out.innerHTML='<div class="zk-warn">الأنعام اللي بتُعلَف (غير السائمة) ما فيهاش زكاة عند الجمهور، إلا لو كانت للتجارة فتُزكّى زكاة عروض التجارة (٢٫٥٪ من قيمتها).</div>'; setTotal('—','غير سائمة'); return; }
-  if($('zk-work').checked){ out.innerHTML='<div class="zk-warn">العاملة (اللي تُستخدم في الحرث والحمل) لا زكاة فيها عند الجمهور، إلا لو كانت للتجارة.</div>'; setTotal('—','عاملة'); return; }
+  if(!(c>0)){ out.innerHTML=''; setTotal('—','حدد النوع والعدد','anam'); return; }
+  if(c<first){ out.innerHTML='<div class="zk-warn">أقل من أول النصاب في '+label+' ('+first+')، فلا زكاة.</div>'; setTotal('لا زكاة','أقل من النصاب','anam'); return; }
+  if(!$('zk-saima').checked){ out.innerHTML='<div class="zk-warn">الأنعام اللي بتُعلَف (غير السائمة) ما فيهاش زكاة عند الجمهور، إلا لو كانت للتجارة فتُزكّى زكاة عروض التجارة (٢٫٥٪ من قيمتها).</div>'; setTotal('—','غير سائمة','anam'); return; }
+  if($('zk-work').checked){ out.innerHTML='<div class="zk-warn">العاملة (اللي تُستخدم في الحرث والحمل) لا زكاة فيها عند الجمهور، إلا لو كانت للتجارة.</div>'; setTotal('—','عاملة','anam'); return; }
   var due = (kind==='cam'&&c>120)?'في كل ٤٠ بنت لبون وفي كل ٥٠ حِقّة':((kind==='cow'&&c>120)?'في كل ٣٠ تبيع وفي كل ٤٠ مسنّة':((kind==='sheep'&&c>300)?Math.floor(c/100)+' شياه':rows[hit][2]));
   out.innerHTML='<div class="zk-res">العدد: '+c+' '+label+'<br>الواجب: <b>'+due+'</b></div>';
-  setTotal(due,label+' · العدد '+c);
+  setTotal(due,label+' · العدد '+c,'anam');
  }
  function calcThimar(){
   var kg=parseFloat($('zk-kg').value||'0'), rate=parseFloat($('zk-irr').value), sa=parseFloat($('zk-sa').value);
   var nisab=300*sa, out=$('zk-thimar-out');
-  if(!(kg>0)){ out.innerHTML=''; setTotal('—','حدد الوزن'); return; }
+  if(!(kg>0)){ out.innerHTML=''; setTotal('—','حدد الوزن','thimar'); return; }
   var html='<div class="zk-res">النصاب: '+fmt(nisab)+' كجم (٥ أوسق = ٣٠٠ صاع × '+sa+' كجم)<br>';
-  if(kg<nisab){ html+='</div><div class="zk-warn">الوزن أقل من النصاب، فلا زكاة.</div>'; setTotal('لا زكاة','أقل من النصاب'); out.innerHTML=html; return; }
+  if(kg<nisab){ html+='</div><div class="zk-warn">الوزن أقل من النصاب، فلا زكاة.</div>'; setTotal('لا زكاة','أقل من النصاب','thimar'); out.innerHTML=html; return; }
   var due=kg*rate;
   html+='الواجب ('+(rate===0.1?'العُشر ١٠٪':'نصف العُشر ٥٪')+'): <b>'+fmt(due)+' كجم</b></div>';
-  out.innerHTML=html; setTotal(fmt(due)+' كجم',(rate===0.1?'العُشر':'نصف العُشر'));
+  out.innerHTML=html; setTotal(fmt(due)+' كجم',(rate===0.1?'العُشر':'نصف العُشر'),'thimar');
  }
  function open(){ $('zk').classList.add('on'); calcMal(); calcAnam(); calcThimar(); }
  window.openZakat=open;
