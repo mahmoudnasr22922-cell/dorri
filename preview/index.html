@@ -1783,6 +1783,8 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
 if(window.__TS_LOADED) return; window.__TS_LOADED=1;
 var KEY='dorri.tasmee.v2';
 var S={s:1,from:1,to:7,pos:1,word:0};
+var SPEED='normal';
+function T(){ return SPEED==='slow' ? {start:9000, sil:24000, tries:6} : {start:4500, sil:12000, tries:4}; }
 var listening=false, wantListen=false, rec=null, restartN=0, lastEv=0, startT=null, silT=null, mounted=false;
 var mode='idle', msg='', errMsg='', hint=false, engineTxt='';
 var root=null, hostEl=null, unsub=null, note='';
@@ -1794,9 +1796,13 @@ function cnt(s){ var q=DATA; return q&&q.surahs[s-1]?q.surahs[s-1].ayat.length:0
 function ayahWords(s,a){ var q=DATA; if(!q||!q.surahs[s-1])return[]; var t=q.surahs[s-1].ayat[a-1]||''; return t.split(/\s+/).map(function(w){return {raw:w,n:norm(w)}}).filter(function(x){return x.n}); }
 function norm(s){ return String(s||'').replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064A]/g,''); }
 function lev(a,b){ var m=Array.from({length:b.length+1},function(_,i){return i}); for(var i=1;i<=a.length;i++){ var p=m[0]; m[0]=i; for(var j=1;j<=b.length;j++){ var t=m[j]; m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } return m[b.length]; }
-function near(a,b){ if(!a||!b) return false; if(a===b) return true; return lev(a,b)<=(b.length>=7?2:b.length>=4?1:0); }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify({s:S.s,from:S.from,to:S.to,pos:S.pos})) }catch(e){} }
-function loadSaved(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'null'); if(o&&o.s>=1&&o.s<=114){ S.s=o.s; var c=cnt(o.s)||1; S.from=Math.min(Math.max(1,o.from||1),c); S.to=Math.min(Math.max(S.from,o.to||c),c); S.pos=Math.min(Math.max(S.from,o.pos||S.from),S.to); } }catch(e){} }
+function near(a,b){ if(!a||!b) return false; if(a===b) return true;
+ if(b.length>=7) return lev(a,b)<=2;
+ if(b.length>=4) return lev(a,b)<=1;
+ return lev(a,b)===0; }
+function merged(tok,w){ if(!tok||!w||w.length<3) return false; if(tok.indexOf(w)<0) return false; return tok.length<=Math.ceil(w.length*1.9); }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify({s:S.s,from:S.from,to:S.to,pos:S.pos,sp:SPEED})) }catch(e){} }
+function loadSaved(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'null'); if(o&&o.s>=1&&o.s<=114){ if(o.sp==='slow') SPEED='slow'; S.s=o.s; var c=cnt(o.s)||1; S.from=Math.min(Math.max(1,o.from||1),c); S.to=Math.min(Math.max(S.from,o.to||c),c); S.pos=Math.min(Math.max(S.from,o.pos||S.from),S.to); } }catch(e){} }
 
 var AC=null;
 function beep(freq,dur,when){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); var t0=AC.currentTime+(when||0); var o=AC.createOscillator(), g=AC.createGain(); o.type='sine'; o.frequency.value=freq; g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(0.25,t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur); o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0+dur+0.05); }catch(e){} }
@@ -1813,11 +1819,11 @@ function supported(){ return !!(window.SpeechRecognition||window.webkitSpeechRec
 
 /* ---------- التعرف ---------- */
 function clearTimers(){ clearTimeout(startT); clearTimeout(silT); startT=null; silT=null; }
-function armStart(){ clearTimeout(startT); startT=setTimeout(function(){ if(listening&&Date.now()-lastEv>4500){ softRestart('start'); } },4500); }
-function armSilence(){ clearTimeout(silT); silT=setTimeout(function(){ if(listening&&Date.now()-lastEv>12000){ softRestart('silence'); } },12000); }
+function armStart(){ var t=T(); clearTimeout(startT); startT=setTimeout(function(){ if(listening&&Date.now()-lastEv>t.start){ softRestart('start'); } },t.start); }
+function armSilence(){ var t=T(); clearTimeout(silT); silT=setTimeout(function(){ if(listening&&Date.now()-lastEv>t.sil){ softRestart('silence'); } },t.sil); }
 function softRestart(why){
  restartN++;
- if(restartN>4){ stopListen(); mode='error'; errMsg='التعرّف على الصوت واقف مش بيسمع ('+(why==='start'?'المحرك مش بيدأ':'مفيش صوت واصل')+'). اتأكد من إذن الميكروفون والإنترنت، وجرّب تاني.'; render(); return; }
+ if(restartN>T().tries){ stopListen(); mode='error'; errMsg='التعرّف على الصوت واقف مش بيسمع ('+(why==='start'?'المحرك مش بيدأ':'مفيش صوت واصل')+'). اتأكد من إذن الميكروفون والإنترنت، وجرّب تاني.'; render(); return; }
  try{ rec&&rec.abort&&rec.abort(); }catch(e){}
  setTimeout(function(){ if(wantListen){ try{ rec&&rec.start(); }catch(e){} armStart(); armSilence(); } },250);
 }
@@ -1853,7 +1859,8 @@ function feed(txt){
   if(mode!=='listen') return;
   var L=ayahWords(S.s,S.pos);
   if(S.word>=L.length){ nextAyah(); L=ayahWords(S.s,S.pos); if(mode!=='listen') return; }
-  if(near(w,L[S.word].n)){ S.word++; save(); render(); if(S.word>=L.length){ nextAyah(); } }
+  if(near(w,L[S.word].n) || merged(w,L[S.word].n)){ S.word++; save(); render(); if(S.word>=L.length){ nextAyah(); } }
+  else if(L[S.word+1] && (near(w,L[S.word+1].n) || merged(w,L[S.word+1].n))){ S.word+=2; save(); render(); if(S.word>=L.length){ nextAyah(); } }
   else { mismatch(L[S.word].raw); return; }
  }
 }
@@ -1941,6 +1948,7 @@ function render(){
  h+='<div><label class="ts-lbl">لآية</label><select class="ts-sel" id="ts-t" '+(listening?'disabled':'')+'>'+selT+'</select></div></div>';
  h+='<div class="ts-quick"><button class="ts-q" id="ts-q1" '+(listening?'disabled':'')+'>الصفحة الحالية</button><button class="ts-q" id="ts-q2" '+(listening?'disabled':'')+'>آخر ٥ آيات</button><button class="ts-q" id="ts-q3" '+(listening?'disabled':'')+'>من الآية الحالية لآخر السورة</button></div>';
  h+='<div class="ts-meta" style="margin-top:10px"><span>النطاق: '+esc(surahName(S.s))+' · من '+fmtNum(S.from)+' لـ '+fmtNum(S.to)+'</span><span>'+fmtNum(total())+' آية</span></div>';
+ h+='<label class="ts-lbl">سرعة التسميع</label><select class="ts-sel" id="ts-sp" '+(listening?'disabled':'')+'><option value="normal"'+(SPEED==='normal'?' selected':'')+'>عادي</option><option value="slow"'+(SPEED==='slow'?' selected':'')+'>بطيء (وقفات أطول)</option></select>';
  h+='</div>';
 
  h+='<div class="ts-card">';
@@ -1970,6 +1978,7 @@ function render(){
  if(g('ts-s')) g('ts-s').onchange=function(){ if(listening)return; S.s=+this.value; var c=cnt(S.s)||1; S.from=1; S.to=Math.min(7,c); S.pos=1; S.word=0; mode='idle'; msg=''; save(); render(); };
  if(g('ts-f')) g('ts-f').onchange=function(){ if(listening)return; S.from=+this.value; if(S.to<S.from) S.to=S.from; S.pos=S.from; S.word=0; mode='idle'; save(); render(); };
  if(g('ts-t')) g('ts-t').onchange=function(){ if(listening)return; S.to=+this.value; if(S.pos>S.to) S.pos=S.from; save(); render(); };
+ if(g('ts-sp')) g('ts-sp').onchange=function(){ if(listening)return; SPEED=this.value==='slow'?'slow':'normal'; save(); render(); };
  if(g('ts-q1')) g('ts-q1').onclick=function(){ quickPage(); };
  if(g('ts-q2')) g('ts-q2').onclick=function(){ var c=cnt(S.s)||1; S.from=Math.max(1,c-4); S.to=c; S.pos=S.from; S.word=0; mode='idle'; save(); render(); };
  if(g('ts-q3')) g('ts-q3').onclick=function(){ var c=cnt(S.s)||1; S.from=S.pos; S.to=c; S.word=0; mode='idle'; save(); render(); };
