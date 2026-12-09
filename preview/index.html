@@ -2326,14 +2326,16 @@ function onEnd(e){
   if(go) doBack();
 }
 function attach(){
-  var opts1={passive:true}, opts2={passive:false};
-  document.addEventListener('touchstart',onStart,opts1);
-  document.addEventListener('touchmove',onMove,opts2);
-  document.addEventListener('touchend',onEnd,opts1);
-  document.addEventListener('touchcancel',function(){ reset(); },opts1);
-  window.addEventListener('touchstart',onStart,opts1);
-  window.addEventListener('touchmove',onMove,opts2);
-  window.addEventListener('touchend',onEnd,opts1);
+  /* capture: التطبيق بيوقف انتشار اللمس في مرحلة الـ bubble، فلازم نمسكها بدري */
+  var s1={capture:true,passive:true}, s2={capture:true,passive:false};
+  window.addEventListener('touchstart',onStart,s1);
+  window.addEventListener('touchmove',onMove,s2);
+  window.addEventListener('touchend',onEnd,s1);
+  window.addEventListener('touchcancel',function(){ reset(); },s1);
+  document.addEventListener('touchstart',onStart,s1);
+  document.addEventListener('touchmove',onMove,s2);
+  document.addEventListener('touchend',onEnd,s1);
+  document.addEventListener('touchcancel',function(){ reset(); },s1);
   window.addEventListener('popstate',function(){ reset(); });
 }
 attach();
