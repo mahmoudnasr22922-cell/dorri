@@ -1,7 +1,12 @@
 {
  "v": 1,
- "src": "البث من mp3quran.net — قائمة الإذاعة (API v4)",
+ "src": "قائمة mp3quran.net — ويضاف إليها بث إذاعة القرآن الكريم من القاهرة (ERTU) عبر radiojar",
  "stations": [
+  {
+   "name": "إذاعة القرآن الكريم — القاهرة",
+   "url": "https://n12.radiojar.com/8s5u5tpdtwzuv",
+   "cat": "بث مباشر — الإذاعة المصرية"
+  },
   {
    "name": "آيات السكينة",
    "url": "https://backup.qurango.net/radio/sakeenah",
