@@ -1419,7 +1419,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     <label>طريقة الحساب</label>
     <div class="zk-meth">
      <button type="button" class="zk-mbtn" data-meth="dar"><b>دار الإفتاء المصرية</b><small>٨٥ جم ذهب عيار ٢١ · حول قمري · ٢٫٥٪</small></button>
-     <button type="button" class="zk-mbtn" data-meth="lower"><b>الأدنى بين الذهب والفضة</b><small>الأحظ للفقراء · مذهب الجمهور</small></button>
+     <button type="button" class="zk-mbtn" data-meth="lower"><b>الأدنى بين الذهب والفضة</b><small>الأحظ للفقراء · الأقل بين النصابين</small></button>
     </div>
     <label>المبلغ المتوفر</label>
     <div class="zk-row">
@@ -1494,14 +1494,15 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
   if(!METH){ out.innerHTML='<div class="zk-warn">اختار طريقة الحساب الأول: دار الإفتاء المصرية، أو الأدنى بين الذهب والفضة. من غير اختيار مفيش رقم.</div>'; setTotal('—','اختار طريقة الحساب','mal'); return; }
   if(!(a>0)){ out.innerHTML=''; setTotal('—','املأ المبلغ','mal'); return; }
   if(!(g>0)){ out.innerHTML='<div class="zk-warn">لازم تدخل سعر جرام الذهب عيار '+karat+' النهاردة بعملة الحساب. مفيش سعر افتراضي.</div>'; setTotal('—','محتاج سعر الذهب','mal'); return; }
+  var g21=(karat==='24')?(g*21/24):g;
   var nisab=0, how='';
   if(METH==='dar'){
-   nisab=85*g; how='دار الإفتاء المصرية — ٨٥ جرام ذهب عيار '+karat;
+   nisab=85*g21; how='دار الإفتاء المصرية — ٨٥ جرام ذهب عيار ٢١';
   } else {
    if(!(sv>0)){ out.innerHTML='<div class="zk-warn">في طريقة الأدنى لازم سعر جرام الفضة كمان، عشان نقارن نصاب الذهب بنصاب الفضة وناخد الأقل.</div>'; setTotal('—','محتاج سعر الفضة','mal'); return; }
-   var ng=85*g, ns=595*sv;
+   var ng=85*g21, ns=595*sv;
    nisab=Math.min(ng,ns);
-   how='الأدنى بين نصاب الذهب ('+fmt(ng)+' '+cur+' = ٨٥ جم × عيار '+karat+') ونصاب الفضة ('+fmt(ns)+' '+cur+' = ٥٩٥ جم)';
+   how='الأدنى بين نصاب الذهب ('+fmt(ng)+' '+cur+' = ٨٥ جم عيار ٢١) ونصاب الفضة ('+fmt(ns)+' '+cur+' = ٥٩٥ جم)';
   }
   var html='<div class="zk-res">';
   html+='النصاب: '+fmt(nisab)+' '+cur+'<br>';
@@ -1510,7 +1511,8 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
   if(!$('zk-haul').checked){ html+='</div><div class="zk-warn">المال بلغ النصاب، لكن لسه ما مرّش عليه حول هجري كامل، فما تجبش الزكاة إلا بعد الحول.</div>'; setTotal('لسه','الحول ما تمّ','mal'); out.innerHTML=html; return; }
   var due=a*0.025;
   html+='الواجب (٢٫٥٪): <b>'+fmt(due)+' '+cur+'</b></div>';
-  html+='<div class="zk-src" style="margin-top:8px">اتحسبت بطريقة '+(METH==='dar'?'دار الإفتاء المصرية':'الأدنى بين الذهب والفضة (الأحظ للفقراء)')+' بعيار '+karat+' ونصاب '+fmt(nisab)+' '+cur+'.';
+  html+='<div class="zk-src" style="margin-top:8px">اتحسبت بطريقة '+(METH==='dar'?'دار الإفتاء المصرية':'الأدنى بين الذهب والفضة (الأحظ للفقراء)')+' بعيار ٢١ ونصاب '+fmt(nisab)+' '+cur+'.';
+  if(karat==='24') html+='<br>سعر جرام عيار ٢٤ اللي كتبته اتحوّل لعيار ٢١ (×٢١÷٢٤) لأن النصاب ٨٥ جرام عيار ٢١.';
   if(METH==='lower') html+='<br>دي طريقة الأحظ للفقراء، وفي رأي تاني عند بعض أهل العلم بيعتبر نصاب الذهب لوحده.';
   html+='</div>';
   out.innerHTML=html; setTotal(fmt(due)+' '+cur,'ربع العشر','mal');
