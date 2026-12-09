@@ -1875,7 +1875,9 @@ function resumeSameWord(){
 
 /* ---------- واجهة ---------- */
 function fmtNum(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}); }
-function surahName(i){ var q=DATA; return q&&q.surahs[i-1]?q.surahs[i-1].name:''; }
+var FIXN={'ال عمران':'آل عمران','المائـدة':'المائدة','سبإ':'سبأ','النبإ':'النبأ'};
+function fixName(n){ n=String(n||'').replace(/\u0640/g,''); return FIXN[n]||n; }
+function surahName(i){ var q=DATA; return q&&q.surahs[i-1]?fixName(q.surahs[i-1].name):''; }
 function total(){ return Math.max(0,S.to-S.from+1); }
 function done(){ return Math.max(0,S.pos-S.from); }
 
@@ -1924,7 +1926,7 @@ function render(){
  var pct = total()? Math.round(done()/total()*100) : 0;
  var selS='', selF='', selT='';
  var maxA=cnt(S.s)||1;
- if(q){ for(var k=1;k<=114;k++){ selS+='<option value="'+k+'"'+(k===S.s?' selected':'')+'>'+fmtNum(k)+'. '+esc(q.surahs[k-1].name)+'</option>'; } }
+ if(q){ for(var k=1;k<=114;k++){ selS+='<option value="'+k+'"'+(k===S.s?' selected':'')+'>'+fmtNum(k)+'. '+esc(fixName(q.surahs[k-1].name))+'</option>'; } }
  for(var a=1;a<=maxA;a++){ selF+='<option value="'+a+'"'+(a===S.from?' selected':'')+'>'+fmtNum(a)+'</option>'; }
  for(var b=S.from;b<=maxA;b++){ selT+='<option value="'+b+'"'+(b===S.to?' selected':'')+'>'+fmtNum(b)+'</option>'; }
 
