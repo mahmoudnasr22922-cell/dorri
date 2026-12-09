@@ -743,6 +743,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       + '<button type="button" class="lib-card" data-go="grp:الصحابة"><i>صحب</i><b>الصحابة</b><small>٢٦٧ صحابيًّا</small></button>'
       + '<button type="button" class="lib-card" data-go="pod"><i>صوت</i><b>بودكاست</b><small class="lib-sub-pod">١٣ سلسلة · ٦٠ حلقة</small></button>'
       + '<button type="button" class="lib-card" data-go="radio"><i>بث</i><b>إذاعة القرآن</b><small class="lib-sub-radio">بث مباشر للقرّاء</small></button>'
+      + '<button type="button" class="lib-card" data-go="adhan"><i>أذن</i><b>صوت المؤذن</b><small>اختار الصوت واسمعه</small></button>'
       + '<button type="button" class="lib-card" data-go="zakat"><i>زكا</i><b>حاسبة الزكاة</b><small>المال والأنعام والثمار</small></button>'
       + '</div>'
     );
@@ -1541,6 +1542,78 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
  if('scrollRestoration' in history){ try{ history.scrollRestoration='manual'; }catch(e){} }
  document.addEventListener('input',function(){ calcMal(); calcAnam(); calcThimar(); });
  document.addEventListener('change',function(){ calcMal(); calcAnam(); calcThimar(); });
+})();
+</script>
+
+<style id="ad-css">
+#ad{position:fixed;inset:0;z-index:99998;background:#f7f2e9;display:none;overflow:auto;direction:rtl;font-family:Cairo,system-ui,sans-serif;color:#241d16}
+#ad.on{display:block}
+#ad .ad-top{position:sticky;top:0;background:#f7f2e9;padding:14px;border-bottom:1px solid #e6dccb;z-index:2}
+#ad .ad-top h3{margin:0;font-size:18px}
+#ad .ad-top p{margin:4px 0 0;font-size:12px;color:#6d6459}
+#ad .ad-x{position:absolute;left:14px;top:14px;background:#fff;border:1px solid #e0d6c6;border-radius:50%;width:32px;height:32px;font-size:16px;line-height:1}
+#ad .ad-list{padding:12px 14px 90px}
+#ad .ad-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e8dfd1;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+#ad .ad-row.on{border-color:#1f6b4a;background:#eef6f1}
+#ad .ad-nm{flex:1;text-align:right}
+#ad .ad-nm b{display:block;font-size:15px}
+#ad .ad-nm small{color:#7b7165;font-size:12px}
+#ad .ad-pl{width:40px;height:40px;border-radius:50%;border:0;background:#e8f0ea;color:#1f6b4a;font-size:15px;display:flex;align-items:center;justify-content:center}
+#ad .ad-ck{width:26px;height:26px;border-radius:50%;border:2px solid #cfc6b8;background:transparent;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+#ad .ad-row.on .ad-ck{background:#1f6b4a;border-color:#1f6b4a}
+#ad .ad-src{padding:0 16px 24px;font-size:12px;color:#6d6459;line-height:1.9}
+</style>
+<div id="ad">
+ <div class="ad-top">
+  <button class="ad-x" id="adx" aria-label="إغلاق">✕</button>
+  <h3>صوت المؤذن</h3>
+  <p>اسمع كل صوت قبل ما تختار. الاختيار بيتحفظ على جهازك.</p>
+ </div>
+ <div class="ad-list" id="ad-list"></div>
+ <div class="ad-src">الأصوات بتتذاع من أرشيف الإنترنت (archive.org) كملفات مباشرة، وكل واحد منها متأكد إنه شغال. المصدر: أذان الحرم المكي بصوت الشيخ عصام علي خان، وأذان مشاري راشد العفاسي، وناصر القطامي، وماجد الحمذاني، ومختار حاج سليمان.</div>
+</div>
+<script id="ad-js">
+(function(){
+ var KEY='dorri.adhan.v1';
+ var ITEMS=[
+  {k:'makkah', n:'أذان مكة المكرمة', c:'الحرم المكي الشريف', u:'https://archive.org/download/3913MakkahDuhurAdhanBySheikhEsamAliKhan/3-9-13%20Makkah%20Duhur%20Adhan%20by%20Sheikh%20Esam%20Ali%20Khan.mp3'},
+  {k:'afasy', n:'مشاري راشد العفاسي', c:'الكويت', u:'https://archive.org/download/AdhanMisharyRashid/Adhan%20Mishary%20Rashid.mp3'},
+  {k:'qatami', n:'ناصر القطامي', c:'السعودية', u:'https://archive.org/download/adhan.notifications/Nasser_al_Qatami_Adhan.mp3'},
+  {k:'hamathani', n:'ماجد الحمذاني', c:'السعودية', u:'https://archive.org/download/adhan.notifications/Majed_al_Hamathani_Adhan.mp3'},
+  {k:'slimane', n:'مختار حاج سليمان', c:'الجزائر', u:'https://archive.org/download/adhan.notifications/Mokhtar_Hadj_Slimane_Adhan.mp3'}
+ ];
+ var au=null, curPlay='', sel='';
+ try{ sel=localStorage.getItem(KEY)||'makkah'; }catch(e){ sel='makkah'; }
+ function render(){
+  var box=document.getElementById('ad-list');
+  box.innerHTML=ITEMS.map(function(it){
+   var on=it.k===sel, playing=it.k===curPlay;
+   return '<div class="ad-row'+(on?' on':'')+'" data-k="'+it.k+'">'
+    +'<button class="ad-pl" data-play="'+it.k+'" aria-label="تشغيل">'+(playing?'⏸':'▶')+'</button>'
+    +'<div class="ad-nm"><b>'+it.n+'</b><small>'+it.c+'</small></div>'
+    +'<button class="ad-ck" data-sel="'+it.k+'" aria-label="اختيار">'+(on?'✓':'')+'</button>'
+    +'</div>';
+  }).join('');
+ }
+ function stop(){ if(au){ try{ au.pause(); }catch(e){} } curPlay=''; render(); }
+ function play(k){
+  if(curPlay===k){ stop(); return; }
+  var it=ITEMS.filter(function(x){return x.k===k;})[0]; if(!it) return;
+  if(!au){ au=new Audio(); au.preload='none'; }
+  au.src=it.u; curPlay=k; render();
+  au.play().catch(function(){ curPlay=''; render(); });
+  au.onended=function(){ curPlay=''; render(); };
+  au.onerror=function(){ curPlay=''; render(); };
+ }
+ document.addEventListener('click',function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  if(t.id==='adx'){ stop(); document.getElementById('ad').classList.remove('on'); return; }
+  var p=t.closest('[data-play]'); if(p){ play(p.getAttribute('data-play')); return; }
+  var s=t.closest('[data-sel]'); if(s){ sel=s.getAttribute('data-sel'); try{ localStorage.setItem(KEY,sel); }catch(e){} stop(); render(); return; }
+  var c=t.closest('[data-go="adhan"]'); if(c){ e.preventDefault(); document.getElementById('ad').classList.add('on'); render(); return; }
+ },true);
+ window.openAdhanSound=function(){ document.getElementById('ad').classList.add('on'); render(); };
+ render();
 })();
 </script>
 
