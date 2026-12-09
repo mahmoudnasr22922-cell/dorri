@@ -1611,50 +1611,6 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
  <div class="ad-list" id="ad-list"></div>
  <div class="ad-src">الأصوات بتتذاع من أرشيف الإنترنت (archive.org) كملفات مباشرة، وكل واحد منها متأكد إنه شغال. المصدر: أذان الحرم المكي بصوت الشيخ عصام علي خان، وأذان مشاري راشد العفاسي، وناصر القطامي، وماجد الحمذاني، ومختار حاج سليمان.</div>
 </div>
-<script id="ad-js">
-(function(){
- var KEY='dorri.adhan.v1';
- var ITEMS=[
-  {k:'makkah', n:'أذان مكة المكرمة', c:'الحرم المكي الشريف', u:'https://archive.org/download/3913MakkahDuhurAdhanBySheikhEsamAliKhan/3-9-13%20Makkah%20Duhur%20Adhan%20by%20Sheikh%20Esam%20Ali%20Khan.mp3'},
-  {k:'afasy', n:'مشاري راشد العفاسي', c:'الكويت', u:'https://archive.org/download/AdhanMisharyRashid/Adhan%20Mishary%20Rashid.mp3'},
-  {k:'qatami', n:'ناصر القطامي', c:'السعودية', u:'https://archive.org/download/adhan.notifications/Nasser_al_Qatami_Adhan.mp3'},
-  {k:'hamathani', n:'ماجد الحمذاني', c:'السعودية', u:'https://archive.org/download/adhan.notifications/Majed_al_Hamathani_Adhan.mp3'},
-  {k:'slimane', n:'مختار حاج سليمان', c:'الجزائر', u:'https://archive.org/download/adhan.notifications/Mokhtar_Hadj_Slimane_Adhan.mp3'}
- ];
- var au=null, curPlay='', sel='';
- try{ sel=localStorage.getItem(KEY)||'makkah'; }catch(e){ sel='makkah'; }
- function render(){
-  var box=document.getElementById('ad-list');
-  box.innerHTML=ITEMS.map(function(it){
-   var on=it.k===sel, playing=it.k===curPlay;
-   return '<div class="ad-row'+(on?' on':'')+'" data-k="'+it.k+'">'
-    +'<button class="ad-pl" data-play="'+it.k+'" aria-label="تشغيل">'+(playing?'⏸':'▶')+'</button>'
-    +'<div class="ad-nm"><b>'+it.n+'</b><small>'+it.c+'</small></div>'
-    +'<button class="ad-ck" data-sel="'+it.k+'" aria-label="اختيار">'+(on?'✓':'')+'</button>'
-    +'</div>';
-  }).join('');
- }
- function stop(){ if(au){ try{ au.pause(); }catch(e){} } curPlay=''; render(); }
- function play(k){
-  if(curPlay===k){ stop(); return; }
-  var it=ITEMS.filter(function(x){return x.k===k;})[0]; if(!it) return;
-  if(!au){ au=new Audio(); au.preload='none'; }
-  au.src=it.u; curPlay=k; render();
-  au.play().catch(function(){ curPlay=''; render(); });
-  au.onended=function(){ curPlay=''; render(); };
-  au.onerror=function(){ curPlay=''; render(); };
- }
- document.addEventListener('click',function(e){
-  var t=e.target; if(!t||!t.closest) return;
-  if(t.id==='adx'){ stop(); document.getElementById('ad').classList.remove('on'); return; }
-  var p=t.closest('[data-play]'); if(p){ play(p.getAttribute('data-play')); return; }
-  var s=t.closest('[data-sel]'); if(s){ sel=s.getAttribute('data-sel'); try{ localStorage.setItem(KEY,sel); }catch(e){} stop(); render(); return; }
-  var c=t.closest('[data-go="adhan"]'); if(c){ e.preventDefault(); document.getElementById('ad').classList.add('on'); render(); return; }
- },true);
- window.openAdhanSound=function(){ document.getElementById('ad').classList.add('on'); render(); };
- render();
-})();
-</script>
 
 <style id="pt-css">
 #pt{position:fixed;inset:0;z-index:99997;background:#f7f2e9;display:none;overflow:auto;direction:rtl;font-family:Cairo,system-ui,sans-serif;color:#241d16}
@@ -2072,6 +2028,199 @@ function boot(){
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 window.__tasmee={feed:function(t){ if(mode==='listen') feed(t); }, state:function(){ return {s:S.s,from:S.from,to:S.to,pos:S.pos,word:S.word,mode:mode,engine:engineName(),listening:listening,err:errMsg,msg:msg}; }, start:function(){ mode='listen'; startListen(); }, stop:function(){ stopListen(); mode='idle'; render(); }};
+})();
+
+</script>
+<script id="ad-js">
+(function(){
+'use strict';
+/* صوت أذكار الصباح: تسجيلات لكل ذكر من archive.org (حصن المسلم) */
+var BASE='https://archive.org/download/2_20250602_20250602_0958/adkar_sabah_massae/';
+/* رقم الذكر في القائمة -> رقم الملف الصوتي */
+var AUDIO={2:1,6:11,7:12,8:13,9:14,10:15,11:16,12:17,13:18,14:19,15:2,16:20,17:21,18:22,19:23,20:6,21:9,22:5,23:7,24:3,29:4};
+var LABEL={
+ 1:'آية الكرسي',
+ 2:'بسم الله الذي لا يضر مع اسمه شيء',
+ 3:'سبحان الله وبحمده (مائة مرة)',
+ 4:'لا إله إلا الله وحده لا شريك له',
+ 5:'سبحان الله وبحمده عدد خلقه',
+ 6:'اللهم إني أسألك علماً نافعاً',
+ 7:'أستغفر الله وأتوب إليه',
+ 8:'أعوذ بكلمات الله التامات',
+ 9:'اللهم صل وسلم على نبينا محمد',
+ 11:'أصبحنا وأصبح الملك لله',
+ 12:'اللهم بك أصبحنا',
+ 13:'سيد الاستغفار',
+ 14:'اللهم إني أصبحت أشهدك',
+ 15:'اللهم ما أصبح بي من نعمة',
+ 16:'اللهم عافني في بدني',
+ 17:'حسبي الله لا إله إلا هو',
+ 18:'اللهم إني أسألك العفو والعافية',
+ 19:'اللهم عالم الغيب والشهادة',
+ 20:'رضيت بالله رباً',
+ 21:'يا حي يا قيوم',
+ 22:'أصبحنا وأصبح الملك لله رب العالمين',
+ 23:'أصبحنا على فطرة الإسلام'
+};
+var SRC='https://archive.org/details/2_20250602_20250602_0958';
+var audio=null, curNum=0, queue=null, qi=0;
+
+function ar(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}); }
+function num(txt){ var s=String(txt||''), o='', i, ch; for(i=0;i<s.length;i++){ ch=s.charAt(i); var k='٠١٢٣٤٥٦٧٨٩'.indexOf(ch); if(k>=0) o+=k; } return o?parseInt(o,10):0; }
+function el(tag,cls,txt){ var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e; }
+function padTitle(pad){ var h=pad.querySelector('h3'); return h?(h.textContent||'').trim():''; }
+
+function css(){
+  if(document.getElementById('ad-css')) return;
+  var st=document.createElement('style'); st.id='ad-css';
+  st.textContent=[
+   '.ad-row{display:flex;align-items:center;gap:8px;margin:6px 0 2px}',
+   '.ad-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid #d9cba6;background:#fbf6e7;font:inherit;font-size:13px;color:#5a4a33;cursor:pointer}',
+   '.ad-btn:active{background:#f2e9d2}',
+   '.ad-btn.ad-on{background:#1f7a4d;border-color:#1f7a4d;color:#fff}',
+   '.amal-dua.ad-card-on{box-shadow:0 0 0 2px #1f7a4d inset;border-radius:14px}',
+   '.ad-all{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px;padding:10px 12px;border:1px solid #e3d8bd;border-radius:14px;background:#fffdf5}',
+   '.ad-all button{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid #1f7a4d;background:#1f7a4d;color:#fff;font:inherit;font-size:13px;cursor:pointer}',
+   '.ad-all button.ad-stop{background:#fff;color:#8a3b2e;border-color:#d9b3a8}',
+   '.ad-now{flex:1 1 auto;font-size:12px;color:#6b6152;min-width:120px}',
+   '.ad-note{font-size:11px;color:#8a8172;margin:4px 2px 0}'
+  ].join('\n');
+  document.head.appendChild(st);
+}
+
+function ensureAudio(){
+  if(audio) return audio;
+  audio=document.createElement('audio');
+  audio.preload='none'; audio.setAttribute('playsinline','');
+  audio.style.display='none';
+  document.body.appendChild(audio);
+  audio.addEventListener('ended',function(){ if(queue){ qi++; playNext(); } else { reset(); } });
+  audio.addEventListener('error',function(){ if(queue){ qi++; playNext(); } else { reset(); } });
+  return audio;
+}
+
+function markCard(n,on){
+  var cards=document.querySelectorAll('.amal-dua'); var i,c;
+  for(i=0;i<cards.length;i++){ c=cards[i]; if(c.classList.contains('amal-aq'))continue;
+    var zn=c.querySelector('.amal-zn'); if(zn&&num(zn.textContent)===n){ if(on)c.classList.add('ad-card-on'); else c.classList.remove('ad-card-on'); }
+  }
+}
+function setBtn(n,on){
+  var btns=document.querySelectorAll('.ad-btn'); var i;
+  for(i=0;i<btns.length;i++){ if(num(btns[i].getAttribute('data-n'))===n){ btns[i].classList.toggle('ad-on',!!on); btns[i].textContent=on?'⏸ إيقاف':'▶ سماع الذكر'; } }
+}
+function nowText(t){ var w=document.getElementById('ad-now'); if(w) w.textContent=t; }
+
+function stopAll(){ if(audio){ audio.pause(); try{audio.currentTime=0}catch(e){} }
+  if(curNum){ markCard(curNum,false); setBtn(curNum,false); }
+  curNum=0; queue=null; qi=0; nowText(''); syncAll();
+}
+
+function play(n,fromQueue){
+  var a=ensureAudio(), f=AUDIO[n];
+  if(!f) return;
+  if(curNum){ markCard(curNum,false); setBtn(curNum,false); }
+  curNum=n;
+  a.src=BASE+f+'.mp3';
+  var p=a.play();
+  if(p&&p.catch) p.catch(function(){ nowText('مش قادر يشغّل الصوت، جرّب تاني'); });
+  markCard(n,true); setBtn(n,true);
+  nowText((queue?('بيتقرأ (' + ar(qi+1) + '/' + ar(queue.length) + '): '):'بيتقرأ: ')+(LABEL[f]||''));
+  syncAll();
+}
+
+function playNext(){
+  if(!queue||qi>=queue.length){ stopAll(); return; }
+  play(queue[qi],true);
+}
+
+function syncAll(){
+  var b=document.getElementById('ad-allbtn'); if(!b) return;
+  if(queue&&curNum){ b.textContent='⏸ إيقاف الكل'; b.classList.add('ad-stop'); }
+  else { b.textContent='▶ تشغيل الكل'; b.classList.remove('ad-stop'); }
+}
+
+function cardNums(pad){
+  var out=[], cards=pad.querySelectorAll('.amal-dua'), i, zn, n;
+  for(i=0;i<cards.length;i++){ if(cards[i].classList.contains('amal-aq'))continue;
+    zn=cards[i].querySelector('.amal-zn'); n=zn?num(zn.textContent):0;
+    if(n&&AUDIO[n]) out.push(n);
+  }
+  return out;
+}
+
+function buildPad(pad){
+  var title=padTitle(pad);
+  if(title.indexOf('الصباح')<0) return;
+  /* شريط التشغيل الكامل */
+  if(!pad.querySelector('.ad-all')){
+    var bar=el('div','ad-all');
+    var b=el('button',null,'▶ تشغيل الكل'); b.id='ad-allbtn'; b.type='button';
+    b.addEventListener('click',function(){
+      if(queue&&curNum){ stopAll(); return; }
+      var nums=cardNums(pad);
+      if(!nums.length) return;
+      queue=nums; qi=0; playNext();
+    });
+    var now=el('div','ad-now',''); now.id='ad-now';
+    bar.appendChild(b); bar.appendChild(now);
+    var anchor=pad.querySelector('.amal-setbar');
+    if(anchor&&anchor.nextSibling) pad.insertBefore(bar, anchor.nextSibling); else pad.appendChild(bar);
+  }
+  /* زر تحت كل ذكر */
+  var cards=pad.querySelectorAll('.amal-dua'), i, c, zn, n, row, btn;
+  for(i=0;i<cards.length;i++){
+    c=cards[i]; if(c.classList.contains('amal-aq')) continue;
+    if(c.querySelector('.ad-btn')) continue;
+    zn=c.querySelector('.amal-zn'); n=zn?num(zn.textContent):0;
+    if(!n||!AUDIO[n]) continue;
+    row=el('div','ad-row');
+    btn=el('button','ad-btn','▶ سماع الذكر');
+    btn.type='button'; btn.setAttribute('data-n',String(n));
+    (function(nn){ btn.addEventListener('click',function(){
+      if(curNum===nn){ stopAll(); return; }
+      queue=null; qi=0; play(nn,false);
+    }); })(n);
+    row.appendChild(btn);
+    var dctr=c.querySelector('.amal-dctr');
+    if(dctr&&dctr.parentNode===c) c.insertBefore(row,dctr); else c.appendChild(row);
+  }
+  /* سطر المصدر */
+  if(!pad.querySelector('.ad-src')){
+    var s=el('div','ad-note ad-src','الصوت: تسجيلات أذكار الصباح (حصن المسلم) من archive.org — ' + SRC);
+    s.setAttribute('dir','rtl');
+    pad.appendChild(s);
+  }
+}
+
+function buildEveningNote(pad){
+  var title=padTitle(pad);
+  if(title.indexOf('المساء')<0) return;
+  if(pad.querySelector('.ad-note.ad-ev')) return;
+  var s=el('div','ad-note ad-ev','الصوت المتاح لأذكار الصباح بس لحد ما نجيب تسجيل للمساء. تقدر تسمع آيات الأذكار من شريط الاستماع فوق.');
+  s.setAttribute('dir','rtl');
+  var anchor=pad.querySelector('.amal-setbar');
+  if(anchor&&anchor.nextSibling) pad.insertBefore(s, anchor.nextSibling); else pad.appendChild(s);
+}
+
+function scan(){
+  css();
+  var pads=document.querySelectorAll('.amal-pad'), i;
+  for(i=0;i<pads.length;i++){
+    var t=padTitle(pads[i]);
+    if(t.indexOf('أذكار الصباح')>=0) buildPad(pads[i]);
+    else if(t.indexOf('أذكار المساء')>=0) buildEveningNote(pads[i]);
+  }
+}
+
+function boot(){
+  scan();
+  new MutationObserver(function(){ scan(); }).observe(document.body,{childList:true,subtree:true});
+  setInterval(scan,1500);
+  document.addEventListener('visibilitychange',function(){ if(document.hidden&&curNum) stopAll(); });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+window.__adhkarAudio={play:function(n){queue=null;play(n,false);},stop:stopAll,map:AUDIO};
 })();
 
 </script>
