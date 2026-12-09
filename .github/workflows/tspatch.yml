@@ -1,0 +1,32 @@
+name: tspatch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch tasmee bundle
+        run: |
+          python3 - <<'PY'
+          p = 'preview/assets/index-Zr104js.js'
+          s = open(p, encoding='utf-8').read()
+          if 'window.__QS=V5' in s:
+              print('already patched')
+              raise SystemExit(0)
+          old = 'function vr(){const s=V5,'
+          assert s.count(old) == 1, s.count(old)
+          new = 'function vr(){try{window.__QS=V5;window.__PG=X4;}catch(e){}return i.jsx("div",{id:"ts-host",className:"amal-pad"});}function vrO(){const s=V5,'
+          open(p, 'w', encoding='utf-8').write(s.replace(old, new, 1))
+          print('patched')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "dorri-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add preview/assets/index-Zr104js.js
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "tasmee: patch preview bundle (host div + expose quran text)"
+          git push
