@@ -13,7 +13,7 @@
 <style>html,body{margin:0;background:#2b160b}#root:empty{min-height:100vh;background:radial-gradient(circle at 50% 38%,#5a3416 0%,#2b160b 62%,#1b0e06 100%)}</style>
 <title>دُرّي</title>
 <meta name="apple-mobile-web-app-title" content="دُرّي" />
-  <script type="module" crossorigin src="../index-fix107.js"></script>
+  <script type="module" crossorigin src="../index-fix108.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Zr95css.css">
 <style>
 #dw{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;direction:rtl;touch-action:pan-y;font-family:Cairo,"Noto Naskh Arabic",system-ui,sans-serif;transition:background .3s}
@@ -1571,7 +1571,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
  function zkTopAll(){ var sc=document.querySelector('.amal-scroll'); if(sc) sc.scrollTop=0; try{ window.scrollTo(0,0); }catch(e){} if(document.documentElement) document.documentElement.scrollTop=0; if(document.body) document.body.scrollTop=0; }
  document.addEventListener('click',function(e){
   var el=e.target; if(!el||!el.closest) return;
-  var nav=el.closest('.amal-tile,.lib-card,[data-go],[data-libtile],.amal-dua,.amal-nav button,.amal-nav a');
+  var nav=el.closest('.amal-tile,.lib-card,[data-go],[data-libtile],.amal-nav button,.amal-nav a');
   if(!nav) return;
   zkTopAll();
   var until=Date.now()+1100;
@@ -2571,4 +2571,47 @@ try{
   apply(); ob.observe(document.body,{childList:true,subtree:true});
   document.addEventListener("click",function(){ window.setTimeout(apply,300); },true);
 }catch(e){ apply(); }
-})();</script></body></html>
+})();</script><script data-fix="110">
+(function(){
+  var W=/[\u0660-\u0669]/;
+  var TPL="<span class=\"amal-end\"><i class=\"orn\"><svg class=\"amal-orn\" viewBox=\"0 0 40 40\" aria-hidden=\"true\"><g fill=\"#f4e9d4\" stroke=\"#8a6a3c\" stroke-width=\"1.1\"><circle cx=\"35\" cy=\"20\" r=\"3.6\"></circle><circle cx=\"33.8581929876693\" cy=\"25.740251485476346\" r=\"3.6\"></circle><circle cx=\"30.606601717798213\" cy=\"30.606601717798213\" r=\"3.6\"></circle><circle cx=\"25.74025148547635\" cy=\"33.8581929876693\" r=\"3.6\"></circle><circle cx=\"20\" cy=\"35\" r=\"3.6\"></circle><circle cx=\"14.259748514523654\" cy=\"33.8581929876693\" r=\"3.6\"></circle><circle cx=\"9.393398282201789\" cy=\"30.606601717798213\" r=\"3.6\"></circle><circle cx=\"6.141807012330698\" cy=\"25.74025148547635\" r=\"3.6\"></circle><circle cx=\"5\" cy=\"20.000000000000004\" r=\"3.6\"></circle><circle cx=\"6.1418070123306965\" cy=\"14.259748514523654\" r=\"3.6\"></circle><circle cx=\"9.393398282201785\" cy=\"9.393398282201789\" r=\"3.6\"></circle><circle cx=\"14.259748514523645\" cy=\"6.141807012330702\" r=\"3.6\"></circle><circle cx=\"19.999999999999996\" cy=\"5\" r=\"3.6\"></circle><circle cx=\"25.74025148547635\" cy=\"6.1418070123307\" r=\"3.6\"></circle><circle cx=\"30.60660171779821\" cy=\"9.393398282201785\" r=\"3.6\"></circle><circle cx=\"33.8581929876693\" cy=\"14.259748514523643\" r=\"3.6\"></circle></g><circle cx=\"20\" cy=\"20\" r=\"15\" fill=\"#f4e9d4\" stroke=\"none\"></circle><circle cx=\"20\" cy=\"20\" r=\"13.4\" fill=\"none\" stroke=\"#8a6a3c\" stroke-width=\"1.5\"></circle><circle cx=\"20\" cy=\"20\" r=\"10.6\" fill=\"none\" stroke=\"#b8935a\" stroke-width=\".8\"></circle></svg><b>\u0662\u0669</b></i></span>";
+  var CSS='.amal-qm{display:inline-block!important;width:15px!important;height:15px!important;vertical-align:-2px!important;color:#8a5a1e!important;margin:0 2px 0 3px!important;font-size:0!important;line-height:1!important}.amal-qm svg{width:15px!important;height:15px!important;display:block!important}.dp-wrap.night .amal-qm,.amal-paper.night .amal-qm{color:#d9b24c!important}';
+  var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="6.2" y="6.2" width="11.6" height="11.6"/><rect x="6.2" y="6.2" width="11.6" height="11.6" transform="rotate(45 12 12)"/></g><circle cx="12" cy="12" r="3.1" fill="#f7efdc"/></svg>';
+  function mk(d){ var s=document.createElement('span'); s.className='amal-end amal-px'; s.innerHTML=TPL; var b=s.querySelector('b'); if(!b){ b=document.createElement('b'); var i=s.querySelector('i.orn'); (i||s).appendChild(b);} b.textContent=d; return s; }
+  function rosettes(){
+    var lps=document.querySelectorAll('.amal-lp');
+    for(var p=0;p<lps.length;p++){
+      var ws=lps[p].querySelectorAll('.amal-w');
+      for(var i=0;i<ws.length;i++){
+        var w=ws[i];
+        if(w.querySelector('.amal-end')) continue;
+        var txt=w.textContent||'';
+        var m=txt.match(/([\u0660-\u0669]+)\s*$/);
+        if(!m) continue;
+        var tw=document.createTreeWalker(w,4,null,false), n=null, t;
+        while((t=tw.nextNode())){ if(W.test(t.nodeValue||'')) n=t; }
+        if(!n) continue;
+        n.nodeValue=(n.nodeValue||'').replace(/[\u0660-\u0669]+\s*$/,'');
+        w.appendChild(mk(m[1]));
+      }
+    }
+  }
+  function quarters(){
+    var qs=document.querySelectorAll('.amal-qm');
+    for(var i=0;i<qs.length;i++){ var q=qs[i]; if(q.querySelector('svg')) continue; q.textContent=''; q.innerHTML=STAR; }
+  }
+  function run(){ try{rosettes();}catch(e){} try{quarters();}catch(e){} }
+  var t=null;
+  function boot(){
+    var st=document.createElement('style'); st.setAttribute('data-fix','110'); st.textContent=CSS; document.head.appendChild(st);
+    run();
+    var ob=new MutationObserver(function(){ clearTimeout(t); t=setTimeout(run,180); });
+    try{ ob.observe(document.body,{childList:true,subtree:true}); }catch(e){}
+    document.addEventListener('click',function(){ setTimeout(run,320); },true);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+
+</script>
+
+</body></html>
