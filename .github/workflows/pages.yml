@@ -92,7 +92,8 @@ jobs:
           for f in pv111/[0-9]*-*; do [ -e "$f" ] && n="${f#*-}" && cp "$f" "_site/preview/${n#*-}"; done
           cp preview/1-index.html _site/preview/index.html
           cp -r _site/preview/. _site/
-          cp pv111/7-1-index.html _site/index.html
+          cp preview/index.html _site/index.html
+          printf '{"v":"106"}' > _site/version.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
