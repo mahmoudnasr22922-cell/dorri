@@ -2535,7 +2535,7 @@ function homeOrder(){
 }
 function navAdd(){
   var n=document.querySelector(".amal-nav"); if(!n) return;
-  if(n.querySelector("[data-fix108nav]")) return;
+  if(n.querySelector("[data-fix108nav]")){ n.style.setProperty("display","flex","important"); n.style.setProperty("flex-wrap","nowrap","important"); var ab0=Array.from(n.querySelectorAll("button")); for(var q0=0;q0<ab0.length;q0++){ ab0[q0].style.setProperty("flex","1 1 0","important"); ab0[q0].style.setProperty("min-width","0","important"); ab0[q0].style.setProperty("font-size","9px","important"); ab0[q0].style.setProperty("padding","0 1px","important"); var sv0=ab0[q0].querySelector("svg"); if(sv0){ sv0.style.setProperty("width","17px","important"); sv0.style.setProperty("height","17px","important"); } } return; }
   var bs=n.querySelectorAll("button"), src=null;
   for(var i=0;i<bs.length;i++){ if((bs[i].textContent||"").trim()==="المصحف") src=bs[i]; }
   var tile=null, g=document.querySelector(".amal-grid");
