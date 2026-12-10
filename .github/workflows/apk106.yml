@@ -1,0 +1,40 @@
+name: apk106-publish
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: join parts
+        run: |
+          cat apk106/part01.bin apk106/part02.bin apk106/part03.bin apk106/part04.bin apk106/part05.bin apk106/part06.bin > dorri.apk
+          ls -l dorri.apk
+          echo "8708d8f1462ccfc5fbbc8f616b0a69431884c81a96c1e51cb18b20dd144e48e6  dorri.apk" | sha256sum -c -
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > notes.md <<'EOF'
+          دُرّي 106
+          - كارت «تذكير اليوم» واحد في الرئيسية، والأحاديث تفتح بالضغط عليه
+          - أيقونة الميزان لحاسبة الزكاة + اختيار طريقة الحساب (فضة/ذهب)
+          - مكتبة بأربع بطاقات + «فرسان الليل» + إذاعة القرآن الكريم في الرئيسية
+          - صوت المؤذن في مواقيت الصلاة مع أجراس التنبيه
+          - الأذكار تبدأ من أول الصفحة، ورجوع بالسحب من طرف الشاشة
+          - التسميع: سرعة التشغيل، أسماء السور، وتحديد المدى
+          - صوت أذكار الصباح والمساء مع زر «تشغيل الكل» ومصدر الملفات
+          - المصادر والتراخيص ظاهرة داخل التطبيق
+          EOF
+          gh release create v106 --target main --title "دُرّي 106" --notes-file notes.md ./dorri.apk#dorri.apk
+      - name: cleanup
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git rm -r -q apk106 || true
+          git commit -m "cleanup apk106 chunks" || true
+          git push || true
