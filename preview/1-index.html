@@ -2530,7 +2530,16 @@ function homeOrder(){
     if(t==="المصحف") mus=ts[i];
     else if(t==="الأذكار") adh=ts[i];
   }
-  if(mus&&adh&&adh.previousElementSibling!==mus){mus.insertAdjacentElement("afterend",adh);}
+  if(!adh) return;
+  var arr=[], i5;
+  for(i5=0;i5<ts.length;i5++) arr.push(ts[i5]);
+  arr.sort(function(a,b){ var oa=parseFloat(a.style.order), ob2=parseFloat(b.style.order); if(isNaN(oa))oa=0; if(isNaN(ob2))ob2=0; if(oa!==ob2) return oa-ob2; return (a.compareDocumentPosition(b)&4)?-1:1; });
+  var rest=[]; for(i5=0;i5<arr.length;i5++){ if(arr[i5]!==adh) rest.push(arr[i5]); }
+  var mi=-1; for(i5=0;i5<rest.length;i5++){ if(rest[i5]===mus) mi=i5; }
+  if(mi<0) return;
+  rest.splice(mi+1,0,adh);
+  for(i5=0;i5<rest.length;i5++){ if(rest[i5].style.order!==String(i5)) rest[i5].style.order=String(i5); }
+
   
 }
 function navAdd(){
