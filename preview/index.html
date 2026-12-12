@@ -13,7 +13,7 @@
 <style>html,body{margin:0;background:#2b160b}#root:empty{min-height:100vh;background:radial-gradient(circle at 50% 38%,#5a3416 0%,#2b160b 62%,#1b0e06 100%)}</style>
 <title>دُرّي</title>
 <meta name="apple-mobile-web-app-title" content="دُرّي" />
-  <script type="module" crossorigin src="./3-index-fix125.js"></script>
+  <script type="module" crossorigin src="./2-index-fix126.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Zr95css.css">
 <style>
 #dw{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;direction:rtl;touch-action:pan-y;font-family:Cairo,"Noto Naskh Arabic",system-ui,sans-serif;transition:background .3s}
@@ -2646,4 +2646,41 @@ window.__adhanExtra=[
 ];
 </script>
 <style data-fix="120">.amal-dua p{font-weight:700}</style>
+<script data-fix="121">
+(function(){
+  var ICON_PT='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.5 2 4 4 4 6.5A4 4 0 0 1 12 13a4 4 0 0 1-4-3.5C8 7 9.5 5 12 3z"/><path d="M5 21v-6a7 7 0 0 1 14 0v6"/><path d="M3 21h18"/></svg>';
+  var ICON_AD='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l4 3V7L7 10H4z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>';
+  function row(icon,label,onclick){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='amal-btn amal-light';
+    b.setAttribute('data-fix121','1');
+    b.style.cssText='display:flex;align-items:center;gap:10px;justify-content:flex-start;margin-top:10px';
+    b.innerHTML='<span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:rgba(0,0,0,.06)">'+icon+'</span><span style="font-weight:600">'+label+'</span>';
+    b.addEventListener('click',onclick);
+    return b;
+  }
+  function inject(){
+    var pad=document.querySelector('.amal-pset');
+    if(!pad||pad.querySelector('[data-fix121]')) return;
+    var head=pad.querySelector('.amal-qhead');
+    var host=document.createElement('div');
+    host.setAttribute('data-fix121','1');
+    host.style.cssText='margin:10px 0 4px';
+    host.appendChild(row(ICON_PT,'مواقيت الصلاة',function(){ try{ window.__dorriSetView&&window.__dorriSetView('prayer') }catch(e){} }));
+    host.appendChild(row(ICON_AD,'صوت المؤذن',function(){
+      var el=[].slice.call(document.querySelectorAll('h3,h4,div')).filter(function(e){return e.textContent.trim()==='صوت الأذان'})[0];
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }));
+    if(head&&head.parentNode){ head.parentNode.insertBefore(host, head.nextSibling); }
+    else { pad.insertBefore(host, pad.firstChild); }
+  }
+  var t=null;
+  function tick(){ clearTimeout(t); t=setTimeout(inject,120); }
+  new MutationObserver(tick).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',tick);
+  setTimeout(inject,800); setTimeout(inject,2500);
+})();
+
+</script>
 </body></html>
