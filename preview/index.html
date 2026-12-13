@@ -2759,10 +2759,13 @@ function creditsFix(){
     return;
   }
 }
-function tick(){ pinChips(); zkFix(); creditsFix(); }
+var runs=0;
+function tick(){
+  runs++;
+  try{ pinChips(); zkFix(); creditsFix(); }catch(e){}
+  if(runs<80) setTimeout(tick,700);
+}
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',tick); else tick();
-try{ new MutationObserver(tick).observe(document.body,{childList:true,subtree:true}); }catch(e){}
-setInterval(tick,1500);
 })();
 </script>
 
