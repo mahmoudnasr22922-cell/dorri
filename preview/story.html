@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ec">
+<title>تاليا بتشارك</title>
+<style>
+@font-face{font-family:QCF;src:url("4-hafs22.ttf") format("truetype");font-display:block}
+:root{
+  --bg:#fbf6ec; --ink:#2b2318; --muted:#7a6a52; --card:#fffdf8; --line:#e8dcc4;
+  --green:#3f6b4f; --playink:#ffffff; --gold:#b08c3a; --gold2:#d8bd82; --shadow:0 10px 30px rgba(74,55,25,.10);
+}
+[data-theme="dark"]{
+  --bg:#12100c; --ink:#f3ead9; --muted:#a5947c; --card:#1b1712; --line:#342c22;
+  --green:#8fbf9c; --playink:#0f1c11; --gold:#d9b96a; --gold2:#8a6f33; --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  background:var(--bg);color:var(--ink);overflow:hidden;
+  font-family:-apple-system,"SF Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;height:100dvh;
+}
+.top{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 18px 10px}
+.top h1{font-size:19px;font-weight:700;margin:0;letter-spacing:.2px}
+.top .orn{flex:0 0 auto;width:22px;height:22px;opacity:.85}
+.top .sp{flex:1 1 auto}
+.tbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center}
+.rule{flex:0 0 auto;height:1px;margin:0 18px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.fig{flex:1 1 auto;min-height:0;position:relative;margin:12px 14px 0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#e9dfcd}
+.fig img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.badge{position:absolute;top:10px;inset-inline-start:10px;background:rgba(20,16,10,.55);color:#fff;
+  font-size:12px;padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.panel{flex:0 0 auto;padding:14px 18px 0;max-height:56%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.txt{margin:0;font-size:17px;line-height:1.95;font-weight:500}
+.ayah{margin:12px 0 0;padding:14px 14px 10px;border:1px solid var(--gold2);border-radius:16px;background:var(--card);
+  box-shadow:var(--shadow);position:relative}
+.ayah:before{content:"";position:absolute;inset:5px;border:1px solid var(--line);border-radius:12px;pointer-events:none}
+.atxt{font-family:QCF,serif;font-size:24px;line-height:2;text-align:center;color:var(--gold);padding:4px 2px 0}
+.aref{margin-top:6px;text-align:center;font-size:13px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px;margin-top:12px}
+.play{flex:1 1 auto;height:48px;border-radius:14px;border:0;background:var(--green);color:var(--playink);
+  font-size:16px;font-weight:700;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
+.play:active{transform:scale(.99)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.nb{height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font-size:15px;font-family:inherit;font-weight:600}
+.nb[disabled]{opacity:.38}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.src{flex:0 0 auto;padding:10px 18px calc(12px + env(safe-area-inset-bottom));font-size:11.5px;line-height:1.7;color:var(--muted);text-align:center}
+</style></head>
+<body>
+<div class="top">
+  <svg class="orn" viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke="var(--gold)"><circle cx="17" cy="17" r="14.5" stroke-width="1.4"/><circle cx="17" cy="17" r="9.6" stroke-width=".7"/><g stroke-width=".9"><path d="M0,-10.6 C 4.4,-6.6 4.4,-1.4 0,0 C -4.4,-1.4 -4.4,-6.6 0,-10.6 Z" transform="translate(17,17) rotate(0)"/><path d="M0,-10.6 C 4.4,-6.6 4.4,-1.4 0,0 C -4.4,-1.4 -4.4,-6.6 0,-10.6 Z" transform="translate(17,17) rotate(45)"/><path d="M0,-10.6 C 4.4,-6.6 4.4,-1.4 0,0 C -4.4,-1.4 -4.4,-6.6 0,-10.6 Z" transform="translate(17,17) rotate(90)"/><path d="M0,-10.6 C 4.4,-6.6 4.4,-1.4 0,0 C -4.4,-1.4 -4.4,-6.6 0,-10.6 Z" transform="translate(17,17) rotate(135)"/><path d="M0,-10.6 C 4.4,-6.6 4.4,-1.4 0,0 C -4.4,-1.4 -4.4,-6.6 0,-10.6 Z" transform="translate(17,17) rotate(180)"/><path d="M0,-10.6 C 4.4,-6.6 4.4,-1.4 0,0 C -4.4,-1.4 -4.4,-6.6 0,-10.6 Z" transform="translate(17,17) rotate(225)"/><path d="M0,-10.6 C 4.4,-6.6 4.4,-1.4 0,0 C -4.4,-1.4 -4.4,-6.6 0,-10.6 Z" transform="translate(17,17) rotate(270)"/><path d="M0,-10.6 C 4.4,-6.6 4.4,-1.4 0,0 C -4.4,-1.4 -4.4,-6.6 0,-10.6 Z" transform="translate(17,17) rotate(315)"/></g><circle cx="17" cy="17" r="1.5" fill="var(--gold)" stroke="none"/></g></svg>
+  <h1>تاليا بتشارك</h1>
+  <span class="sp"></span>
+  <button class="tbtn" id="theme" aria-label="الوضع الليلي">☾</button>
+</div>
+<div class="rule"></div>
+
+<div class="fig">
+  <img id="img" alt="">
+  <div class="badge" id="badge"></div>
+</div>
+
+<div class="panel" id="panel">
+  <p class="txt" id="txt"></p>
+  <div class="ayah" id="ayah" hidden>
+    <div class="atxt">وَيُؤْثِرُونَ عَلَىٰٓ أَنفُسِهِمْ<br> وَلَوْ كَانَ بِهِمْ خَصَاصَةٌ</div>
+    <div class="aref">سورة الحشر · الآية ٩</div>
+  </div>
+  <div class="row">
+    <button class="play" id="play"><span id="pico">▶</span><span id="plbl">اسمع المشهد</span></button>
+  </div>
+  <div class="nav">
+    <button class="nb" id="prev">السابق</button>
+    <span class="count" id="count"></span>
+    <button class="nb" id="next">التالي</button>
+  </div>
+</div>
+
+<div class="src">قصة تربوية من تأليفنا للأطفال، مش من القرآن ولا السنة. المغزى مربوط بآية سورة الحشر ٩ وحديث البخاري ١٣.</div>
+<audio id="au" preload="none"></audio>
+<script>
+const SCENES = [{"n": 1, "t": "فاطمة وتاليا راجعين من السوق، وتاليا ماسكة كيس برتقان قدّها. والشمس بتحمرّ، وزقزوق قاعد على السور بيعدّ البرتقان معاها.", "img": "scene-1-market.webp", "aud": "s1.m4a"}, {"n": 2, "t": "تاليا فتحت الكيس على الطبلية وعدّت: واحدة ليّا، واحدة لجمال، واحدة لماما... والباقي ليّا أنا.", "img": "scene-2-courtyard.webp", "aud": "s2.m4a"}, {"n": 3, "t": "جمال قال: أنا عايز واحدة يا تاليا. فتدي له أكبر واحدة، وقالت: خد يا جمال، إحنا الاتنين بنحب البرتقان.", "img": "scene-3-hands.webp", "aud": "s3.m4a"}, {"n": 4, "t": "وجمال صاحبه سليم جه يلعب معاهم. سليم شاف البرتقان وقال: ريحته حلوة أوي. فتدي له تاليا واحدة... وبعدها واحدة تانية.", "img": "scene-4-gate.webp", "aud": "s4.m4a"}, {"n": 5, "t": "ماما فاطمة شافت كل ده، وحطّت إيدها على كتف تاليا، وقالت: اللي بيدّي ما بيقلّش.", "img": "scene-5-mother.webp", "aud": "s5.m4a"}, {"n": 6, "t": "الكيس فضى، بس تاليا حسّت إن قلبها مليان. وزقزوق نام على السور، مطمّن إن في بيت فيه كرم.", "img": "scene-6-night.webp", "aud": "s6.m4a"}];
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function arNum(n){return String(n).split('').map(d=>AR[+d]).join('');}
+let i = 0;
+const img=document.getElementById('img'), txt=document.getElementById('txt'), ayah=document.getElementById('ayah'),
+      badge=document.getElementById('badge'), count=document.getElementById('count'),
+      prev=document.getElementById('prev'), next=document.getElementById('next'),
+      au=document.getElementById('au'), play=document.getElementById('play'),
+      plbl=document.getElementById('plbl'), pico=document.getElementById('pico'), panel=document.getElementById('panel');
+function stopAudio(){ au.pause(); au.currentTime=0; pico.textContent='▶'; plbl.textContent='اسمع المشهد'; }
+function render(n){
+  i = Math.max(0, Math.min(SCENES.length-1, n));
+  const s = SCENES[i];
+  stopAudio();
+  img.src = s.img; img.alt = 'مشهد ' + arNum(s.n);
+  txt.textContent = s.t;
+  badge.textContent = 'مشهد ' + arNum(s.n);
+  count.textContent = arNum(s.n) + ' من ' + arNum(SCENES.length);
+  prev.disabled = i===0; next.disabled = i===SCENES.length-1;
+  if(s.n===5){ ayah.hidden=false; } else { ayah.hidden=true; }
+  panel.scrollTop = 0;
+  au.src = s.aud;
+  history.replaceState(null,'','?s='+s.n);
+}
+prev.onclick=()=>render(i-1);
+next.onclick=()=>render(i+1);
+play.onclick=()=>{ if(au.paused){ au.play().catch(()=>{}); } else { au.pause(); } };
+au.addEventListener('play',()=>{pico.textContent='❚❚'; plbl.textContent='إيقاف';});
+au.addEventListener('pause',()=>{pico.textContent='▶'; plbl.textContent='اسمع المشهد';});
+au.addEventListener('ended',()=>{pico.textContent='▶'; plbl.textContent='اسمع المشهد';});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft') render(i+1);
+  if(e.key==='ArrowRight') render(i-1);
+});
+let x0=null,y0=null;
+document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(x0===null) return;
+  const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.6){ render(dx>0 ? i-1 : i+1); }
+  x0=null;
+},{passive:true});
+const root=document.documentElement;
+function setTheme(t){ root.setAttribute('data-theme',t); document.getElementById('theme').textContent = t==='dark'?'☀':'☾'; localStorage.setItem('talia-theme',t); }
+document.getElementById('theme').onclick=()=>{ setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'); };
+const qt=new URLSearchParams(location.search).get('theme');
+setTheme(qt || localStorage.getItem('talia-theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+const q=new URLSearchParams(location.search).get('s');
+render(q?Math.max(0,Math.min(SCENES.length-1,(parseInt(q,10)||1)-1)):0);
+</script>
+</body></html>
