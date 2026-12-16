@@ -2717,4 +2717,19 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 })();
 </script>
 
+<script>
+/* تسجيل كاش التطبيق بإصدار في الاسم: يضمن إن المتصفح يجيب ملف الـ sw الجديد مش نسخة قديمة */
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  var NEW='sw127.js';
+  navigator.serviceWorker.register('./'+NEW,{scope:'./'}).then(function(){
+    return navigator.serviceWorker.getRegistrations();
+  }).then(function(rs){
+    rs.forEach(function(r){
+      var u=(r.active&&r.active.scriptURL)||(r.installing&&r.installing.scriptURL)||(r.waiting&&r.waiting.scriptURL)||'';
+      if(u && u.indexOf(NEW)<0){ r.unregister(); }
+    });
+  }).catch(function(){});
+})();
+</script>
 </body></html>
