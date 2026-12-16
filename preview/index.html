@@ -13,7 +13,7 @@
 <style>html,body{margin:0;background:#2b160b}#root:empty{min-height:100vh;background:radial-gradient(circle at 50% 38%,#5a3416 0%,#2b160b 62%,#1b0e06 100%)}</style>
 <title>دُرّي</title>
 <meta name="apple-mobile-web-app-title" content="دُرّي" />
-  <script type="module" crossorigin src="./2-index-fix126.js"></script>
+  <script type="module" crossorigin src="./2-index-fix127.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Zr95css.css">
 <style>
 #dw{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;direction:rtl;touch-action:pan-y;font-family:Cairo,"Noto Naskh Arabic",system-ui,sans-serif;transition:background .3s}
@@ -73,25 +73,6 @@ if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount
 </style>
 </head>
 <body><div id="root"></div><style>
-#stb{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:2147482000;border:0;border-radius:24px;background:#3b2a16;color:#fff;font:800 15px Cairo,system-ui,sans-serif;padding:12px 18px;box-shadow:0 3px 10px #0004;direction:rtl}
-#sto{position:fixed;inset:0;z-index:2147483100;background:#faf3e3;direction:rtl;font-family:Cairo,"Noto Naskh Arabic",system-ui,sans-serif;display:none;flex-direction:column;overflow:auto}
-#sto.on{display:flex}
-#sto .hd{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:#3b2a16;color:#fff;font-weight:800;font-size:18px}
-#sto .hd button{border:0;background:#fff2;color:#fff;border-radius:18px;padding:8px 14px;font:700 14px inherit;font-family:inherit}
-#sto .ls{padding:14px;display:grid;gap:12px}
-#sto .ls button{display:flex;align-items:center;gap:12px;border:1px solid #d9c9a3;background:#fff;border-radius:16px;padding:10px;text-align:right;font:inherit;color:#2a2012}
-#sto .ls img{width:84px;height:84px;object-fit:cover;border-radius:12px}
-#sto .ls b{display:block;font-size:17px}#sto .ls span{font-size:13px;color:#7a6a4a}
-#sto .vw{display:none;flex-direction:column;flex:1}
-#sto .vw img{width:100%;display:block}
-#sto .nv{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:10px}
-#sto .nv button{border:0;border-radius:20px;background:#3b2a16;color:#fff;padding:11px 20px;font:800 15px inherit;font-family:inherit}
-#sto .nv button:disabled{opacity:.35}
-#sto .nr{display:none;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px 0}
-#sto .nr button{border:0;border-radius:20px;background:#7a3a1e;color:#fff;padding:11px 18px;font:800 15px inherit;font-family:inherit}
-#sto .nr button:disabled{opacity:.4}
-#sto .nr label{font-size:14px;color:#5a4a2a;display:flex;align-items:center;gap:6px}
-#sto .src{margin:4px 16px 24px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #d9c9a3;font-size:14px;color:#5a4a2a;line-height:1.7}
 .amal-mdv.hv{fill:var(--mdp,#fff)!important;stroke:none}
 body.md-night .amal-mdv.hv{fill:#111!important}
 .amal-mdtabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
@@ -104,40 +85,7 @@ body.md-night .amal-mdv.hv{fill:#111!important}
 .amal-mdjuz{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .amal-mdjuz button{border:0;border-radius:10px;padding:10px 0;background:rgba(127,127,127,.16);color:inherit;font:inherit}
 </style>
-<script>
-(function(){
-var ST=[{t:"الرجل الذي سقى كلبًا",p:"dog",n:6,s:"المصدر: صحيح البخاري (6009) وصحيح مسلم (2244)"},
-{t:"أصحاب الغار",p:"cave",n:7,s:"المصدر: صحيح البخاري (2272) وصحيح مسلم (2743)"},
-{t:"أبو بكر الصدّيق رضي الله عنه",p:"abu",n:3,s:"المصدر: صحيح البخاري (4663) وصحيح مسلم (2381)"},
-{t:"قصة سيدنا يونس",p:"yv",n:8,s:"المصدر: القرآن الكريم، الصافات 139–148 والأنبياء 87–88 (الآيات بنصها داخل ﴿ ﴾، والشرح منفصل تحتها)"},
-{t:"قصة سيدنا أيوب",p:"ay",n:6,s:"المصدر: القرآن الكريم، الأنبياء 83–84 وص 41–44 (الآيات بنصها داخل ﴿ ﴾، والشرح منفصل تحتها)"},
-{t:"قصة سيدنا إبراهيم",p:"ib",n:6,s:"المصدر: القرآن الكريم، الأنبياء 51–52 و57–58 و62–63 و68–69، والصافات 99–100 و103–105 (الآيات بنصها داخل ﴿ ﴾، والشرح منفصل تحتها)"},
-{t:"نصر وعمر والصدق",p:"no",n:6,s:"قصة تربوية بسيطة من تأليفنا للأطفال، مش منقولة من مصدر ديني. نصر وعمر رسوم كرتونية."}];
-function img(i,k){return 'assets/st-'+ST[i].p+k+(ST[i].p=='no'?'v2':'')+'.jpg'}
-var b=document.createElement('button');b.id='stb';b.textContent='قصص';
-var o=document.createElement('div');o.id='sto';
-o.innerHTML='<div class="hd"><span id="stt">قصص</span><button id="stx">إغلاق</button></div><div class="ls" id="stl"></div><div class="vw" id="stv"><div id="sti"></div><div class="nr" id="str"><button id="sta">استمع للمشهد</button><label><input type="checkbox" id="stg">تشغيل تلقائي للمشاهد</label></div><div class="nv"><button id="stn">التالي</button><span id="stc"></span><button id="stp">السابق</button></div><div class="src" id="sts"></div></div>';
-function mount(){document.body.appendChild(o);window.__dorriStories=function(){o.classList.add('on');list()};
-var l=o.querySelector('#stl');ST.forEach(function(s,i){var e=document.createElement('button');e.innerHTML='<img alt="" src="'+img(i,1)+'"><div><b>'+s.t+'</b><span>'+s.n+' مشاهد</span></div>';e.onclick=function(){open(i)};l.appendChild(e)});
-b.onclick=function(){o.classList.add('on');list()};var tx=0,ty=0,tt=0;o.addEventListener('touchstart',function(e){if(e.touches.length!==1)return;tx=e.touches[0].clientX;ty=e.touches[0].clientY;tt=Date.now()},{passive:true});o.addEventListener('touchend',function(e){if(cur<0||!tt)return;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tt=0;if(Math.abs(dx)>80&&Math.abs(dx)>2*Math.abs(dy)){stopA();list()}},{passive:true});
-o.querySelector('#stx').onclick=function(){stopA();if(cur>=0)list();else o.classList.remove('on')};
-o.querySelector('#stn').onclick=function(){stopA();go(1)};o.querySelector('#stp').onclick=function(){stopA();go(-1)};
-o.querySelector('#sta').onclick=function(){if(playing)stopA();else playA()};var g=o.querySelector('#stg');g.checked=auto;g.onchange=function(){auto=g.checked;try{localStorage.setItem('dorri.st.auto',auto?'1':'0')}catch(e){}};}
-var cur=-1,k=1,NAR={dog:5,cave:7,abu:3,yv:8,ay:6,ib:6,no:6},AU=null,playing=false,NB={},NU={},auto=false;try{auto=localStorage.getItem('dorri.st.auto')==='1'}catch(e){}
-function nsrc(kk){return 'assets/nar-'+ST[cur].p+(kk||k)+'.mp3'}
-function has(kk){return (NAR[ST[cur].p]||0)>=(kk||k)}
-function prep(u){if(NB[u])return;NB[u]=(async function(){try{var c=await caches.open('dorri-nar'),m=await c.match(u);if(!m){var r=await fetch(u);if(!r.ok)throw 0;try{await c.put(u,r.clone())}catch(e){}m=r}var bl=await m.blob();NU[u]=URL.createObjectURL(bl);return NU[u]}catch(e){delete NB[u];return null}})()}
-function narUi(){var row=o.querySelector('#str'),any=(NAR[ST[cur].p]||0)>0;row.style.display=any?'flex':'none';var bt=o.querySelector('#sta');bt.disabled=!has();bt.textContent=playing?'إيقاف':(has()?'استمع للمشهد':'بدون صوت لهذا المشهد');if(has()){prep(nsrc());if(has(k+1))prep(nsrc(k+1))}}
-function stopA(){if(AU){try{AU.pause()}catch(e){}}playing=false;if(cur>=0)narUi()}
-function playA(){if(cur<0||!has())return;var u=nsrc();if(!AU){AU=new Audio();AU.onended=function(){playing=false;var s=ST[cur];if(auto&&cur>=0&&k<s.n&&has(k+1)){go(1);playA()}else narUi()};AU.onerror=function(){playing=false;if(cur>=0)narUi()}}
-AU.src=NU[u]||u;playing=true;narUi();var pr=AU.play();if(pr&&pr.catch)pr.catch(function(){playing=false;narUi()})}
-function list(){stopA();cur=-1;o.querySelector('#stl').style.display='grid';o.querySelector('#stv').style.display='none';o.querySelector('#stt').textContent='قصص';o.querySelector('#stx').textContent='إغلاق';o.scrollTop=0}
-function open(i){cur=i;k=1;o.querySelector('#stl').style.display='none';o.querySelector('#stv').style.display='flex';o.querySelector('#stt').textContent=ST[i].t;o.querySelector('#stx').textContent='القصص';show()}
-function show(){var s=ST[cur];o.querySelector('#sti').innerHTML='<img alt="" src="'+img(cur,k)+'">';o.querySelector('#stc').textContent=k+' / '+s.n;o.querySelector('#stp').disabled=k<=1;o.querySelector('#stn').disabled=k>=s.n;o.querySelector('#sts').textContent=s.s;o.scrollTop=0;narUi()}
-function go(d){var s=ST[cur];k=Math.min(s.n,Math.max(1,k+d));show()}
-if(document.body)mount();else addEventListener('DOMContentLoaded',mount);
-})();
-</script>
+
 <style>
 body.md-shopen #mdt,body.md-shopen #mds,body.md-shopen #mdp{display:none!important}
 .amal-mdn.amal-mdsel{padding-bottom:0!important}
