@@ -2718,18 +2718,22 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 </script>
 
 <script>
-/* تسجيل كاش التطبيق بإصدار في الاسم (sw127) — النسخة 127 — نشر */
+/* تسجيل كاش التطبيق بإصدار في الاسم (sw127) — بعد ما التطبيق يسجّل sw.js */
 (function(){
   if(!('serviceWorker' in navigator)) return;
   var NEW='sw127.js';
-  navigator.serviceWorker.register('./'+NEW,{scope:'./'}).then(function(){
-    return navigator.serviceWorker.getRegistrations();
-  }).then(function(rs){
-    rs.forEach(function(r){
-      var u=(r.active&&r.active.scriptURL)||(r.installing&&r.installing.scriptURL)||(r.waiting&&r.waiting.scriptURL)||'';
-      if(u && u.indexOf(NEW)<0){ r.unregister(); }
-    });
-  }).catch(function(){});
+  function go(){
+    navigator.serviceWorker.register('./'+NEW,{scope:'./'}).then(function(){
+      return navigator.serviceWorker.getRegistrations();
+    }).then(function(rs){
+      rs.forEach(function(r){
+        var u=(r.active&&r.active.scriptURL)||(r.installing&&r.installing.scriptURL)||(r.waiting&&r.waiting.scriptURL)||'';
+        if(u && u.indexOf(NEW)<0){ r.unregister(); }
+      });
+    }).catch(function(){});
+  }
+  if(document.readyState==='complete'){ setTimeout(go,1200); }
+  else { window.addEventListener('load', function(){ setTimeout(go,1200); }); }
 })();
 </script>
 </body></html>
