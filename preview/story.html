@@ -108,22 +108,33 @@ function render(n){
   au.src = s.aud;
   history.replaceState(null,'','?s='+s.n);
 }
-prev.onclick=()=>render(i-1);
-next.onclick=()=>render(i+1);
-play.onclick=()=>{ if(au.paused){ au.play().catch(()=>{}); } else { au.pause(); } };
+let advTimer=null;
+function cancelAdv(){ if(advTimer){ clearTimeout(advTimer); advTimer=null; } }
+function go(n, autoplay){
+  cancelAdv();
+  render(n);
+  if(autoplay){ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }
+}
+prev.onclick=()=>go(i-1,false);
+next.onclick=()=>go(i+1,false);
+play.onclick=()=>{ cancelAdv(); if(au.paused){ au.play().catch(()=>{}); } else { au.pause(); } };
 au.addEventListener('play',()=>{pico.textContent='❚❚'; plbl.textContent='إيقاف';});
 au.addEventListener('pause',()=>{pico.textContent='▶'; plbl.textContent='اسمع المشهد';});
-au.addEventListener('ended',()=>{pico.textContent='▶'; plbl.textContent='اسمع المشهد';});
+au.addEventListener('ended',()=>{
+  pico.textContent='▶'; plbl.textContent='اسمع المشهد';
+  cancelAdv();
+  if(i < SCENES.length-1){ advTimer = setTimeout(()=>{ advTimer=null; go(i+1, true); }, 700); }
+});
 document.addEventListener('keydown',e=>{
-  if(e.key==='ArrowLeft') render(i+1);
-  if(e.key==='ArrowRight') render(i-1);
+  if(e.key==='ArrowLeft') go(i+1,false);
+  if(e.key==='ArrowRight') go(i-1,false);
 });
 let x0=null,y0=null;
 document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
 document.addEventListener('touchend',e=>{
   if(x0===null) return;
   const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
-  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.6){ render(dx>0 ? i-1 : i+1); }
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.6){ go(dx>0 ? i-1 : i+1, false); }
   x0=null;
 },{passive:true});
 const root=document.documentElement;
