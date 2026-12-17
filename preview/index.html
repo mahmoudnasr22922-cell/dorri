@@ -100,7 +100,7 @@ body.md-shopen #mdt,body.md-shopen #mds,body.md-shopen #mdp{display:none!importa
 .amal-mdrp .amal-mrow{display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:0;border-bottom:1px solid #0001;padding:8px 4px;font:inherit;color:#201916;text-align:right}
 .amal-mdrp .amal-mrow.on{font-weight:800}
 .amal-mdrp input{width:100%;box-sizing:border-box;padding:8px;border-radius:10px;border:1px solid #0003;margin-bottom:4px;font:inherit}
-html,body{overscroll-behavior-x:none}
+html,body{overscroll-behavior-x:none;touch-action:pan-y}
 body.md-on .amal-top,body.md-on .amal-nav,body.md-on .amal-credit{display:none!important}
 body.md-on .amal-shell{max-width:none!important;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);box-sizing:border-box}
 body.md-on .amal-main{padding-bottom:0}
@@ -1320,7 +1320,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
 })();
 </script>
 <style id="zk-css">
-#zk{position:fixed;top:0;right:0;bottom:0;left:0;height:100vh;height:100dvh;box-sizing:border-box;z-index:2147483600;background:#f7f2e9;display:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:0 0 32px;padding-top:env(safe-area-inset-top,0px);direction:rtl;font-family:Cairo,system-ui,sans-serif;color:#241d16;-webkit-overflow-scrolling:touch}
+#zk{position:fixed;top:0;right:0;bottom:0;left:0;height:100vh;height:100dvh;box-sizing:border-box;z-index:2147483600;background:#f7f2e9;display:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:0 0 32px;padding-top:env(safe-area-inset-top,0px);direction:rtl;font-family:Cairo,system-ui,sans-serif;color:#241d16;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 #zk.on{display:block}
 #zk .zk-top{position:relative;background:#f7f2e9;padding:14px 14px 8px;border-bottom:1px solid #e6dccb}
 #zk .zk-top h3{margin:0 0 10px;font-size:18px}
@@ -2547,11 +2547,9 @@ window.__adhanExtra=[
   window.__dorriBack = goBack;
   window.addEventListener('popstate', function(){
     if(ignorePops>0){ ignorePops--; return; }
-    if(overlayOpen()){ try{ domBack && domBack(); }catch(e){} ignorePops++; try{ history.forward(); }catch(e){} return; }
-    if(stack.length>1){
-      stack.pop(); depth=Math.max(0,depth-1);
-      var v=stack[stack.length-1]; last=v; setView(v);
-    }
+    /* رجوع مش من داخل التطبيق (سحب أفقي من حرف الشاشة أو زرار المتصفح):
+       منسيبش الشاشة تتغيّر، بنرجّع نفس الحالة مكانها */
+    ignorePops++; try{ history.pushState({d:depth},''); }catch(e){}
   });
   function tick(){
     var v=cur();
@@ -2606,7 +2604,7 @@ window.__adhanExtra=[
  </div>
 </div>
 <style id="src-css">
-#src{position:fixed;top:0;right:0;bottom:0;left:0;height:100vh;height:100dvh;box-sizing:border-box;z-index:2147483601;background:#f7f2e9;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 28px;padding-top:env(safe-area-inset-top,0px);direction:rtl;font-family:Cairo,system-ui,sans-serif;color:#241d16}
+#src{position:fixed;top:0;right:0;bottom:0;left:0;height:100vh;height:100dvh;box-sizing:border-box;z-index:2147483601;background:#f7f2e9;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 28px;padding-top:env(safe-area-inset-top,0px);direction:rtl;font-family:Cairo,system-ui,sans-serif;color:#241d16;touch-action:pan-y}
 #src.on{display:block}
 #src .src-top{position:relative;background:#f7f2e9;padding:14px 14px 8px;border-bottom:1px solid #e6dccb}
 #src .src-top h3{margin:0;font-size:18px}
@@ -2630,6 +2628,38 @@ window.__adhanExtra=[
  window.__dorriSourcesOpen=open;
  var p=document.getElementById('mdp');
  if(p){ var b=document.createElement('button'); b.type='button'; b.className='src-btn'; b.textContent='المصادر والمراجع'; b.addEventListener('click',function(e){ e.stopPropagation(); open(); }); p.appendChild(b); }
+})();
+</script>
+
+<style id="sw-css">
+#zk .zk-pane{transition:opacity .14s ease, transform .14s ease}
+#zk .zk-pane.sw-out{opacity:0;transform:translateX(16px)}
+</style>
+<script id="sw-js">
+(function(){
+ var MIN=55;
+ function ignore(t){
+  if(!t) return true;
+  if(t.closest && t.closest('input,select,textarea,option,button,label')) return true;
+  var tag=(t.tagName||'').toLowerCase();
+  return tag==='input'||tag==='select'||tag==='textarea'||tag==='option';
+ }
+ var sx=0, sy=0, tracking=false;
+ document.addEventListener('touchstart',function(e){
+  if(e.touches.length!==1){ tracking=false; return; }
+  var t=e.touches[0];
+  if(ignore(e.target)){ tracking=false; return; }
+  sx=t.clientX; sy=t.clientY; tracking=true;
+ },{passive:true});
+ document.addEventListener('touchend',function(e){
+  if(!tracking) return; tracking=false;
+  var t=(e.changedTouches&&e.changedTouches[0]); if(!t) return;
+  var dx=t.clientX-sx, dy=t.clientY-sy;
+  if(Math.abs(dx)<MIN || Math.abs(dx)<Math.abs(dy)*1.4) return;
+  /* نفس زرار الرجوع بالظبط: يقفل الشاشة اللي فوق أو يرجّع شاشة لورا جوه التطبيق،
+     ومش بيخرج من التطبيق لأنه مش بينادي على مسار الخروج الأصلي */
+  try{ if(window.__dorriBack) window.__dorriBack(); }catch(e){}
+ },{passive:true});
 })();
 </script>
 </body></html>
