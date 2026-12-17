@@ -12,7 +12,7 @@ jobs:
         run: |
           cat apk127-part00.bin apk127-part01.bin apk127-part02.bin apk127-part03.bin apk127-part04.bin apk127-part05.bin > dorri.apk
           ls -l dorri.apk
-          echo "8ab43ce79baed630893d6a55e4921fc686f5cbfaab2f6ee092dd74fbb924f920  dorri.apk" | sha256sum -c -
+          echo "cd65b46c4ff45cd4205d548d09ad578c78596f010f04c544ccd256acda28bfb4  dorri.apk" | sha256sum -c -
       - name: publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -25,6 +25,7 @@ jobs:
           - النوافذ والقوائم المفتوحة بتتقفل الأول بالرجوع
           - شيل قسم القصص من التطبيق
           NOTES
+          gh release delete v127 --yes --cleanup-tag || true
           gh release create v127 --target main --title "دُرّي 127" --notes-file notes.md ./dorri.apk#dorri.apk
       - name: cleanup
         env:
