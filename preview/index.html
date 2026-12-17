@@ -2680,7 +2680,6 @@ window.__adhanExtra=[
   <button type="button" class="set-row" id="set-disp"><span>إعدادات العرض</span><b>›</b></button>
  </div>
 </div>
-<button type="button" id="setbtn" aria-label="الإعدادات">⚙</button>
 <style id="set-css">
 #set{position:fixed;top:0;right:0;bottom:0;left:0;height:100vh;height:100dvh;box-sizing:border-box;z-index:2147483602;background:#f7f2e9;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 28px;padding-top:env(safe-area-inset-top,0px);direction:rtl;font-family:Cairo,system-ui,sans-serif;color:#241d16;touch-action:pan-y}
 #set.on{display:block}
@@ -2690,14 +2689,23 @@ window.__adhanExtra=[
 #set .set-list{padding:12px 14px 24px}
 #set .set-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e8dfd1;border-radius:14px;padding:14px;margin-bottom:10px;font:inherit;font-size:15px;font-weight:700;color:#241d16;text-align:right}
 #set .set-row b{color:#1f6b4a;font-size:20px;line-height:1}
-#setbtn{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:2147482000;width:40px;height:40px;border-radius:20px;border:0;background:rgba(43,22,11,.72);color:#fff;font-size:18px;line-height:40px;text-align:center;padding:0}
 </style>
 <script id="set-js">
 (function(){
  function el(id){ return document.getElementById(id); }
  function openSet(){ var e=el('set'); if(!e) return; e.classList.add('on'); try{e.scrollTop=0;}catch(x){} }
  function closeSet(){ var e=el('set'); if(e) e.classList.remove('on'); }
- var b=el('setbtn'); if(b) b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openSet(); },true);
+ document.addEventListener('click',function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  var item=t.closest('.amal-menu .amal-mit, .amal-menu button, .amal-menu a');
+  if(!item) return;
+  var txt=(item.innerText||'').trim();
+  if(txt.indexOf('الإعدادات')<0) return;
+  e.preventDefault(); e.stopPropagation();
+  var m=document.querySelector('.amal-menu');
+  if(m){ var x=m.querySelector('button[aria-label="إغلاق"]'); if(x) x.click(); }
+  openSet();
+ },true);
  var x=el('setx'); if(x) x.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); closeSet(); },true);
  var s1=el('set-src'); if(s1) s1.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); closeSet(); if(window.__dorriSourcesOpen) window.__dorriSourcesOpen(); },true);
  var s2=el('set-disp'); if(s2) s2.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); closeSet(); var m=el('mds'); if(m) m.click(); },true);
