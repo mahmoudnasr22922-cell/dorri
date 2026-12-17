@@ -1433,7 +1433,6 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
   </div>
  </div>
 
- <div class="zk-src-link"><button type="button" id="zk-src-open">المصادر والمراجع</button></div>
  <div class="zk-bar"><div>الإجمالي الواجب<small id="zk-note">املأ البيانات لحساب الزكاة</small></div><div id="zk-total">—</div></div>
 </div>
 <script id="zk-js">
@@ -2533,6 +2532,16 @@ window.__adhanExtra=[
     return false;
   }
   function goBack(){
+    var st=document.getElementById('set');
+    if(st && st.classList.contains('on')){ st.classList.remove('on'); return '1'; }
+    var md=document.getElementById('mdp');
+    if(md && md.classList.contains('on')){ md.classList.remove('on'); return '1'; }
+    var ad=document.getElementById('ad');
+    if(ad && ad.classList.contains('on')){ ad.classList.remove('on'); return '1'; }
+    var pt=document.getElementById('pt');
+    if(pt && pt.classList.contains('on')){ pt.classList.remove('on'); return '1'; }
+    var sr=document.getElementById('src');
+    if(sr && sr.classList.contains('on')){ sr.classList.remove('on'); return '1'; }
     var zk=document.getElementById('zk');
     if(zk && zk.classList.contains('on')){ zk.classList.remove('on'); return '1'; }
     if(overlayOpen()){ try{ domBack && domBack(); }catch(e){} return '1'; }
@@ -2613,8 +2622,6 @@ window.__adhanExtra=[
 #src .src-row{background:#fff;border:1px solid #e8dfd1;border-radius:14px;padding:12px 14px;margin-bottom:10px}
 #src .src-row b{display:block;font-size:14px;margin-bottom:6px;color:#1f6b4a}
 #src .src-row span{display:block;font-size:13px;line-height:1.9;color:#5c5348}
-#zk .zk-src-link{padding:10px 14px 2px;text-align:center}
-#zk .zk-src-link button{background:transparent;border:0;color:#1f6b4a;font:inherit;font-size:13px;text-decoration:underline;padding:8px}
 #mdp .src-btn{width:100%;border:0;border-radius:12px;padding:10px;font:inherit;background:#e9dfc6;color:#201916;min-height:44px;margin-top:8px}
 </style>
 <script id="src-js">
@@ -2627,7 +2634,7 @@ window.__adhanExtra=[
  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
  window.__dorriSourcesOpen=open;
  var p=document.getElementById('mdp');
- if(p){ var b=document.createElement('button'); b.type='button'; b.className='src-btn'; b.textContent='المصادر والمراجع'; b.addEventListener('click',function(e){ e.stopPropagation(); open(); }); p.appendChild(b); }
+
 })();
 </script>
 
@@ -2660,6 +2667,41 @@ window.__adhanExtra=[
      ومش بيخرج من التطبيق لأنه مش بينادي على مسار الخروج الأصلي */
   try{ if(window.__dorriBack) window.__dorriBack(); }catch(e){}
  },{passive:true});
+})();
+</script>
+
+<div id="set">
+ <div class="set-top">
+  <button class="set-x" id="setx" aria-label="إغلاق">✕</button>
+  <h3>الإعدادات</h3>
+ </div>
+ <div class="set-list">
+  <button type="button" class="set-row" id="set-src"><span>المصادر والمراجع</span><b>›</b></button>
+  <button type="button" class="set-row" id="set-disp"><span>إعدادات العرض</span><b>›</b></button>
+ </div>
+</div>
+<button type="button" id="setbtn" aria-label="الإعدادات">⚙</button>
+<style id="set-css">
+#set{position:fixed;top:0;right:0;bottom:0;left:0;height:100vh;height:100dvh;box-sizing:border-box;z-index:2147483602;background:#f7f2e9;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 28px;padding-top:env(safe-area-inset-top,0px);direction:rtl;font-family:Cairo,system-ui,sans-serif;color:#241d16;touch-action:pan-y}
+#set.on{display:block}
+#set .set-top{position:relative;background:#f7f2e9;padding:14px 14px 8px;border-bottom:1px solid #e6dccb}
+#set .set-top h3{margin:0;font-size:18px}
+#set .set-x{position:fixed;left:12px;top:10px;z-index:2147483647;background:#fff;border:1px solid #d9cdb8;border-radius:50%;width:40px;height:40px;min-width:40px;font-size:20px;font-weight:700;line-height:38px;text-align:center;color:#3b2a16;box-shadow:0 1px 4px rgba(0,0,0,.14);padding:0}
+#set .set-list{padding:12px 14px 24px}
+#set .set-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e8dfd1;border-radius:14px;padding:14px;margin-bottom:10px;font:inherit;font-size:15px;font-weight:700;color:#241d16;text-align:right}
+#set .set-row b{color:#1f6b4a;font-size:20px;line-height:1}
+#setbtn{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:2147482000;width:40px;height:40px;border-radius:20px;border:0;background:rgba(43,22,11,.72);color:#fff;font-size:18px;line-height:40px;text-align:center;padding:0}
+</style>
+<script id="set-js">
+(function(){
+ function el(id){ return document.getElementById(id); }
+ function openSet(){ var e=el('set'); if(!e) return; e.classList.add('on'); try{e.scrollTop=0;}catch(x){} }
+ function closeSet(){ var e=el('set'); if(e) e.classList.remove('on'); }
+ var b=el('setbtn'); if(b) b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openSet(); },true);
+ var x=el('setx'); if(x) x.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); closeSet(); },true);
+ var s1=el('set-src'); if(s1) s1.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); closeSet(); if(window.__dorriSourcesOpen) window.__dorriSourcesOpen(); },true);
+ var s2=el('set-disp'); if(s2) s2.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); closeSet(); var m=el('mds'); if(m) m.click(); },true);
+ window.__dorriSettingsOpen=openSet;
 })();
 </script>
 </body></html>
