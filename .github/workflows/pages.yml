@@ -93,8 +93,11 @@ jobs:
           cp preview/1-index.html _site/preview/index.html
           cp -r _site/preview/. _site/
           cp preview/index.html _site/index.html
-          b=$(grep -o 'src="\./[^"]*\.js"' preview/index.html | head -1 | sed 's|.*/||;s|"$||')
-          v=$(grep -o 'Au="[0-9]*"' "preview/$b" | head -1 | tr -dc '0-9')
+          v=$(tr -dc '0-9' < preview/version.json 2>/dev/null || true)
+          if [ -z "$v" ]; then
+            b=$(grep -o 'src="\./[^"]*\.js"' preview/index.html | head -1 | sed 's|.*/||;s|"$||')
+            v=$(grep -o 'Au="[0-9]*"' "preview/$b" | head -1 | tr -dc '0-9')
+          fi
           printf '{"v":"%s"}' "${v:-0}" > _site/version.json
           printf '{"v":"%s"}' "${v:-0}" > _site/preview/version.json
       - uses: actions/configure-pages@v5
