@@ -142,8 +142,10 @@ function back(){
  var o=document.getElementById('sto');
  if(o&&o.classList.contains('on')){document.getElementById('stx').click();return}
  var pb=document.querySelector('.amal-popback');if(pb){pb.click();return}var sh=document.querySelector('.amal-mdsh button[aria-label="إغلاق"]');if(sh){sh.click();return}
- var bs=document.querySelectorAll('.amal-back,.amal-hcb,button[aria-label="رجوع"]');
- for(var i=0;i<bs.length;i++){bs[i].click();return}
+ var bs=document.querySelectorAll('.amal-back,.amal-hcb,button[aria-label="رجوع"],button[aria-label="إغلاق"],.amal-close,.amal-x');
+ for(var i=0;i<bs.length;i++){if(vis(bs[i])){bs[i].click();return}}
+ var tx=document.querySelectorAll('button,div,span');
+ for(var j=0;j<tx.length;j++){var e=tx[j];var g=(e.textContent||'').trim();if((g==='✕'||g==='×'||g==='✖')&&vis(e)){e.click();return}}
 }
 document.addEventListener('touchstart',function(e){
  if(document.getElementById('dw'))return;
