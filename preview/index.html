@@ -581,7 +581,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
       + '<div class="tad-search"><input type="search" placeholder="اكتب كلمة أو أكثر" aria-label="ابحث في القرآن"></div>'
       + '<div class="tad-list sr-list"><p class="tad-empty">جارِ تجهيز النص…</p></div>'
-      + '<p class="tad-foot">نص القرآن من مشروع تنزيل (tanzil.net)، رواية حفص عن عاصم، بترخيص CC BY 3.0.</p>'
+      + ''
     );
     back.querySelector('.tad-x').onclick = closeSheet;
     var inp = back.querySelector('input');
@@ -732,7 +732,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       '<div class="tad-head"><div><b>إذاعة القرآن</b><small class="rd2"></small></div>'
       + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
       + '<div class="lib-list rd-list"></div>'
-      + '<p class="tad-foot">البث المباشر من mp3quran.net. المحطات اللي ما بتبثّش في اللحظة دي بتظهر رسالة بدل التشغيل.</p>'
+      + ''
     );
     back.querySelector('.tad-x').onclick = function(){ stopRadio(); closeSheet(); };
     var list = back.querySelector('.rd-list');
@@ -782,7 +782,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       '<div class="tad-head"><div><b>بودكاست</b><small class="pd2"></small></div>'
       + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
       + '<div class="lib-list pd-list"></div>'
-      + '<p class="tad-foot">الحلقات من archive.org، والترخيص مكتوب على صفحة كل مادة. تحت كل حلقة اسم الشيخ والترخيص والمصدر.</p>'
+      + ''
     );
     back.querySelector('.tad-x').onclick = function(){ stopPod(); closeSheet(); };
     var list = back.querySelector('.pd-list');
@@ -843,7 +843,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       '<div class="tad-head"><div><b>الصحابة وآل البيت</b><small class="sb2"></small></div>'
       + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
       + '<div class="lib-list sb-list"><div class="st-list"></div><div class="sb-cards"></div></div>'
-      + '<p class="tad-foot">كل قصة وبطاقة معها مصدرها: حديث برقمه، أو سيرة ابن هشام بالجزء والصفحة.</p>'
+      + ''
     );
     back.querySelector('.tad-x').onclick = closeSheet;
     var stBox = back.querySelector('.st-list');
@@ -910,7 +910,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     (p.stories || []).forEach(function(st, i){
       if(!nodes[i]) return;
       nodes[i].querySelector('.st-b').textContent = st.body || '';
-      nodes[i].querySelector('.st-s').textContent = 'المصدر: ' + (st.source || 'غير مذكور');
+      nodes[i].querySelector('.st-s').textContent = '';
     });
     back.querySelector('.tad-body').scrollTop = 0;
   }
@@ -922,7 +922,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     );
     back.querySelector('.tad-x').onclick = closeSheet;
     back.querySelector('.sb-body').textContent = c.body || '';
-    back.querySelector('.sb-src').textContent = 'المصدر: ' + (c.source || 'غير مذكور');
+    back.querySelector('.sb-src').textContent = '';
     back.querySelector('.tad-body').scrollTop = 0;
   }
   function shortSrc(s){
@@ -965,7 +965,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     back.querySelector('.tad-x').onclick = closeSheet;
     var body = back.querySelector('.ch-body');
     body.textContent = c.body || '';
-    back.querySelector('.ch-src').textContent = 'المصدر: ' + (c.source || 'غير مذكور');
+    back.querySelector('.ch-src').textContent = '';
     back.querySelector('.tad-body').scrollTop = 0;
   }
   function nightsGet(){ try{ return JSON.parse(localStorage.getItem('dorri.nights.v1') || '{"days":[]}'); }catch(e){ return {days:[]}; } }
@@ -1345,6 +1345,14 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
 #zk .zk-res b{color:#1f6b4a}
 #zk .zk-warn{margin-top:10px;padding:12px;border-radius:12px;background:#fff5e6;border:1px solid #f0c98a;color:#7a4b00;line-height:1.8;font-size:14px}
 #zk .zk-src{margin:14px 2px 0;font-size:12px;color:#6d6459;line-height:1.9}
+#zk .zk-sec{margin:12px 0 6px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #cfe4d7}
+#zk .zk-sec-h{font-weight:800;font-size:14px;color:#1f6b4a;margin:0 0 6px}
+#zk .zk-sec-r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed #e6e0d4;font-size:14px}
+#zk .zk-sec-r:last-of-type{border-bottom:0}
+#zk .zk-sec-r span{color:#6d6459}
+#zk .zk-sec-r b{font-weight:800;color:#241d16}
+#zk .zk-sec-m{margin-top:8px;font-size:12px;color:#6d6459;line-height:1.9}
+#zk .zk-empty{margin-top:4px;padding:10px;border-radius:10px;background:#f6f1e7;color:#8a8070;font-size:13px;text-align:center}
 #zk .zk-src a{color:#1f6b4a}
 #zk .zk-meth{display:flex;gap:8px;margin:6px 0 4px}
 #zk .zk-mbtn{flex:1;text-align:right;padding:10px 12px;border-radius:14px;border:1px solid #e5dbcb;background:#fff;font:inherit;color:#3b3128;line-height:1.5}
@@ -1394,7 +1402,6 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     <div id="zk-mal-out"></div>
    </div>
   </div>
-  <div class="zk-src">المصدر: دار الإفتاء المصرية — فتوى «مقدار نصاب زكاة المال» رقم ١١٦٥٣: النصاب ٨٥ جرامًا من الذهب عيار ٢١، وربع العشر ٢٫٥٪ بعد حول قمري. وطريقة الأدنى: إسلام ويب فتوى ٤١٥٤٧ وفتوى ٣٦٨٥٠٦ (٨٥ جم ذهب أو ٥٩٥ جم فضة، والأقل، وهو الأحظ للفقراء).</div>
  </div>
 
  <div class="zk-pane" id="zk-anam">
@@ -1410,7 +1417,6 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     <div id="zk-anam-tbl"></div>
    </div>
   </div>
-  <div class="zk-src">المصدر: أنصبة الإبل والبقر والغنم من حديث أبي بكر رضي الله عنه (البخاري ١٤٥٤) وحديث «في ثلاثين من البقر تبيع» (الترمذي ٦٢٢)، وشرط السوم عند الجمهور — الإسلام سؤال وجواب، فتوى ٧١٢٦٧ (مذهب الجمهور، ونقل المغني وفتاوى اللجنة الدائمة).</div>
  </div>
 
  <div class="zk-pane" id="zk-thimar">
@@ -1425,9 +1431,9 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     <div id="zk-thimar-out"></div>
    </div>
   </div>
-  <div class="zk-src">المصدر: «ليس فيما دون خمسة أوسق صدقة»، والوسق ٦٠ صاعًا فالنصاب ٣٠٠ صاع، وفيما سقته السماء العُشر وفيما سُقي بالنضح نصف العُشر — إسلام ويب، فتوى ٥٢٩٧٧ وفتوى ١١٥٦٣٩ (تقديرات الصاع للمعاصرين).</div>
  </div>
 
+ <div class="zk-src-link"><button type="button" id="zk-src-open">المصادر والمراجع</button></div>
  <div class="zk-bar"><div>الإجمالي الواجب<small id="zk-note">املأ البيانات لحساب الزكاة</small></div><div id="zk-total">—</div></div>
 </div>
 <script id="zk-js">
@@ -1444,67 +1450,123 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
  }
  function fmt(n){ if(!isFinite(n)) return '—'; var r=Math.round(n*100)/100; return r.toLocaleString('en-US'); }
  var ACT='mal';
- function setTotal(v,note,t){ if(t&&t!==ACT) return; $('zk-total').textContent=v; $('zk-note').textContent=note||''; }
  var METH='';
+ var SEC={mal:null,anam:null,thimar:null};
+ function secHtml(title,sec){
+  var h='<div class="zk-sec"><div class="zk-sec-h">'+title+'</div>';
+  if(!sec){ h+='<div class="zk-empty">مفيش بيانات</div></div>'; return h; }
+  var i;
+  if(!sec.rows.length) h+='<div class="zk-empty">مفيش بيانات</div>';
+  for(i=0;i<sec.rows.length;i++){ h+='<div class="zk-sec-r"><span>'+sec.rows[i][0]+'</span><b>'+sec.rows[i][1]+'</b></div>'; }
+  if(sec.method) h+='<div class="zk-sec-m">'+sec.method+'</div>';
+  if(sec.warn) h+='<div class="zk-warn">'+sec.warn+'</div>';
+  h+='</div>'; return h;
+ }
+ function renderBar(){
+  var parts=[], i, k, names={anam:'الأنعام',thimar:'الثمار'};
+  for(k in names){ if(SEC[k]&&SEC[k].dueText) parts.push(names[k]+': '+SEC[k].dueText); }
+  var big='—', note='';
+  if(SEC.mal){ big = (SEC.mal.due>0) ? (fmt(SEC.mal.due)+' '+SEC.mal.cur) : SEC.mal.dueText; }
+  if(parts.length){ note = parts.join(' · '); if(!SEC.mal) note='المال: مفيش بيانات · '+note; }
+  else { note = SEC.mal ? 'من قسم المال' : 'مفيش بيانات'; }
+  $('zk-total').textContent=big; $('zk-note').textContent=note;
+ }
  function calcMal(){
   var a=parseFloat($('zk-amt').value||'0'), g=parseFloat($('zk-gold').value||'0'), sv=parseFloat($('zk-silver').value||'0');
   var karat=$('zk-karat').value, cur=$('zk-cur').value, out=$('zk-mal-out');
-  if(!METH){ out.innerHTML='<div class="zk-warn">اختار طريقة الحساب الأول: دار الإفتاء المصرية، أو الأدنى بين الذهب والفضة. من غير اختيار مفيش رقم.</div>'; setTotal('—','اختار طريقة الحساب','mal'); return; }
-  if(!(a>0)){ out.innerHTML=''; setTotal('—','املأ المبلغ','mal'); return; }
-  if(!(g>0)){ out.innerHTML='<div class="zk-warn">لازم تدخل سعر جرام الذهب عيار '+karat+' النهاردة بعملة الحساب. مفيش سعر افتراضي.</div>'; setTotal('—','محتاج سعر الذهب','mal'); return; }
-  var g21=(karat==='24')?(g*21/24):g;
-  var nisab=0, how='';
-  if(METH==='dar'){
-   nisab=85*g21; how='دار الإفتاء المصرية — ٨٥ جرام ذهب عيار ٢١';
-  } else {
-   if(!(sv>0)){ out.innerHTML='<div class="zk-warn">في طريقة الأدنى لازم سعر جرام الفضة كمان، عشان نقارن نصاب الذهب بنصاب الفضة وناخد الأقل.</div>'; setTotal('—','محتاج سعر الفضة','mal'); return; }
-   var ng=85*g21, ns=595*sv;
-   nisab=Math.min(ng,ns);
-   how='الأدنى بين نصاب الذهب ('+fmt(ng)+' '+cur+' = ٨٥ جم عيار ٢١) ونصاب الفضة ('+fmt(ns)+' '+cur+' = ٥٩٥ جم)';
+  SEC.mal=null;
+  if(!METH){
+   SEC.mal={rows:[],warn:'اختار طريقة الحساب الأول: دار الإفتاء المصرية، أو الأدنى بين الذهب والفضة.'}; out.innerHTML=secHtml('نتيجة قسم المال',SEC.mal);
+   renderBar(); return;
   }
-  var html='<div class="zk-res">';
-  html+='النصاب: '+fmt(nisab)+' '+cur+'<br>';
-  html+='المال: '+fmt(a)+' '+cur+'<br>';
-  if(a<nisab){ html+='</div><div class="zk-warn">المال أقل من النصاب، فلا زكاة فيه.</div>'; setTotal('لا زكاة','أقل من النصاب','mal'); out.innerHTML=html; return; }
-  if(!$('zk-haul').checked){ html+='</div><div class="zk-warn">المال بلغ النصاب، لكن لسه ما مرّش عليه حول هجري كامل، فما تجبش الزكاة إلا بعد الحول.</div>'; setTotal('لسه','الحول ما تمّ','mal'); out.innerHTML=html; return; }
+  if(!(a>0)){ out.innerHTML=secHtml('نتيجة قسم المال',null); renderBar(); return; }
+  var rows=[['المبلغ اللي كتبته', fmt(a)+' '+cur]];
+  if(!(g>0)){
+   SEC.mal={rows:rows,warn:'لازم تدخل سعر جرام الذهب عيار '+karat+' النهاردة بعملة الحساب. مفيش سعر افتراضي.'}; out.innerHTML=secHtml('نتيجة قسم المال',SEC.mal);
+   renderBar(); return;
+  }
+  var g21=(karat==='24')?(g*21/24):g, nisab=0, how='';
+  if(METH==='dar'){ nisab=85*g21; how='٨٥ جم ذهب عيار ٢١ × سعر الجرام ('+fmt(g21)+' '+cur+') = النصاب'; }
+  else {
+   if(!(sv>0)){
+    SEC.mal={rows:rows,warn:'في طريقة الأدنى لازم سعر جرام الفضة كمان، عشان نقارن نصاب الذهب بنصاب الفضة وناخد الأقل.'}; out.innerHTML=secHtml('نتيجة قسم المال',SEC.mal);
+    renderBar(); return;
+   }
+   var ng=85*g21, ns=595*sv; nisab=Math.min(ng,ns);
+   how='الأقل بين نصاب الذهب ('+fmt(ng)+' '+cur+') ونصاب الفضة ('+fmt(ns)+' '+cur+')';
+  }
+  rows.push(['النصاب المستخدم', fmt(nisab)+' '+cur]);
+  if(a<nisab){
+   rows.push(['الواجب في القسم ده','لا زكاة']);
+   SEC.mal={rows:rows,method:'طريقة الحساب: '+how+'، والمال أقل من النصاب فمافيهوش زكاة.',dueText:'لا زكاة',cur:cur,due:0}; out.innerHTML=secHtml('نتيجة قسم المال',SEC.mal);
+   renderBar(); return;
+  }
+  if(!$('zk-haul').checked){
+   rows.push(['الواجب في القسم ده','لسه']);
+   SEC.mal={rows:rows,method:'طريقة الحساب: '+how+'، والواجب ٢٫٥٪ بعد حول هجري كامل.',warn:'المال بلغ النصاب، لكن لسه ما مرّش عليه حول هجري كامل.',dueText:'لسه (الحول ما تمّ)',cur:cur,due:0}; out.innerHTML=secHtml('نتيجة قسم المال',SEC.mal);
+   renderBar(); return;
+  }
   var due=a*0.025;
-  html+='الواجب (٢٫٥٪): <b>'+fmt(due)+' '+cur+'</b></div>';
-  html+='<div class="zk-src" style="margin-top:8px">اتحسبت بطريقة '+(METH==='dar'?'دار الإفتاء المصرية':'الأدنى بين الذهب والفضة (الأحظ للفقراء)')+' بعيار ٢١ ونصاب '+fmt(nisab)+' '+cur+'.';
-  if(karat==='24') html+='<br>سعر جرام عيار ٢٤ اللي كتبته اتحوّل لعيار ٢١ (×٢١÷٢٤) لأن النصاب ٨٥ جرام عيار ٢١.';
-  if(METH==='lower') html+='<br>دي طريقة الأحظ للفقراء، وفي رأي تاني عند بعض أهل العلم بيعتبر نصاب الذهب لوحده.';
-  html+='</div>';
-  out.innerHTML=html; setTotal(fmt(due)+' '+cur,'ربع العشر','mal');
+  rows.push(['الواجب في القسم ده', fmt(due)+' '+cur]);
+  var meth='طريقة الحساب: '+how+'، والواجب ربع العشر ٢٫٥٪ = '+fmt(due)+' '+cur+'.';
+  if(karat==='24') meth+=' (سعر عيار ٢٤ اتحوّل لعيار ٢١ ×٢١÷٢٤)';
+  if(METH==='lower') meth+=' (الأحظ للفقراء)';
+  SEC.mal={rows:rows,method:meth,dueText:fmt(due)+' '+cur,cur:cur,due:due}; out.innerHTML=secHtml('نتيجة قسم المال',SEC.mal);
+  renderBar();
  }
  function calcAnam(){
   var kind=$('zk-kind').value, c=parseInt($('zk-cnt').value||'0',10);
   var out=$('zk-anam-out'), tbl=$('zk-anam-tbl');
-  var rows = kind==='cam'?cam:(kind==='cow'?cow:shp);
+  var rows0 = kind==='cam'?cam:(kind==='cow'?cow:shp);
   var first = kind==='cam'?5:(kind==='cow'?30:40);
   var label = kind==='cam'?'إبل':(kind==='cow'?'بقر':'غنم');
   var tb='<table><tr><th>العدد</th><th>الواجب</th></tr>';
   var hit=-1;
-  rows.forEach(function(r,i){ if(c>=r[0]&&c<=r[1]) hit=i; tb+='<tr'+(c>=r[0]&&c<=r[1]?' class="hit"':'')+'><td>'+r[0]+' – '+r[1]+'</td><td>'+r[2]+'</td></tr>'; });
+  rows0.forEach(function(r,i){ if(c>=r[0]&&c<=r[1]) hit=i; tb+='<tr'+(c>=r[0]&&c<=r[1]?' class="hit"':'')+'><td>'+r[0]+' – '+r[1]+'</td><td>'+r[2]+'</td></tr>'; });
   if(kind==='cam'&&c>120){ hit=99; tb+='<tr class="hit"><td>أكثر من ١٢٠</td><td>في كل ٤٠ بنت لبون، وفي كل ٥٠ حِقّة</td></tr>'; }
   if(kind==='cow'&&c>120){ hit=99; tb+='<tr class="hit"><td>أكثر من ١٢٠</td><td>في كل ٣٠ تبيع، وفي كل ٤٠ مسنّة</td></tr>'; }
   if(kind==='sheep'&&c>300){ hit=99; tb+='<tr class="hit"><td>أكثر من ٣٠٠</td><td>في كل مائة شاة شاة</td></tr>'; }
   tb+='</table>'; tbl.innerHTML=tb;
-  if(!(c>0)){ out.innerHTML=''; setTotal('—','حدد النوع والعدد','anam'); return; }
-  if(c<first){ out.innerHTML='<div class="zk-warn">أقل من أول النصاب في '+label+' ('+first+')، فلا زكاة.</div>'; setTotal('لا زكاة','أقل من النصاب','anam'); return; }
-  if(!$('zk-saima').checked){ out.innerHTML='<div class="zk-warn">الأنعام اللي بتُعلَف (غير السائمة) ما فيهاش زكاة عند الجمهور، إلا لو كانت للتجارة فتُزكّى زكاة عروض التجارة (٢٫٥٪ من قيمتها).</div>'; setTotal('—','غير سائمة','anam'); return; }
-  if($('zk-work').checked){ out.innerHTML='<div class="zk-warn">العاملة (اللي تُستخدم في الحرث والحمل) لا زكاة فيها عند الجمهور، إلا لو كانت للتجارة.</div>'; setTotal('—','عاملة','anam'); return; }
-  var due = (kind==='cam'&&c>120)?'في كل ٤٠ بنت لبون وفي كل ٥٠ حِقّة':((kind==='cow'&&c>120)?'في كل ٣٠ تبيع وفي كل ٤٠ مسنّة':((kind==='sheep'&&c>300)?Math.floor(c/100)+' شياه':rows[hit][2]));
-  out.innerHTML='<div class="zk-res">العدد: '+c+' '+label+'<br>الواجب: <b>'+due+'</b></div>';
-  setTotal(due,label+' · العدد '+c,'anam');
+  SEC.anam=null;
+  if(!(c>0)){ out.innerHTML=secHtml('نتيجة قسم الأنعام',null); renderBar(); return; }
+  var rows=[['العدد اللي كتبته', c+' '+label], ['أول نصاب', first+' '+label]];
+  var meth='طريقة الحساب: جدول أنصبة '+label+' (أول نصاب '+first+').';
+  if(c<first){
+   rows.push(['الواجب في القسم ده','لا زكاة']);
+   SEC.anam={rows:rows,method:meth,warn:'العدد أقل من أول النصاب في '+label+' ('+first+')، فلا زكاة.',dueText:'لا زكاة'}; out.innerHTML=secHtml('نتيجة قسم الأنعام',SEC.anam);
+   renderBar(); return;
+  }
+  if(!$('zk-saima').checked){
+   rows.push(['الواجب في القسم ده','—']);
+   SEC.anam={rows:rows,method:meth,warn:'الأنعام اللي بتُعلَف (غير السائمة) ما فيهاش زكاة عند الجمهور، إلا لو كانت للتجارة فتُزكّى زكاة عروض التجارة (٢٫٥٪ من قيمتها).',dueText:'غير سائمة'}; out.innerHTML=secHtml('نتيجة قسم الأنعام',SEC.anam);
+   renderBar(); return;
+  }
+  if($('zk-work').checked){
+   rows.push(['الواجب في القسم ده','—']);
+   SEC.anam={rows:rows,method:meth,warn:'العاملة (اللي تُستخدم في الحرث والحمل) لا زكاة فيها عند الجمهور، إلا لو كانت للتجارة.',dueText:'عاملة'}; out.innerHTML=secHtml('نتيجة قسم الأنعام',SEC.anam);
+   renderBar(); return;
+  }
+  var due = (kind==='cam'&&c>120)?'في كل ٤٠ بنت لبون وفي كل ٥٠ حِقّة':((kind==='cow'&&c>120)?'في كل ٣٠ تبيع وفي كل ٤٠ مسنّة':((kind==='sheep'&&c>300)?Math.floor(c/100)+' شياه':rows0[hit][2]));
+  rows.push(['الواجب في القسم ده', due]);
+  SEC.anam={rows:rows,method:meth,dueText:due}; out.innerHTML=secHtml('نتيجة قسم الأنعام',SEC.anam);
+  renderBar();
  }
  function calcThimar(){
   var kg=parseFloat($('zk-kg').value||'0'), rate=parseFloat($('zk-irr').value), sa=parseFloat($('zk-sa').value);
   var nisab=300*sa, out=$('zk-thimar-out');
-  if(!(kg>0)){ out.innerHTML=''; setTotal('—','حدد الوزن','thimar'); return; }
-  var html='<div class="zk-res">النصاب: '+fmt(nisab)+' كجم (٥ أوسق = ٣٠٠ صاع × '+sa+' كجم)<br>';
-  if(kg<nisab){ html+='</div><div class="zk-warn">الوزن أقل من النصاب، فلا زكاة.</div>'; setTotal('لا زكاة','أقل من النصاب','thimar'); out.innerHTML=html; return; }
+  SEC.thimar=null;
+  if(!(kg>0)){ out.innerHTML=secHtml('نتيجة قسم الثمار',null); renderBar(); return; }
+  var rows=[['الوزن اللي كتبته', fmt(kg)+' كجم'], ['النصاب المستخدم', fmt(nisab)+' كجم (٣٠٠ صاع × '+sa+')']];
+  var meth='طريقة الحساب: ٣٠٠ صاع × '+sa+' كجم = النصاب، والواجب '+(rate===0.1?'العُشر ١٠٪':'نصف العُشر ٥٪')+'.';
+  if(kg<nisab){
+   rows.push(['الواجب في القسم ده','لا زكاة']);
+   SEC.thimar={rows:rows,method:meth,warn:'الوزن أقل من النصاب، فلا زكاة.',dueText:'لا زكاة'}; out.innerHTML=secHtml('نتيجة قسم الثمار',SEC.thimar);
+   renderBar(); return;
+  }
   var due=kg*rate;
-  html+='الواجب ('+(rate===0.1?'العُشر ١٠٪':'نصف العُشر ٥٪')+'): <b>'+fmt(due)+' كجم</b></div>';
-  out.innerHTML=html; setTotal(fmt(due)+' كجم',(rate===0.1?'العُشر':'نصف العُشر'),'thimar');
+  rows.push(['الواجب في القسم ده', fmt(due)+' كجم']);
+  SEC.thimar={rows:rows,method:meth,dueText:fmt(due)+' كجم'}; out.innerHTML=secHtml('نتيجة قسم الثمار',SEC.thimar);
+  renderBar();
  }
  function open(){ var z=$('zk'); z.classList.add('on'); try{ z.scrollTop=0; }catch(e){} calcMal(); calcAnam(); calcThimar(); }
  window.openZakat=open;
@@ -1561,7 +1623,6 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
   <p>اسمع كل صوت قبل ما تختار. الاختيار بيتحفظ على جهازك.</p>
  </div>
  <div class="ad-list" id="ad-list"></div>
- <div class="ad-src">الأصوات بتتذاع من أرشيف الإنترنت (archive.org) كملفات مباشرة، وكل واحد منها متأكد إنه شغال. المصدر: أذان الحرم المكي بصوت الشيخ عصام علي خان، وأذان مشاري راشد العفاسي، وناصر القطامي، وماجد الحمذاني، ومختار حاج سليمان.</div>
 </div>
 
 <style id="pt-css">
@@ -2138,191 +2199,7 @@ function buildPad(pad){
     var dctr=c.querySelector('.amal-dctr');
     if(dctr&&dctr.parentNode===c) c.insertBefore(row,dctr); else c.appendChild(row);
   }
-  /* سطر المصدر */
-  if(!pad.querySelector('.ad-src')){
-    var s=el('div','ad-note ad-src','الصوت: تسجيلات أذكار الصباح (حصن المسلم) من archive.org — ' + SRC);
-    s.setAttribute('dir','rtl');
-    pad.appendChild(s);
-  }
-}
-
-function buildEveningNote(pad){
-  var title=padTitle(pad);
-  if(title.indexOf('المساء')<0) return;
-  if(pad.querySelector('.ad-note.ad-ev')) return;
-  var s=el('div','ad-note ad-ev','الصوت المتاح لأذكار الصباح بس لحد ما نجيب تسجيل للمساء. تقدر تسمع آيات الأذكار من شريط الاستماع فوق.');
-  s.setAttribute('dir','rtl');
-  var anchor=pad.querySelector('.amal-setbar');
-  if(anchor&&anchor.nextSibling) pad.insertBefore(s, anchor.nextSibling); else pad.appendChild(s);
-}
-
-function scan(){
-  css();
-  var pads=document.querySelectorAll('.amal-pad'), i;
-  for(i=0;i<pads.length;i++){
-    var t=padTitle(pads[i]);
-    if(t.indexOf('أذكار الصباح')>=0) buildPad(pads[i]);
-    else if(t.indexOf('أذكار المساء')>=0) buildEveningNote(pads[i]);
-  }
-}
-
-function boot(){
-  scan();
-  new MutationObserver(function(){ scan(); }).observe(document.body,{childList:true,subtree:true});
-  setInterval(scan,1500);
-  document.addEventListener('visibilitychange',function(){ if(document.hidden&&curNum) stopAll(); });
-}
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
-window.__adhkarAudio={play:function(n){queue=null;play(n,false);},stop:stopAll,map:AUDIO};
-})();
-
-</script>
-<script id="swipe-js">
-(function(){
-'use strict';
-/* السحب للرجوع: من حرف الشاشة أو سحب سريع، مع مؤشر مرئي، من غير ما يعطل التمرير العمودي */
-var EDGE=48, TRIG=70, FAST=0.5;
-var sx=0, sy=0, st=0, tracking=false, decided=false, active=false;
-var ghost=null, layer=null, log={start:0,move:0,end:0,back:0,blocked:0};
-
-function backable(){
-  if(document.querySelector('.amal-akback')) return true;
-  if(document.querySelector('[data-back]')) return true;
-  if(document.querySelector('.amal-back')) return true;
-  return false;
-}
-function backEl(){ return document.querySelector('.amal-akback') || document.querySelector('[data-back]') || document.querySelector('.amal-back'); }
-function scrollableX(node){
-  var el=node;
-  while(el && el!==document.body && el.nodeType===1){
-    var st2=getComputedStyle(el);
-    if((st2.overflowX==='auto'||st2.overflowX==='scroll') && el.scrollWidth>el.clientWidth+4){ return true; }
-    if(el.tagName==='SELECT'||el.tagName==='INPUT'||el.tagName==='TEXTAREA') return true;
-    if(el.classList && (el.classList.contains('amal-chips')||el.classList.contains('amal-settitle')||el.classList.contains('ts-quick')||el.classList.contains('ad-row'))) return true;
-    el=el.parentNode;
-  }
-  return false;
-}
-function mainLayer(){ return document.querySelector('.amal-scroll') || document.querySelector('.amal-pad') || null; }
-function clearGhost(){ if(ghost&&ghost.parentNode) ghost.parentNode.removeChild(ghost); ghost=null; }
-function showGhost(x){
-  if(!ghost){
-    ghost=document.createElement('div');
-    ghost.style.cssText='position:fixed;top:0;bottom:0;width:3px;background:#1f7a4d;z-index:99999;pointer-events:none;border-radius:2px';
-    document.body.appendChild(ghost);
-  }
-  ghost.style.left=(x-1)+'px';
-  ghost.style.opacity=String(Math.min(.8,.25+x/240));
-}
-function drag(x){
-  layer=layer||mainLayer();
-  if(!layer) return;
-  var d=Math.min(Math.max(0,x),150);
-  layer.style.transition='none';
-  layer.style.transform='translateX('+d+'px)';
-  layer.style.opacity=String(Math.max(.6,1-d/420));
-  showGhost(x);
-}
-function reset(){
-  if(layer){ layer.style.transition='transform .16s ease, opacity .16s ease'; layer.style.transform=''; layer.style.opacity=''; }
-  clearGhost();
-  layer=null; tracking=false; decided=false; active=false;
-}
-function marker(){ var h=document.querySelector('.amal-pad h3'); return h?(h.textContent||'').trim():''; }
-function doBack(){
-  log.back++;
-  /* الأمان أولًا: نستخدم زر الرجوع بتاع الشاشة نفسه (نفس توجيه التطبيق)،
-     وhistory.back كخطة بديلة لو مفيش زر — عشان ما نخرجش من التطبيق */
-  var b=backEl();
-  if(b){ log.click=(log.click||0)+1; try{ b.click(); return; }catch(e){} }
-  var before=marker();
-  try{ history.back(); }catch(e){}
-  setTimeout(function(){
-    if(marker()===before && backable()){ var c=backEl(); if(c){ log.click=(log.click||0)+1; try{ c.click(); }catch(e){} } }
-  },300);
-}
-function onStart(e){
-  if(!e.touches || e.touches.length!==1) return;
-  var t=e.touches[0];
-  sx=t.clientX; sy=t.clientY; st=Date.now();
-  decided=false; active=false;
-  tracking=!scrollableX(e.target);
-  if(tracking) log.start++;
-}
-function onMove(e){
-  if(!tracking || !e.touches || e.touches.length!==1) return;
-  var t=e.touches[0], dx=t.clientX-sx, dy=t.clientY-sy;
-  log.move++;
-  if(!decided){
-    if(Math.abs(dx)<8 && Math.abs(dy)<8) return;
-    decided=true;
-    var horizontal = Math.abs(dx) > Math.abs(dy)*1.4;
-    var fromEdge = sx<=EDGE || sx>=(window.innerWidth-EDGE);
-    var dt=Math.max(1,Date.now()-st);
-    var fast=Math.abs(dx)/dt > 0.9;
-    var dirOk = (sx<=EDGE && dx>0) || (sx>=(window.innerWidth-EDGE) && dx<0) || (fast && dx>0);
-    active = horizontal && (fromEdge||fast) && dirOk && backable();
-    if(!active){ log.blocked++; tracking=false; return; }
-  }
-  if(!active) return;
-  if(e.cancelable) e.preventDefault();
-  drag(Math.abs(dx));
-}
-function onEnd(e){
-  if(!tracking) return;
-  var t=(e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : (e.touches&&e.touches[0]);
-  var dx=t?(t.clientX-sx):0;
-  var dt=Math.max(1,Date.now()-st);
-  var speed=Math.abs(dx)/dt;
-  var go = active && (Math.abs(dx)>=TRIG || speed>=FAST);
-  log.end++;
-  reset();
-  if(go) doBack();
-}
-function attach(){
-  /* capture: التطبيق بيوقف انتشار اللمس في مرحلة الـ bubble، فلازم نمسكها بدري */
-  var s1={capture:true,passive:true}, s2={capture:true,passive:false};
-  window.addEventListener('touchstart',onStart,s1);
-  window.addEventListener('touchmove',onMove,s2);
-  window.addEventListener('touchend',onEnd,s1);
-  window.addEventListener('touchcancel',function(){ reset(); },s1);
-  document.addEventListener('touchstart',onStart,s1);
-  document.addEventListener('touchmove',onMove,s2);
-  document.addEventListener('touchend',onEnd,s1);
-  document.addEventListener('touchcancel',function(){ reset(); },s1);
-  window.addEventListener('popstate',function(){ reset(); });
-}
-attach();
-window.__swipeBack={
-  enabled:backable,
-  reset:reset,
-  log:function(){ return {start:log.start,move:log.move,end:log.end,back:log.back,click:log.click||0,blocked:log.blocked}; },
-  sim:function(x0,x1){ /* للتجربة فقط */
-    function T(x,y){ return new Touch({identifier:1,target:document.body,clientX:x,clientY:y,pageX:x,pageY:y}); }
-    function fire(type,touches,changed){ document.body.dispatchEvent(new TouchEvent(type,{touches:touches,changedTouches:changed||touches,targetTouches:touches,bubbles:true,cancelable:true})); }
-    var a=T(x0,400); fire('touchstart',[a],[a]);
-    var b=T((x0+x1)/2,402); fire('touchmove',[b],[b]);
-    var c=T(x1,404); fire('touchmove',[c],[c]);
-    fire('touchend',[],[c]);
-    return true;
-  }
-};
-})();
-
-</script>
-<script id="rem-js">
-(function(){
-'use strict';
-/* تذكير اليوم: كارت واحد تحت شريط مواقيت الصلاة — صيام + شهر حر */
-var MONTHS=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
-var HURUM=[11,12,1,7];
-var DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-var HADITH={
- white:{
-  t:'صيام الأيام البيض',
-  body:'عَنْ أَبِي ذَرٍّ رَضِيَ اللَّهُ عَنْهُ قَالَ: أَمَرَنَا رَسُولُ اللَّهِ ﷺ أَنْ نَصُومَ مِنَ الشَّهْرِ ثَلاَثَةَ أَيَّامِ الْبِيضِ: ثَلاَثَ عَشْرَةَ وَأَرْبَعَ عَشْرَةَ وَخَمْسَ عَشْرَةَ.',
-  src:'رواه النسائي (٢٤٢٢) وحسّنه الألباني في صحيح سنن النسائي.'
- },
+  /* سطر المصدر */,
  monthday:{
   t:'صيام الاثنين والخميس',
   body:'عَنْ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا قَالَتْ: كَانَ النَّبِيُّ ﷺ يَتَحَرَّى صَوْمَ الاِثْنَيْنِ وَالْخَمِيسِ.',
@@ -2710,6 +2587,49 @@ window.__adhanExtra=[
       if (z && z.classList.contains('on')){ z.classList.remove('on'); }
     }
   });
+})();
+</script>
+
+<div id="src">
+ <div class="src-top">
+  <button class="src-x" id="srcx" aria-label="إغلاق">✕</button>
+  <h3>المصادر والمراجع</h3>
+ </div>
+ <div class="src-list">
+  <div class="src-row"><b>حاسبة الزكاة — المال</b><span>دار الإفتاء المصرية، فتوى «مقدار نصاب زكاة المال» رقم ١١٦٥٣: النصاب ٨٥ جرامًا من الذهب عيار ٢١، وربع العشر ٢٫٥٪ بعد حول قمري.</span></div>
+  <div class="src-row"><b>حاسبة الزكاة — طريقة الأدنى</b><span>إسلام ويب، فتوى ٤١٥٤٧ وفتوى ٣٦٨٥٠٦: ٨٥ جرامًا ذهب أو ٥٩٥ جرام فضة، ويُؤخذ الأقل.</span></div>
+  <div class="src-row"><b>أنصبة الإبل والبقر والغنم</b><span>حديث أبي بكر رضي الله عنه — البخاري ١٤٥٤، وحديث «في ثلاثين من البقر تبيع» — الترمذي ٦٢٢.</span></div>
+  <div class="src-row"><b>زكاة الزروع والثمار</b><span>«ليس فيما دون خمسة أوسق صدقة»، والوسق ٦٠ صاعًا — إسلام ويب، فتوى ٥٢٩٧٧ وفتوى ١١٦٥٣٩.</span></div>
+  <div class="src-row"><b>تقدير الصاع النبوي</b><span>٢٫٠٤ كجم (العثيمين) · ٢٫١٧٦ كجم · ٣ كجم (اللجنة الدائمة).</span></div>
+  <div class="src-row"><b>الأذان</b><span>تسجيلات من أرشيف الإنترنت archive.org (الحرم المكي، العفاسي، القطامي، الحمذاني).</span></div>
+  <div class="src-row"><b>مواقيت الصلاة</b><span>تُحسب داخل التطبيق، وتُحفظ على الجهاز للعمل بدون إنترنت.</span></div>
+ </div>
+</div>
+<style id="src-css">
+#src{position:fixed;top:0;right:0;bottom:0;left:0;height:100vh;height:100dvh;box-sizing:border-box;z-index:2147483601;background:#f7f2e9;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 28px;padding-top:env(safe-area-inset-top,0px);direction:rtl;font-family:Cairo,system-ui,sans-serif;color:#241d16}
+#src.on{display:block}
+#src .src-top{position:relative;background:#f7f2e9;padding:14px 14px 8px;border-bottom:1px solid #e6dccb}
+#src .src-top h3{margin:0;font-size:18px}
+#src .src-x{position:fixed;left:12px;top:10px;z-index:2147483647;background:#fff;border:1px solid #d9cdb8;border-radius:50%;width:40px;height:40px;min-width:40px;font-size:20px;font-weight:700;line-height:38px;text-align:center;color:#3b2a16;box-shadow:0 1px 4px rgba(0,0,0,.14);padding:0}
+#src .src-list{padding:12px 14px 24px}
+#src .src-row{background:#fff;border:1px solid #e8dfd1;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+#src .src-row b{display:block;font-size:14px;margin-bottom:6px;color:#1f6b4a}
+#src .src-row span{display:block;font-size:13px;line-height:1.9;color:#5c5348}
+#zk .zk-src-link{padding:10px 14px 2px;text-align:center}
+#zk .zk-src-link button{background:transparent;border:0;color:#1f6b4a;font:inherit;font-size:13px;text-decoration:underline;padding:8px}
+#mdp .src-btn{width:100%;border:0;border-radius:12px;padding:10px;font:inherit;background:#e9dfc6;color:#201916;min-height:44px;margin-top:8px}
+</style>
+<script id="src-js">
+(function(){
+ var btn=document.getElementById('zk-src-open');
+ function open(){ var e=document.getElementById('src'); if(!e) return; e.classList.add('on'); try{e.scrollTop=0;}catch(x){} }
+ function close(){ var e=document.getElementById('src'); if(e) e.classList.remove('on'); }
+ if(btn) btn.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); open(); },true);
+ document.addEventListener('click',function(e){ if(e.target && e.target.id==='srcx'){ close(); } },true);
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+ window.__dorriSourcesOpen=open;
+ var p=document.getElementById('mdp');
+ if(p){ var b=document.createElement('button'); b.type='button'; b.className='src-btn'; b.textContent='المصادر والمراجع'; b.addEventListener('click',function(e){ e.stopPropagation(); open(); }); p.appendChild(b); }
 })();
 </script>
 </body></html>
