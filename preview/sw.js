@@ -1,5 +1,6 @@
 // خدمة بسيطة: تخزن ملفات التطبيق للفتح بدون إنترنت. مواقيت الصلاة تُحفظ داخل التطبيق وتُحسب تقريبيًا بدون إنترنت. الصوت المباشر والتفسير يحتاجان إنترنت.
 const CACHE = 'amal-v134';
+// v134 redeploy
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && !k.startsWith('dorri-')).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
