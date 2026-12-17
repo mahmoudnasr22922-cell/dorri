@@ -1,0 +1,37 @@
+name: apk128-publish
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: join parts
+        run: |
+          cat apk128-part00.bin apk128-part01.bin apk128-part02.bin apk128-part03.bin apk128-part04.bin apk128-part05.bin > dorri.apk
+          ls -l dorri.apk
+          echo "7dbe1478f7467a95b53b10ce4ea1a7732e2af13f4165dfeca902ace2564f104c  dorri.apk" | sha256sum -c -
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > notes.md <<'NOTES'
+          دُرّي 128
+          - زرار الرجوع في الأندرويد بقى يرجع شاشة واحدة لورا بدل ما يقفل التطبيق
+          - من الرئيسية بيسأل «تحب تقفل التطبيق؟» بدل الخروج الفوري
+          - تقليب صفحات المصحف مش بيتسجّل في تاريخ الرجوع
+          - شيل قسم القصص من التطبيق (الكارت والشاشات)
+          - المصحف والأذكار والإعدادات والمكتبة زي ما هم
+          NOTES
+          gh release create v128 --target main --title "دُرّي 128" --notes-file notes.md ./dorri.apk#dorri.apk
+      - name: cleanup
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git rm -q apk128-part*.bin apk127-part*.bin || true
+          git commit -m "cleanup apk chunks" || true
+          git push || true
