@@ -54,7 +54,6 @@
     return o;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  var DONE_AT = 0;
   function num() { return S.c[S.dhikr] || 0; }
   function cyc() { return S.cy[S.dhikr] || 1; }
   function goal() { return S.target === 'open' ? 33 : +S.target; }
@@ -82,7 +81,7 @@
     var st = document.createElement('style'); st.id = 'dt-css';
     st.textContent = [
       'html.dt-on,html.dt-on body{background:var(--dt-bg,#e3ede5)!important}',
-      '#dt-host{--ink:' + INK + ';--water:' + WATER + ';--gold:' + GOLD + ';--c:' + GOLD + ';--bg:' + BG + ';--chip:#fbfdfa;--sub:#6d8a78;--dim:#cddcd1;--ringtrack:#dfe8e0;--card:#ffffff;--hair:rgba(27,74,56,.08);background:var(--bg);height:100dvh;min-height:100dvh;margin:0 -16px 0;padding:0 0 calc(env(safe-area-inset-bottom,0px) + 10px);box-sizing:border-box;overflow:hidden;direction:rtl;display:flex;flex-direction:column;font-family:AmalUI,Cairo,system-ui,sans-serif;color:var(--ink);}',
+      '#dt-host{--ink:' + INK + ';--water:' + WATER + ';--gold:' + GOLD + ';--c:' + GOLD + ';--bg:' + BG + ';--chip:#fbfdfa;--sub:#6d8a78;--dim:#cddcd1;--ringtrack:#dfe8e0;--card:#ffffff;--hair:rgba(27,74,56,.08);background:var(--bg);min-height:100dvh;margin:0 -16px -24px;padding:0 0 22px;direction:rtl;display:flex;flex-direction:column;font-family:AmalUI,Cairo,system-ui,sans-serif;color:var(--ink);}',
       '#dt-host.dt-dark{--ink:#e8f2ea;--sub:#9dbdab;--dim:rgba(255,255,255,.17);--ringtrack:rgba(255,255,255,.15);--chip:rgba(255,255,255,.10)}',
       '#dt-host *{box-sizing:border-box}',
       '#dt-host .dt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 2px}',
@@ -282,7 +281,7 @@
       h += s;
       h += '<div class="dt-center"><div class="dt-num" data-num style="font-size:46px">' + ar(n) + '</div><div class="dt-sub" data-sub>من ' + ar(g) + '</div></div>';
     } else if (S.shape === 'moon') {
-      var dx = (1 - p) * 74;
+      var dx = 6 + p * 46;
       var stars = '';
       var pts = [[18, 22, 1.4], [30, 12, 1.0], [72, 16, 1.5], [84, 30, 1.1], [12, 46, 1.2], [88, 54, 1.3], [22, 74, 1.4], [76, 82, 1.2], [46, 8, 1.0], [58, 90, 1.3], [8, 62, 1.0], [92, 74, 1.0]];
       for (var si = 0; si < pts.length; si++) stars += '<circle cx="' + pts[si][0] + '" cy="' + pts[si][1] + '" r="' + pts[si][2] + '" fill="#dff0e2" opacity="' + (0.28 + (si % 3) * 0.14).toFixed(2) + '"/>';
@@ -293,7 +292,7 @@
         '</defs>' +
         '<circle cx="50" cy="50" r="49" style="fill:var(--card)"/>' +
         '<g>' + stars + '</g>' +
-        '<g class="dt-bloom" data-bloom>';
+        '<g class="dt-bloom" data-bloom style="display:none">';
       for (var b2 = 0; b2 < 10; b2++) h += '<ellipse cx="50" cy="10" rx="3.6" ry="9" style="fill:var(--c)" opacity=".6" transform="rotate(' + (b2 * 36) + ' 50 50)"/>';
       h += '</g><circle cx="50" cy="50" r="27" fill="url(#dtmg)" mask="url(#dtmm)"/></svg>';
       h += '<div class="dt-mnum"><div class="dt-num" data-num>' + ar(n) + '</div><div class="dt-sub" data-sub>من ' + ar(g) + '</div></div>';
@@ -354,20 +353,14 @@
       beads[i].classList.toggle('imam', i === 0);
       beads[i].classList.toggle('lead', i === cnt + 1);
     }
-    var doneCycle = DONE_AT && (Date.now() - DONE_AT < 2600);
     var petals = stageEl.querySelectorAll('[data-p]');
     for (var q = 0; q < petals.length; q++) {
-      var on = doneCycle;
+      var on = (q + 1) / petals.length <= p + 0.001;
       petals[q].style.opacity = on ? 1 : 0.3;
       petals[q].style.transform = 'scale(' + (on ? 1 : 0.62) + ')';
     }
-    var bloom = stageEl.querySelector('[data-bloom]');
-    if (bloom) {
-      bloom.style.transition = 'opacity .35s ease';
-      bloom.style.opacity = doneCycle ? '1' : '0';
-    }
     var cut = stageEl.querySelector('[data-cut]');
-    if (cut) cut.setAttribute('cx', (50 + (1 - p) * 74).toFixed(1));
+    if (cut) cut.setAttribute('cx', (50 + 6 + p * 46).toFixed(1));
     var pdots = stageEl.querySelectorAll('[data-pdots] i');
     for (var d = 0; d < pdots.length; d++) {
       pdots[d].classList.toggle('on', d < n);
@@ -414,7 +407,7 @@
     if (S.day !== dayKey()) { S.day = dayKey(); S.total = 0; S.c = {}; S.cy = {}; }
     var g = goal(), n = num() + 1, done = false;
     S.total++;
-    if (S.target !== 'open' && n >= g) { S.c[S.dhikr] = 0; S.cy[S.dhikr] = cyc() + 1; done = true; DONE_AT = Date.now(); }
+    if (S.target !== 'open' && n >= g) { S.c[S.dhikr] = 0; S.cy[S.dhikr] = cyc() + 1; done = true; }
     else S.c[S.dhikr] = n;
     save();
     click(); buzz(done ? 200 : 9);
@@ -423,7 +416,7 @@
       stageEl.classList.add('tap');
       setTimeout(function () { if (stageEl) stageEl.classList.remove('tap'); }, 110);
       if (S.shape === 'flip') { var t1 = stageEl.querySelector('[data-t1]'); if (t1) { t1.classList.remove('fl'); void t1.offsetWidth; t1.classList.add('fl'); } }
-      if (S.shape === 'moon' && done) { var bl = stageEl.querySelector('[data-bloom]'); if (bl) { bl.classList.add('on'); setTimeout(function () { bl.classList.remove('on'); }, 3000); } }
+      if (S.shape === 'moon' && done) { var bl = stageEl.querySelector('[data-bloom]'); if (bl) { bl.style.display = ''; bl.classList.add('on'); setTimeout(function () { bl.classList.remove('on'); bl.style.display = 'none'; }, 3000); } }
     }
     paint();
   }
@@ -499,30 +492,30 @@
         if (host && el.contains(host)) continue;
         if (sheet && el.contains(sheet)) continue;
         if (el.closest && el.closest('#dt-host,#dt-sheet')) continue;
-        var tx = (el.textContent || '').trim().toLowerCase();
-        if (tx === 'dhikr' || tx === 'd h i k r' || tx === 'الذكر') { el.classList.add('dt-kill'); continue; }
         var cs = getComputedStyle(el);
-        if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
         var r = el.getBoundingClientRect();
+        var nm = (el.className && typeof el.className === 'string') ? el.className : '';
+        if (nm.indexOf('amal-nav') >= 0 || nm.indexOf('dt-kill') >= 0) { el.classList.add('dt-kill'); continue; }
         if (!r.height || r.height > 260) continue;
-        if (r.bottom >= vh - 6 || (r.top <= 6 && r.height < 140)) el.classList.add('dt-kill');
+        if (r.bottom >= vh - 6 && (cs.position === 'fixed' || cs.position === 'static')) el.classList.add('dt-kill');
+        else if (r.top <= 6 && r.height < 140 && (cs.position === 'fixed' || cs.position === 'sticky')) el.classList.add('dt-kill');
       }
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var kill = [];
+      while (w.nextNode()) {
+        var n = w.currentNode;
+        var t = (n.nodeValue || '').trim().toLowerCase();
+        if (!t) continue;
+        if (t === 'dhikr' || t === 'الذكر') {
+          var pe = n.parentElement;
+          if (pe && pe.closest && pe.closest('#dt-host,#dt-sheet')) continue;
+          kill.push(n);
+        }
+      }
+      for (var k = 0; k < kill.length; k++) kill[k].nodeValue = '';
     } catch (e) {}
   }
 
-  function stripStray() {
-    try {
-      var scopes = document.querySelectorAll('.amal-scroll,.amal-pad,.amal-shell');
-      for (var i = 0; i < scopes.length; i++) {
-        var w = document.createTreeWalker(scopes[i], NodeFilter.SHOW_TEXT, null, false), n2 = null, kill = [];
-        while ((n2 = w.nextNode())) {
-          var t = (n2.nodeValue || '').replace(/\s+/g, '').toLowerCase();
-          if (t === 'dhikr' || t === 'dhikr.') kill.push(n2);
-        }
-        for (var k = 0; k < kill.length; k++) if (kill[k].parentNode) kill[k].parentNode.removeChild(kill[k]);
-      }
-    } catch (e) {}
-  }
 
   function buildHost() {
     css();
@@ -535,7 +528,6 @@
     appHeader = document.querySelector('.amal-top');
     if (appHeader) appHeader.classList.add('dt-hidden');
     hideNoise();
-    stripStray();
     stageEl = host.querySelector('[data-stage]');
     buildStage(); paint();
     host.addEventListener('pointerdown', function (e) { if (e.target.closest('[data-nocount]')) return; tap(e); });
@@ -559,6 +551,10 @@
 
   function unmount() {
     closeSheet();
+    try {
+      var k = document.querySelectorAll('.dt-kill');
+      for (var i = 0; i < k.length; i++) k[i].classList.remove('dt-kill');
+    } catch (e) {}
     if (host && host.parentNode) host.parentNode.removeChild(host);
     if (pad && pad.style) pad.style.display = '';
     if (appHeader) appHeader.classList.remove('dt-hidden');
