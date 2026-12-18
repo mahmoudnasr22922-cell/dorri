@@ -136,17 +136,52 @@ new MutationObserver(sync).observe(b,{childList:true,subtree:true});sync();
 </script>
 <script>
 (function(){
-var sx=0,sy=0,edge=0,E=24;
-function vis(e){return e&&(e.offsetParent!==null||getComputedStyle(e).position==='fixed')}
+var sx=0,sy=0,edge=0,E=24,stack=[];
+function vis(e){if(!e)return false;var r=e.getBoundingClientRect();var s=getComputedStyle(e);return r.width>2&&r.height>2&&s.visibility!=='hidden'&&s.display!=='none'&&+s.opacity>0.1}
+function homeTiles(){return Array.prototype.slice.call(document.querySelectorAll('.amal-tile')).filter(vis)}
+function atHome(){return homeTiles().length>=8}
+function findClose(root){
+ var sels=['.amal-popback','.amal-back','.amal-hcb','button[aria-label="رجوع"]','button[aria-label="إغلاق"]','.amal-close','.amal-x'];
+ for(var i=0;i<sels.length;i++){var e=(root||document).querySelector(sels[i]);if(e&&vis(e))return e}
+ var all=(root||document).querySelectorAll('button,[role=button]');
+ for(var j=0;j<all.length;j++){var t=(all[j].textContent||'').trim();if((t==='✕'||t==='×'||t==='✖')&&vis(all[j]))return all[j]}
+ return null;
+}
+function addX(){
+ if(document.getElementById('amalX'))return;
+ var b=document.createElement('button');
+ b.id='amalX';b.type='button';b.textContent='✕';b.setAttribute('aria-label','إغلاق');
+ b.style.cssText='position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;width:40px;height:40px;border-radius:20px;border:0;z-index:2147483000;background:rgba(43,22,11,.78);color:#fff;font:700 18px Cairo,system-ui,sans-serif;line-height:40px;text-align:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25)';
+ b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();back()},true);
+ document.body.appendChild(b);
+}
+function delX(){var b=document.getElementById('amalX');if(b)b.remove()}
+function homeNav(){
+ var all=document.querySelectorAll('button,a,div,span');
+ for(var i=0;i<all.length;i++){var e=all[i];if((e.textContent||'').trim()==='الرئيسية'&&vis(e))return e}
+ return null;
+}
+function closeTop(){
+ var c=findClose(document);
+ if(c){c.click();return true}
+ var n=homeNav();if(n){n.click();return true}
+ return false;
+}
 function back(){
  var o=document.getElementById('sto');
- if(o&&o.classList.contains('on')){document.getElementById('stx').click();return}
- var pb=document.querySelector('.amal-popback');if(pb){pb.click();return}var sh=document.querySelector('.amal-mdsh button[aria-label="إغلاق"]');if(sh){sh.click();return}
- var bs=document.querySelectorAll('.amal-back,.amal-hcb,button[aria-label="رجوع"],button[aria-label="إغلاق"],.amal-close,.amal-x');
- for(var i=0;i<bs.length;i++){if(vis(bs[i])){bs[i].click();return}}
- var tx=document.querySelectorAll('button,div,span');
- for(var j=0;j<tx.length;j++){var e=tx[j];var g=(e.textContent||'').trim();if((g==='✕'||g==='×'||g==='✖')&&vis(e)){e.click();return}}
+ if(o&&o.classList.contains('on')){var x=document.getElementById('stx');if(x){x.click();return '1'}}
+ if(stack.length){closeTop();stack.pop();if(!stack.length)delX();return '1'}
+ var c=findClose(document);
+ if(c){c.click();return '1'}
+ return '0';
 }
+var wasHome=atHome();
+setInterval(function(){
+ var h=atHome();
+ if(wasHome&&!h){stack.push({el:null});addX()}
+ else if(!wasHome&&h){stack.length=0;delX()}
+ wasHome=h;
+},250);
 document.addEventListener('touchstart',function(e){
  if(document.getElementById('dw'))return;
  var t=e.touches[0];edge=0;
