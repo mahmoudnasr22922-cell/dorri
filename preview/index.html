@@ -148,7 +148,7 @@ function topLayer(){
   var s=getComputedStyle(el);
   if(s.position==='fixed'||s.position==='absolute'){
    var r=el.getBoundingClientRect();
-   if(r.width>=innerWidth*0.7&&r.height>=innerHeight*0.4&&(+s.zIndex>=40))return el;
+   if(r.width>=innerWidth*0.6&&r.height>=innerHeight*0.3&&(+s.zIndex>=20))return el;
   }
   el=el.parentElement;
  }
@@ -183,7 +183,7 @@ function back(){
  var layer=topLayer();
  var c=findClose(layer||document);
  if(c){try{c.click()}catch(e){} if(!screenOpen())delX(); return '1'}
- if(!atHome()){var n=homeNav();if(n){n.click();return '1'}}
+ if(!atHome()||document.getElementById(XID)){var n=homeNav();if(n){n.click();return '1'}}
  if(!screenOpen())delX();
  return '0';
 }
