@@ -2595,7 +2595,8 @@ window.__adhanExtra=[
     }
     return '0';
   }
-  window.__dorriBack = goBack;
+  var __gb0=goBack;
+  window.__dorriBack = function(){ var rr=__gb0(); if(rr==='1'){ setTimeout(function(){ var bb=document.getElementById('amalX'); if(bb){ bb.parentNode && bb.parentNode.removeChild(bb); } },60); } return rr; };
   window.addEventListener('popstate', function(){
     if(ignorePops>0){ ignorePops--; return; }
     /* رجوع مش من داخل التطبيق (سحب أفقي من حرف الشاشة أو زرار المتصفح):
