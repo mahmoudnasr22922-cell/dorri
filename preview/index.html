@@ -142,7 +142,7 @@ function homeTiles(){return Array.prototype.slice.call(document.querySelectorAll
 function atHome(){return homeTiles().length>=8}
 function findClose(){
  var sels=['.amal-popback','.amal-back','.amal-hcb','[data-close]','[aria-label="رجوع"]','[aria-label="إغلاق"]','.amal-close','.amal-x','.tad-x','#zkx','#stx','#mdx'];
- for(var i=0;i<sels.length;i++){var e=document.querySelector(sels[i]);if(e&&e.id!==XID&&vis(e))return e}
+ for(var i=0;i<sels.length;i++){var ls=document.querySelectorAll(sels[i]);for(var k=0;k<ls.length;k++){var e=ls[k];if(e&&e.id!==XID&&vis(e))return e}}
  var all=document.querySelectorAll('button,[role=button],div,span,a,i');
  for(var j=0;j<all.length;j++){var t=(all[j].textContent||'').trim();if(t.length<4&&(t==='✕'||t==='×'||t==='✖'||t==='إغلاق'||t==='رجوع')&&all[j].id!==XID&&vis(all[j]))return all[j]}
  return null;
