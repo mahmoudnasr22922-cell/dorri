@@ -54,6 +54,7 @@
     return o;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var DONE_AT = 0;
   function num() { return S.c[S.dhikr] || 0; }
   function cyc() { return S.cy[S.dhikr] || 1; }
   function goal() { return S.target === 'open' ? 33 : +S.target; }
@@ -353,7 +354,7 @@
       beads[i].classList.toggle('imam', i === 0);
       beads[i].classList.toggle('lead', i === cnt + 1);
     }
-    var doneCycle = (S.target !== 'open') && n >= g;
+    var doneCycle = DONE_AT && (Date.now() - DONE_AT < 2600);
     var petals = stageEl.querySelectorAll('[data-p]');
     for (var q = 0; q < petals.length; q++) {
       var on = doneCycle;
@@ -413,7 +414,7 @@
     if (S.day !== dayKey()) { S.day = dayKey(); S.total = 0; S.c = {}; S.cy = {}; }
     var g = goal(), n = num() + 1, done = false;
     S.total++;
-    if (S.target !== 'open' && n >= g) { S.c[S.dhikr] = 0; S.cy[S.dhikr] = cyc() + 1; done = true; }
+    if (S.target !== 'open' && n >= g) { S.c[S.dhikr] = 0; S.cy[S.dhikr] = cyc() + 1; done = true; DONE_AT = Date.now(); }
     else S.c[S.dhikr] = n;
     save();
     click(); buzz(done ? 200 : 9);
