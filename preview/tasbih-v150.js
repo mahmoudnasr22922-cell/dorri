@@ -485,7 +485,7 @@
       var els = document.querySelectorAll('body *');
       for (var i = 0; i < els.length; i++) {
         var el = els[i];
-        if (el.children.length === 0 && (el.textContent || '').trim() === 'dhikr') el.classList.add('dt-kill');
+        if ((el.textContent || '').trim().toLowerCase() === 'dhikr') el.classList.add('dt-kill');
       }
     } catch (e) {}
   }
