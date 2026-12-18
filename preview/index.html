@@ -2578,6 +2578,8 @@ window.__adhanExtra=[
     if(sr && sr.classList.contains('on')){ sr.classList.remove('on'); return '1'; }
     var zk=document.getElementById('zk');
     if(zk && zk.classList.contains('on')){ zk.classList.remove('on'); return '1'; }
+    var pt1=document.querySelector('.amal-pt1.on');
+    if(pt1){ pt1.classList.remove('on'); return '1'; }
     var tb=document.querySelector('.tad-back');
     if(tb){ var bx=null; var xs=tb.querySelectorAll('.tad-x'); for(var xi=0;xi<xs.length;xi++){ if(vis(xs[xi])){ bx=xs[xi]; break; } } if(bx){ try{ bx.click(); }catch(e){} } else { try{ tb.parentNode.removeChild(tb); }catch(e){} } return '1'; }
     if(overlayOpen()){ try{ domBack && domBack(); }catch(e){} return '1'; }
