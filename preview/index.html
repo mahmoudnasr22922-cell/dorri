@@ -165,7 +165,7 @@ function back(){
  var o=document.getElementById('sto');
  if(o&&o.classList.contains('on')){var x=document.getElementById('stx');if(x){x.click();return '1'}}
  var c=findClose();
- if(c){try{c.click()}catch(e){} if(!stack.length)delX(); return '1'}
+ if(c){try{c.click()}catch(e){} if(stack.length)stack.pop(); if(!stack.length)delX(); return '1'}
  if(stack.length){stack.pop()}
  if(!atHome()||stack.length===0&&document.getElementById(XID)){
   var n=homeNav(); if(n){try{n.click()}catch(e){} return '1'}
