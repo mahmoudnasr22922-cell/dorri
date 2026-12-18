@@ -142,9 +142,9 @@ function homeTiles(){return Array.prototype.slice.call(document.querySelectorAll
 function atHome(){return homeTiles().length>=8}
 function findClose(root){
  var sels=['.amal-popback','.amal-back','.amal-hcb','button[aria-label="رجوع"]','button[aria-label="إغلاق"]','.amal-close','.amal-x'];
- for(var i=0;i<sels.length;i++){var e=(root||document).querySelector(sels[i]);if(e&&vis(e))return e}
+ for(var i=0;i<sels.length;i++){var e=(root||document).querySelector(sels[i]);if(e&&e.id!=='amalX'&&vis(e))return e}
  var all=(root||document).querySelectorAll('button,[role=button]');
- for(var j=0;j<all.length;j++){var t=(all[j].textContent||'').trim();if((t==='✕'||t==='×'||t==='✖')&&vis(all[j]))return all[j]}
+ for(var j=0;j<all.length;j++){var t=(all[j].textContent||'').trim();if((t==='✕'||t==='×'||t==='✖')&&all[j].id!=='amalX'&&vis(all[j]))return all[j]}
  return null;
 }
 function addX(){
