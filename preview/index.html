@@ -163,15 +163,13 @@ function homeNav(){
 }
 function back(){
  var o=document.getElementById('sto');
- if(o&&o.classList.contains('on')){var x=document.getElementById('stx');if(x){x.click();return '1'}}
+ if(o&&o.classList.contains('on')){var sx2=document.getElementById('stx');if(sx2){try{sx2.click()}catch(e){}} stack.length=0; delX(); return '1'}
+ var wasOpen=!!document.getElementById(XID)||!atHome();
  var c=findClose();
- if(c){try{c.click()}catch(e){} if(stack.length)stack.pop(); if(!stack.length)delX(); return '1'}
- if(stack.length){stack.pop()}
- if(!atHome()||stack.length===0&&document.getElementById(XID)){
-  var n=homeNav(); if(n){try{n.click()}catch(e){} return '1'}
- }
- delX();
- return '0';
+ if(c){try{c.click()}catch(e){}}
+ else {var n=homeNav(); if(n){try{n.click()}catch(e){}}}
+ if(!wasOpen) return '0';
+ stack.length=0; delX(); return '1';
 }
 document.addEventListener('click',function(e){
  var t=e.target;
