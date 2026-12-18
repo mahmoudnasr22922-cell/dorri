@@ -2785,9 +2785,25 @@ window.__adhanExtra=[
   if(ignore(e.target)){ tracking=false; return; }
   sx=t.clientX; sy=t.clientY; tracking=true;
  },{passive:true});
+ function inMushafView(){
+  var m=document.querySelector('.amal-mushaf,.amal-mdview');
+  if(!m) return false;
+  var r=m.getBoundingClientRect();
+  return r.width>50&&r.height>50;
+ }
+ function inHorizScroll(el){
+  var d=0;
+  while(el&&el.nodeType===1&&d++<8){
+   try{ var st=getComputedStyle(el); if((st.overflowX==='auto'||st.overflowX==='scroll')&&el.scrollWidth>el.clientWidth+8) return true; }catch(e){}
+   el=el.parentElement;
+  }
+  return false;
+ }
  document.addEventListener('touchend',function(e){
   if(!tracking) return; tracking=false;
   var t=(e.changedTouches&&e.changedTouches[0]); if(!t) return;
+  if(inMushafView()) return;
+  if(inHorizScroll(e.target)) return;
   var dx=t.clientX-sx, dy=t.clientY-sy;
   if(Math.abs(dx)<MIN || Math.abs(dx)<Math.abs(dy)*1.4) return;
   /* نفس زرار الرجوع بالظبط: يقفل الشاشة اللي فوق أو يرجّع شاشة لورا جوه التطبيق،
