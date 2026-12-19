@@ -815,6 +815,10 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     paint();
   }
 
+  var sbStyle = document.createElement('style');
+  sbStyle.textContent = '.sb-q{width:100%;box-sizing:border-box;margin:0 0 10px;padding:10px 12px;border:1px solid #ecdfc6;border-radius:12px;font:inherit;font-size:13px;background:#fff;color:#4a2614}'
+    + '.sb-more{width:100%;margin:6px 0 14px;padding:11px;border:1px dashed #c39a3c;border-radius:12px;background:#fbf5e6;color:#7a3a1e;font:inherit;font-size:13px;font-weight:700;cursor:pointer}';
+  document.head.appendChild(sbStyle);
   // ---------- library ----------
   var SEERAH = null;
   function libSheet(html){ return sheet(html); }
@@ -1009,12 +1013,20 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     var back = libSheet(
       '<div class="tad-head"><div><b>الصحابة وآل البيت</b><small class="sb2"></small></div>'
       + '<button type="button" class="tad-x" aria-label="إغلاق">✕</button></div>'
-      + '<div class="lib-list sb-list"><div class="st-list"></div><div class="sb-cards"></div></div>'
+      + '<div class="lib-list sb-list"><input type="search" class="sb-q" placeholder="ابحث باسم الصحابي" aria-label="بحث في الصحابة"><div class="st-list"></div><div class="sb-cards"></div></div>'
       + ''
     );
     back.querySelector('.tad-x').onclick = closeSheet;
     var stBox = back.querySelector('.st-list');
     var cardBox = back.querySelector('.sb-cards');
+    var q = '', shown = {}, PAGE = 50;
+    function norm(t){ return String(t || '').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').toLowerCase(); }
+    function hit(p){ if(!q) return true; return norm(p.name + ' ' + (p.tag || '') + ' ' + (p.intro || '')).indexOf(q) >= 0; }
+    function cardHTML(p, i){
+      return '<button type="button" class="sb-card" data-p="' + i + '"><span class="sb-t"><b>' + p.name + '</b>'
+        + '<small>' + tagText(p) + '</small></span>'
+        + '<i class="st-n">' + num((p.stories || []).length) + ' قصة</i></button>';
+    }
     function paint(){
       var html = '';
       if(STORIES && STORIES.people && STORIES.people.length){
@@ -1027,22 +1039,33 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
           return ia - ib;
         });
         if(onlyGroup){ tags = tags.filter(function(g){ return g === onlyGroup; }); }
+        var total = 0;
         tags.forEach(function(g){
-          var n = STORIES.people.filter(function(p){ return groupOf(p) === g; }).length;
-          html += '<p class="sb-group">' + g + ' · ' + num(n) + '</p>';
-          STORIES.people.forEach(function(p, i){
-            if(groupOf(p) !== g) return;
-            html += '<button type="button" class="sb-card" data-p="' + i + '"><span class="sb-t"><b>' + p.name + '</b>'
-              + '<small>' + tagText(p) + '</small></span>'
-              + '<i class="st-n">' + num((p.stories || []).length) + ' قصة</i></button>';
-          });
+          var list = [];
+          STORIES.people.forEach(function(p, i){ if(groupOf(p) === g && hit(p)) list.push([p, i]); });
+          if(!list.length) return;
+          total += list.length;
+          var cap = shown[g] || PAGE;
+          html += '<p class="sb-group">' + g + ' · ' + num(list.length) + '</p>';
+          for(var k = 0; k < Math.min(cap, list.length); k++) html += cardHTML(list[k][0], list[k][1]);
+          if(list.length > cap){
+            html += '<button type="button" class="sb-more" data-g="' + g + '">المزيد · باقي ' + num(list.length - cap) + '</button>';
+          }
         });
+        if(!total) html = '<p class="nt-note">مفيش نتايج بالاسم ده</p>';
       } else {
         html = '<p class="nt-note">قصص الصحابة لسه ما وصلتش</p>';
       }
       stBox.innerHTML = html;
       stBox.querySelectorAll('.sb-card').forEach(function(b){
         b.onclick = function(){ openPerson(STORIES.people[+b.getAttribute('data-p')]); };
+      });
+      stBox.querySelectorAll('.sb-more').forEach(function(b){
+        b.onclick = function(){
+          var g = b.getAttribute('data-g');
+          shown[g] = (shown[g] || PAGE) + PAGE;
+          paint();
+        };
       });
       if(SAHABA && SAHABA.cards && SAHABA.cards.length){
         var ch = '<p class="sb-group">بطاقات سريعة</p>';
@@ -1056,6 +1079,14 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       } else { cardBox.innerHTML = ''; }
       var sb2 = back.querySelector('.sb2');
       if(sb2) sb2.textContent = (STORIES && STORIES.people ? num(STORIES.people.length) + ' شخصًا · ' : '') + (SAHABA && SAHABA.cards ? num(SAHABA.cards.length) + ' بطاقة' : '');
+    }
+    var qEl = back.querySelector('.sb-q');
+    if(qEl){
+      qEl.addEventListener('input', function(){
+        q = norm(qEl.value.trim());
+        shown = {};
+        paint();
+      });
     }
     fetch('./assets/stories.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.people) STORIES = d; }).catch(function(){}).then(function(){
       return fetch('./assets/sahaba.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.cards) SAHABA = d; }).catch(function(){});
