@@ -48,6 +48,26 @@
       '.dp-hd{display:none!important}',
       /* علامة الآية: وردة */
       '.dp .amal-end i.orn{filter:drop-shadow(0 0 1px #a58a52)}',
+      /* ---- إطار اسم السورة: مستطيل مزدوج + زخرفة أركان + خط المصحف ---- */
+      '.dp .amal-sbanner span,.amal-sbanner span{',
+      'position:relative!important;height:44px!important;line-height:42px!important;',
+      'border:1.4px solid #8d7456!important;border-radius:2px!important;',
+      'box-shadow:inset 0 0 0 3px #fdf8ea,inset 0 0 0 4.2px #c0a06a,inset 0 0 0 5.6px #fdf8ea!important;',
+      'font-family:AmalQuran,serif!important;font-weight:400!important;font-size:26px!important;',
+      'letter-spacing:.2px;-webkit-text-stroke:0!important;color:#4a2614!important;',
+      'background-color:#fdf8ea!important;background-repeat:no-repeat!important;',
+      'background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 20 20\'%3E%3Cg fill=\'none\' stroke=\'%238d7456\' stroke-width=\'1.1\'%3E%3Cpath d=\'M1.5 10c4.2-1.1 7.4-4.3 8.5-8.5 1.1 4.2 4.3 7.4 8.5 8.5-4.2 1.1-7.4 4.3-8.5 8.5-1.1-4.2-4.3-7.4-8.5-8.5z\'/%3E%3Ccircle cx=\'10\' cy=\'10\' r=\'2.1\'/%3E%3C/g%3E%3C/svg%3E")!important;',
+      'background-size:15px 15px!important;',
+      'background-position:right 7px top 50%,left 7px top 50%!important;',
+      'padding:0 30px!important}',
+      '.dp .amal-sbanner span:before,.dp .amal-sbanner span:after,.amal-sbanner span:before,.amal-sbanner span:after{content:none!important;display:none!important}',
+      /* البسملة بخط المصحف */
+      '.dp .amal-bsm,.amal-bsm{font-family:AmalQuran,serif!important;font-size:27px!important;line-height:1.7!important;letter-spacing:.2px;margin:2px 0 6px!important}',
+      /* وردة علامة الآية: أكبر شوية وأوضح */
+      '.dp .amal-end i.orn,.amal-end i.orn{width:27px!important;min-width:27px!important;height:27px!important}',
+      '.dp .amal-end i.orn b{font-size:13px!important;font-weight:700!important;color:#3a1d0e!important}',
+      /* أركان الإطار أكبر شوية */
+      '.dp-frame>svg{width:30px!important;height:30px!important}',
       /* منع أي تمرير أفقي للصفحة */
       '.amal-scroll{overflow-x:hidden!important;touch-action:pan-y!important}'
     ].join('');
