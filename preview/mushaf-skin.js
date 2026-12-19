@@ -32,7 +32,7 @@
     s.textContent = [
       /* الشريط الثابت */
       '.ms-bar{position:fixed;top:0;left:0;right:0;height:46px;z-index:60;display:flex;align-items:center;gap:8px;padding:0 10px;',
-      'background:linear-gradient(180deg,#f6efdc,#f1e7d0);border-bottom:1px solid #b9a07a;box-shadow:0 2px 8px #4a261418;direction:rtl;',
+      'background:#f6efdc;border-bottom:2px solid #8d7456;box-shadow:inset 0 -3px 0 #f6efdc,inset 0 -4px 0 #b9a07a,0 2px 8px #4a261418;direction:rtl;',
       'font-family:AmalQuran,serif;color:#4a2614}',
       '.ms-bar.night{background:linear-gradient(180deg,#2b231e,#241d19);border-bottom-color:#4a3a2a;color:#e8c879}',
       '.ms-btn{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid #b9a07a;background:#fdf8ea;color:#4a2614;display:grid;place-items:center;font-size:17px;line-height:1;cursor:pointer;padding:0}',
@@ -44,8 +44,8 @@
       /* نلغي الشريط القديم ونخفيه ونسيب مساحة للشريط الثابت */
       '.amal-mbar{display:none!important}',
       '.amal-mushaf{padding-top:46px!important}',
-      /* شريط الصفحة الداخلي: يفضل لكن أنحف */
-      '.dp-hd{opacity:.92}',
+      /* الشريط الداخلي بيتشال لأن الشريط الثابت بيحمل نفس المعلومة */
+      '.dp-hd{display:none!important}',
       /* علامة الآية: وردة */
       '.dp .amal-end i.orn{filter:drop-shadow(0 0 1px #a58a52)}',
       /* منع أي تمرير أفقي للصفحة */
@@ -93,7 +93,7 @@
     var jz = bar.querySelector('[data-juz]');
     if (jz) jz.textContent = j ? ('الجزء ' + (JUZ[j - 1] || arNum(j))) : '';
     var su = bar.querySelector('[data-surahs]');
-    if (su) su.textContent = surahs.length ? ('سُوَر الصفحة: ' + surahs.join(' · ')) : '';
+    if (su) su.textContent = surahs.length ? surahs.join(' · ') : '';
   }
 
   function blockSwipe() {
