@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#f6efdc">
+<title>دُرّي — مصحف المدينة (معاينة)</title>
+<style>
+:root{--cream:#f6efdc;--paper:#fdf8ea;--gold:#8d7456;--gold2:#c0a06a;--ink:#4a2614;--accent:#a58a52}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--cream);color:var(--ink);
+  font-family:-apple-system,"SF Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+/* ---------- الشريط الثابت ---------- */
+.ms-bar{position:fixed;top:0;left:0;right:0;height:46px;z-index:60;display:flex;align-items:center;gap:8px;
+  padding:0 10px;background:var(--cream);border-bottom:2px solid var(--gold);
+  box-shadow:inset 0 -3px 0 var(--cream),inset 0 -4px 0 #b9a07a,0 2px 8px #4a261418;direction:rtl}
+.ms-btn{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid #b9a07a;background:var(--paper);
+  color:var(--ink);display:grid;place-items:center;font-size:17px;line-height:1;cursor:pointer;padding:0}
+.ms-btn:active{transform:scale(.94)}
+.ms-mid{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}
+.ms-juz{font-size:12.5px;white-space:nowrap;opacity:.95}
+.ms-orn{color:var(--accent);font-size:13px;opacity:.85}
+.ms-surahs{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ---------- الصفحة المطبوعة ---------- */
+.page{position:fixed;top:46px;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;
+  padding:6px 4px 8px;overflow:hidden;touch-action:pan-y}
+.page img{width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 2px 6px #4a261422)}
+/* ---------- الشيت ---------- */
+.scrim{position:fixed;inset:0;background:#23180c;opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:70}
+.scrim.on{opacity:.42;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--paper);
+  border-top:2px solid var(--gold);border-radius:18px 18px 0 0;
+  box-shadow:0 -8px 28px #2b1a0c33;transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+  padding-bottom:calc(10px + env(safe-area-inset-bottom));max-height:78vh;overflow:auto}
+.sheet.on{transform:translateY(0)}
+.sh-hd{display:flex;align-items:center;gap:10px;padding:12px 14px 8px;border-bottom:1px solid #e3d6b8}
+.sh-grip{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:4px;border-radius:9px;background:#d9c9a5}
+.sh-t{flex:1;font-size:15.5px;font-weight:700}
+.sh-x{width:30px;height:30px;border-radius:9px;border:1px solid #d9c9a5;background:#fff;color:var(--ink);
+  display:grid;place-items:center;font-size:15px;line-height:1;cursor:pointer;padding:0}
+.sh-body{padding:8px 12px 4px}
+.row{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:14px;background:#fff;
+  border:1px solid #eadfc4;margin-bottom:9px;cursor:pointer}
+.row:active{background:#fbf3df}
+.row .ic{flex:none;width:34px;height:34px;border-radius:10px;background:#f6efdc;border:1px solid #e3d6b8;
+  display:grid;place-items:center;color:#8a6f33;font-size:16px}
+.row .tx{flex:1;min-width:0}
+.row .t{font-size:14.5px;font-weight:700}
+.row .s{font-size:11.5px;color:#8a7a5c;margin-top:2px}
+.row .go{color:#b6a383;font-size:15px}
+.row .seg{display:flex;gap:0;border:1px solid #d9c9a5;border-radius:9px;overflow:hidden}
+.row .seg b{font-size:11.5px;font-weight:700;padding:5px 9px;color:#8a7a5c;background:#fff}
+.row .seg b.on{background:#f0e3c2;color:#4a2614}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,14px);z-index:90;background:#3a2a18;color:#fdf8ea;
+  font-size:12.5px;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:.95;transform:translate(-50%,0)}
+</style></head>
+<body>
+
+<div class="ms-bar">
+  <button class="ms-btn" id="btnMenu" aria-label="أدوات المصحف">&#9776;</button>
+  <div class="ms-mid">
+    <span class="ms-juz">الجزء الثلاثون</span>
+    <span class="ms-orn">&#10022;</span>
+    <span class="ms-surahs">العاديات · القارعة · التكاثر</span>
+  </div>
+  <button class="ms-btn" id="btnBack" aria-label="رجوع">&#8249;</button>
+</div>
+
+<div class="page" id="page">
+  <img id="pgImg" src="./p600.webp" alt="صفحة ٦٠٠ من مصحف المدينة">
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="أدوات المصحف">
+  <div class="sh-grip"></div>
+  <div class="sh-hd">
+    <span class="sh-t">أدوات المصحف</span>
+    <button class="sh-x" id="btnClose" aria-label="إغلاق">&#10005;</button>
+  </div>
+  <div class="sh-body">
+    <div class="row" data-act="index">
+      <span class="ic">&#9783;</span>
+      <span class="tx"><span class="t">فهرس السور</span><span class="s">١١٤ سورة · اضغط للانتقال</span></span>
+      <span class="go">&#8249;</span>
+    </div>
+    <div class="row" data-act="search">
+      <span class="ic">&#9906;</span>
+      <span class="tx"><span class="t">بحث في المصحف</span><span class="s">بالكلمة أو بجزء من الآية</span></span>
+      <span class="go">&#8249;</span>
+    </div>
+    <div class="row" data-act="mode">
+      <span class="ic">&#9635;</span>
+      <span class="tx"><span class="t">طريقة العرض</span><span class="s">صفحات المصحف المطبوعة أو النصّ</span></span>
+      <span class="seg"><b class="on" data-m="img">صوري</b><b data-m="txt">نصّي</b></span>
+    </div>
+    <div class="row" data-act="settings">
+      <span class="ic">&#9881;</span>
+      <span class="tx"><span class="t">إعدادات المصحف</span><span class="s">حجم الخط · الوضع الليلي · العلامة</span></span>
+      <span class="go">&#8249;</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim'),
+      toast=document.getElementById('toast'), toastT=null;
+
+  function say(msg){ toast.textContent=msg; toast.classList.add('on');
+    clearTimeout(toastT); toastT=setTimeout(function(){ toast.classList.remove('on'); },1600); }
+  function openSheet(){ sheet.classList.add('on'); scrim.classList.add('on'); }
+  function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); }
+  function isOpen(){ return sheet.classList.contains('on'); }
+  /* الرجوع: نفس المسار لكل الطرق (زرار ‹ / سحب / زرار الموبايل) */
+  function goBack(){
+    if (isOpen()) { closeSheet(); return; }
+    if (history.length > 1) history.back(); else say('الرجوع للرئيسية');
+  }
+
+  document.getElementById('btnMenu').addEventListener('click', openSheet);
+  document.getElementById('btnClose').addEventListener('click', closeSheet);
+  scrim.addEventListener('click', closeSheet);
+  document.getElementById('btnBack').addEventListener('click', goBack);
+
+  document.querySelectorAll('.row').forEach(function(r){
+    r.addEventListener('click', function(e){
+      var act=r.getAttribute('data-act');
+      if (act==='mode'){
+        var b=e.target.closest('[data-m]');
+        if (b){
+          r.querySelectorAll('.seg b').forEach(function(x){ x.classList.remove('on'); });
+          b.classList.add('on');
+          say(b.getAttribute('data-m')==='img' ? 'العرض الصوري — الصفحة المطبوعة' : 'العرض النصّي جوه التطبيق');
+          return;
+        }
+      }
+      if (act==='index') return say('فهرس السور — جوه التطبيق');
+      if (act==='search') return say('بحث المصحف — جوه التطبيق');
+      if (act==='settings') return say('إعدادات المصحف — جوه التطبيق');
+    });
+  });
+
+  /* زرار الموبايل: نقفل الشيت الأول */
+  window.addEventListener('popstate', function(){ if (isOpen()) { closeSheet(); history.pushState({p:1},''); } });
+
+  /* سحب لتحت يقفل الشيت، وسحب أفقي مالوش أي أثر */
+  var y0=0,x0=0,down=false;
+  sheet.addEventListener('touchstart',function(e){ if(e.touches.length!==1)return; y0=e.touches[0].clientY; x0=e.touches[0].clientX; down=true; },{passive:true});
+  sheet.addEventListener('touchmove',function(e){
+    if(!down||e.touches.length!==1)return;
+    var dy=e.touches[0].clientY-y0, dx=e.touches[0].clientX-x0;
+    if(Math.abs(dx)>Math.abs(dy)){ e.stopPropagation(); return; }
+    if(dy>0){ sheet.style.transform='translateY('+dy+'px)'; e.preventDefault(); }
+  },{passive:false});
+  sheet.addEventListener('touchend',function(e){
+    if(!down)return; down=false;
+    var dy=(e.changedTouches[0].clientY-y0);
+    sheet.style.transform='';
+    if(dy>70) closeSheet();
+  },{passive:true});
+
+  document.getElementById('page').addEventListener('touchmove',function(e){
+    if(e.touches.length===1) e.stopPropagation();
+  },{passive:true});
+})();
+</script>
+</body></html>
