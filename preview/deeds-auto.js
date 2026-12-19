@@ -235,9 +235,22 @@
     window.addEventListener('storage', function (e) {
       if (!e || e.key === DEEDS || e.key === ACT || e.key === WARD) { auto(); paint(); }
     });
-    try {
-      new MutationObserver(function () {
+    var queued = false;
+    function kick() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
         if (!card || !card.isConnected) mount(); else paint();
+      });
+    }
+    try {
+      new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          var t = muts[i].target;
+          if (card && (t === card || (t && t.nodeType === 1 && card.contains(t)))) return;
+        }
+        kick();
       }).observe(document.body, { childList: true, subtree: true });
     } catch (e) {}
     setInterval(function () { auto(); mount(); maybeNotify(); }, 4000);
