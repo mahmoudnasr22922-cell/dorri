@@ -233,9 +233,32 @@
   }
 
   /* ---------- التشغيل ---------- */
+  /* ---------- تنظيف مفاتيح الشاشات اللاتينية اللي بتتطبع كنص ---------- */
+  function stripKeys() {
+    try {
+      var scopes = document.querySelectorAll('.amal-scroll,.amal-pad,.amal-shell,.amal-mushaf,.amal-mdview');
+      for (var i = 0; i < scopes.length; i++) {
+        var w = document.createTreeWalker(scopes[i], NodeFilter.SHOW_TEXT, null);
+        var kill = [], n2;
+        while ((n2 = w.nextNode())) {
+          var t = (n2.nodeValue || '').trim();
+          if (!t || t.length > 19) continue;
+          if (!/^[a-z][a-z0-9_.:-]*$/.test(t)) continue;
+          var pe = n2.parentElement;
+          if (pe && /^(INPUT|TEXTAREA|SCRIPT|STYLE|CODE|PRE)$/.test(pe.tagName)) continue;
+          kill.push(n2);
+        }
+        for (var k = 0; k < kill.length; k++) {
+          try { kill[k].parentNode.removeChild(kill[k]); } catch (e) {}
+        }
+      }
+    } catch (e) {}
+  }
+
   function boot() {
     style();
     auto();
+    stripKeys();
     mount();
     window.addEventListener('amal-act', function () { auto(); });
     window.addEventListener('storage', function (e) {
@@ -247,6 +270,7 @@
       queued = true;
       requestAnimationFrame(function () {
         queued = false;
+        stripKeys();
         if (!card || !card.isConnected) mount(); else paint();
       });
     }
@@ -259,7 +283,7 @@
         kick();
       }).observe(document.body, { childList: true, subtree: true });
     } catch (e) {}
-    setInterval(function () { auto(); mount(); maybeNotify(); }, 4000);
+    setInterval(function () { auto(); stripKeys(); mount(); maybeNotify(); }, 4000);
     setInterval(function () { if (card && card.isConnected) paint(); }, 15000);
     maybeNotify();
   }
