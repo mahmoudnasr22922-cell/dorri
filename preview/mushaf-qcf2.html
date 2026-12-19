@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#f6efdc">
+<title>دُرّي — مصحف المدينة بخط الصفحة QCF (٦٠٠)</title>
+<style>
+:root{--cream:#f6efdc;--paper:#fdf8ea;--gold:#8d7456;--gold2:#c0a06a;--ink:#4a2614;--accent:#a58a52}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--cream);color:var(--ink);
+  font-family:-apple-system,"SF Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+@font-face{font-family:'QCF600';src:url('./qcf-p600.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'QCFBSML';src:url('./qcf-bsml.ttf') format('truetype');font-display:swap}
+/* الشريط الثابت */
+.ms-bar{position:fixed;top:0;left:0;right:0;height:46px;z-index:60;display:flex;align-items:center;gap:8px;
+  padding:0 10px;background:var(--cream);border-bottom:2px solid var(--gold);
+  box-shadow:inset 0 -3px 0 var(--cream),inset 0 -4px 0 #b9a07a,0 2px 8px #4a261418;direction:rtl}
+.ms-btn{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid #b9a07a;background:var(--paper);
+  color:var(--ink);display:grid;place-items:center;font-size:17px;line-height:1;cursor:pointer;padding:0}
+.ms-btn:active{transform:scale(.94)}
+.ms-mid{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}
+.ms-juz{font-size:12.5px;white-space:nowrap;opacity:.95}
+.ms-orn{color:var(--accent);font-size:13px;opacity:.85}
+.ms-surahs{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ورقة المصحف */
+.stage{position:fixed;top:46px;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;
+  padding:4px;overflow:hidden;touch-action:pan-y}
+.paper{position:relative;width:100%;height:100%;max-height:100%;background:#fffdf7;
+  border:1px solid #d9c9a5;border-radius:3px;box-shadow:0 3px 14px #4a26141f;
+  display:flex;flex-direction:column;padding:10px 12px 6px;overflow:hidden}
+.paper:before{content:"";position:absolute;inset:3px;border:1px solid #c9a24a55;border-radius:2px;pointer-events:none}
+.lines{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.ln{display:flex;align-items:baseline;justify-content:space-between;white-space:nowrap;overflow:visible;line-height:1}
+.ln .wd{font-family:'QCF600',serif;font-size:20px;display:inline-block;margin:0 1.5px}
+.ln.hdr{justify-content:center}
+.ln.hdr .sname{font-family:'QCF600',serif;font-size:17px;padding:3px 14px;border:1px solid #c9a24a;
+  border-radius:2px;background:linear-gradient(#f7eed6,#f3e6c8);box-shadow:inset 0 0 0 2px #fffdf7,inset 0 0 0 3px #e3d3ae}
+.ln.bs{justify-content:center}
+.ln.bs .bsm{font-family:'QCFBSML',serif;font-size:15px;color:#3a2415}
+.pfoot{flex:none;display:flex;justify-content:center;padding-top:2px}
+.pnum{min-width:54px;height:22px;border:1px solid #c9a24a;border-radius:999px;display:flex;align-items:center;
+  justify-content:center;font-size:12px;color:#6b5836;background:#fdf8ea}
+/* الشيت */
+.scrim{position:fixed;inset:0;background:#23180c;opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:70}
+.scrim.on{opacity:.42;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--paper);
+  border-top:2px solid var(--gold);border-radius:18px 18px 0 0;box-shadow:0 -8px 28px #2b1a0c33;
+  transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+  padding-bottom:calc(10px + env(safe-area-inset-bottom));max-height:78vh;overflow:auto}
+.sheet.on{transform:translateY(0)}
+.sh-grip{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:4px;border-radius:9px;background:#d9c9a5}
+.sh-hd{display:flex;align-items:center;gap:10px;padding:14px 14px 8px;border-bottom:1px solid #e3d6b8}
+.sh-t{flex:1;font-size:15.5px;font-weight:700}
+.sh-x{width:30px;height:30px;border-radius:9px;border:1px solid #d9c9a5;background:#fff;color:var(--ink);
+  display:grid;place-items:center;font-size:15px;line-height:1;cursor:pointer;padding:0}
+.sh-body{padding:8px 12px 4px}
+.row{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:14px;background:#fff;
+  border:1px solid #eadfc4;margin-bottom:9px;cursor:pointer}
+.row:active{background:#fbf3df}
+.row .ic{flex:none;width:34px;height:34px;border-radius:10px;background:#f6efdc;border:1px solid #e3d6b8;
+  display:grid;place-items:center;color:#8a6f33;font-size:16px}
+.row .tx{flex:1;min-width:0}
+.row .t{font-size:14.5px;font-weight:700;display:block}
+.row .s{font-size:11.5px;color:#8a7a5c;margin-top:2px;display:block}
+.row .go{color:#b6a383;font-size:15px}
+.row .seg{display:flex;border:1px solid #d9c9a5;border-radius:9px;overflow:hidden}
+.row .seg b{font-size:11.5px;font-weight:700;padding:5px 9px;color:#8a7a5c;background:#fff}
+.row .seg b.on{background:#f0e3c2;color:#4a2614}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,14px);z-index:90;background:#3a2a18;color:#fdf8ea;
+  font-size:12.5px;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:.95;transform:translate(-50%,0)}
+</style></head>
+<body>
+<div class="ms-bar">
+  <button class="ms-btn" id="btnMenu" aria-label="أدوات المصحف">&#9776;</button>
+  <div class="ms-mid">
+    <span class="ms-juz">الجزء الثلاثون</span>
+    <span class="ms-orn">&#10022;</span>
+    <span class="ms-surahs">العاديات · القارعة · التكاثر</span>
+  </div>
+  <button class="ms-btn" id="btnBack" aria-label="رجوع">&#8249;</button>
+</div>
+
+<div class="stage"><div class="paper">
+  <div class="lines" id="lines">
+<div class="ln"><span class="wd">ﭑ</span><span class="wd">ﭖ</span><span class="wd">ﭒ</span><span class="wd">ﭗ</span><span class="wd">ﭓ</span><span class="wd">ﭘ</span><span class="wd">ﭔ</span><span class="wd">ﭙ</span><span class="wd">ﭕ</span><span class="wd">ﭚ</span><span class="wd">ﭛ</span></div>
+<div class="ln hdr"><span class="sname">سُورَةُ ٱلْقَارِعَةِ</span></div>
+<div class="ln bs"><span class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span></div>
+<div class="ln"><span class="wd">ﭜ</span><span class="wd">ﭞ</span><span class="wd">ﭡ</span><span class="wd">ﭝ</span><span class="wd">ﭟ</span><span class="wd">ﭢ</span><span class="wd">ﭠ</span><span class="wd">ﭣ</span><span class="wd">ﭤ</span></div>
+<div class="ln"><span class="wd">ﭦ</span><span class="wd">ﭧ</span><span class="wd">ﭨ</span><span class="wd">ﭩ</span><span class="wd">ﭥ</span><span class="wd">ﭪ</span><span class="wd">ﭫ</span></div>
+<div class="ln"><span class="wd">ﭬ</span><span class="wd">ﭱ</span><span class="wd">ﭭ</span><span class="wd">ﭮ</span><span class="wd">ﭯ</span><span class="wd">ﭰ</span></div>
+<div class="ln"><span class="wd">ﭶ</span><span class="wd">ﭲ</span><span class="wd">ﭷ</span><span class="wd">ﭳ</span><span class="wd">ﭸ</span><span class="wd">ﭴ</span><span class="wd">ﭹ</span><span class="wd">ﭵ</span></div>
+<div class="ln"><span class="wd">ﭻ</span><span class="wd">ﮀ</span><span class="wd">ﭼ</span><span class="wd">ﮁ</span><span class="wd">ﭽ</span><span class="wd">ﭾ</span><span class="wd">ﭺ</span><span class="wd">ﭿ</span></div>
+<div class="ln"><span class="wd">ﮃ</span><span class="wd">ﮈ</span><span class="wd">ﮄ</span><span class="wd">ﮉ</span><span class="wd">ﮂ</span><span class="wd">ﮅ</span><span class="wd">ﮊ</span><span class="wd">ﮆ</span><span class="wd">ﮇ</span></div>
+<div class="ln hdr"><span class="sname">سُورَةُ ٱلتَّكَاثُرِ</span></div>
+<div class="ln bs"><span class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span></div>
+<div class="ln"><span class="wd">ﮋ</span><span class="wd">ﮎ</span><span class="wd">ﮒ</span><span class="wd">ﮌ</span><span class="wd">ﮏ</span><span class="wd">ﮓ</span><span class="wd">ﮍ</span><span class="wd">ﮐ</span><span class="wd">ﮑ</span></div>
+<div class="ln"><span class="wd">ﮖ</span><span class="wd">ﮛ</span><span class="wd">ﮗ</span><span class="wd">ﮜ</span><span class="wd">ﮔ</span><span class="wd">ﮘ</span><span class="wd">ﮝ</span><span class="wd">ﮕ</span><span class="wd">ﮙ</span><span class="wd">ﮚ</span></div>
+<div class="ln"><span class="wd">ﮡ</span><span class="wd">ﮤ</span><span class="wd">ﮢ</span><span class="wd">ﮥ</span><span class="wd">ﮣ</span><span class="wd">ﮞ</span><span class="wd">ﮟ</span><span class="wd">ﮠ</span></div>
+<div class="ln"><span class="wd">ﮩ</span><span class="wd">ﮪ</span><span class="wd">ﮦ</span><span class="wd">ﮫ</span><span class="wd">ﮧ</span><span class="wd">ﮬ</span><span class="wd">ﮨ</span><span class="wd">ﮭ</span><span class="wd">ﮮ</span></div>
+  </div>
+  <div class="pfoot"><span class="pnum">٦٠٠</span></div>
+</div></div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="أدوات المصحف">
+  <div class="sh-grip"></div>
+  <div class="sh-hd"><span class="sh-t">أدوات المصحف</span><button class="sh-x" id="btnClose" aria-label="إغلاق">&#10005;</button></div>
+  <div class="sh-body">
+    <div class="row" data-act="index"><span class="ic">&#9783;</span><span class="tx"><span class="t">فهرس السور</span><span class="s">١١٤ سورة · اضغط للانتقال</span></span><span class="go">&#8249;</span></div>
+    <div class="row" data-act="search"><span class="ic">&#9906;</span><span class="tx"><span class="t">بحث في المصحف</span><span class="s">بالكلمة أو بجزء من الآية</span></span><span class="go">&#8249;</span></div>
+    <div class="row" data-act="mode"><span class="ic">&#9635;</span><span class="tx"><span class="t">طريقة العرض</span><span class="s">خط الصفحة أو صور الصفحات</span></span><span class="seg"><b class="on" data-m="qcf">خط الصفحة</b><b data-m="img">صوري</b></span></div>
+    <div class="row" data-act="settings"><span class="ic">&#9881;</span><span class="tx"><span class="t">إعدادات المصحف</span><span class="s">حجم الخط · الوضع الليلي · العلامة</span></span><span class="go">&#8249;</span></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var sheet=document.getElementById('sheet'),scrim=document.getElementById('scrim'),
+      toast=document.getElementById('toast'),tt=null;
+  function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1600)}
+  function openS(){sheet.classList.add('on');scrim.classList.add('on')}
+  function closeS(){sheet.classList.remove('on');scrim.classList.remove('on')}
+  function isOpen(){return sheet.classList.contains('on')}
+  function goBack(){ if(isOpen()){closeS();return} if(history.length>1)history.back(); else say('الرجوع للرئيسية') }
+  document.getElementById('btnMenu').onclick=openS;
+  document.getElementById('btnClose').onclick=closeS;
+  scrim.onclick=closeS;
+  document.getElementById('btnBack').onclick=goBack;
+  document.querySelectorAll('.row').forEach(function(r){
+    r.onclick=function(e){
+      var act=r.getAttribute('data-act');
+      if(act==='mode'){ var b=e.target.closest('[data-m]');
+        if(b){ r.querySelectorAll('.seg b').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
+          say(b.getAttribute('data-m')==='qcf'?'خط الصفحة (QCF)':'صور الصفحات'); return; } }
+      if(act==='index')return say('فهرس السور — جوه التطبيق');
+      if(act==='search')return say('بحث المصحف — جوه التطبيق');
+      if(act==='settings')return say('إعدادات المصحف — جوه التطبيق');
+    };
+  });
+  /* ملاءمة الخط: نكبر لحد ما أوسع سطر يساوي عرض الورقة */
+  function fit(){
+    var box=document.getElementById('lines');
+    if(!box)return;
+    var w=box.clientWidth, lns=box.querySelectorAll('.ln');
+    if(!w||!lns.length)return;
+    var probe=20,max=0;
+    box.querySelectorAll('.wd').forEach(function(el){ el.style.fontSize=probe+'px'; });
+    lns.forEach(function(l){
+      if(l.querySelector('.sname')||l.querySelector('.bsm'))return;
+      var ww=l.scrollWidth;
+      if(ww>max)max=ww;
+    });
+    if(!max)return;
+    var fs=probe*(w-2)/max;
+    fs=Math.max(10,Math.min(fs,44));
+    box.querySelectorAll('.wd').forEach(function(el){ el.style.fontSize=fs.toFixed(2)+'px'; });
+    box.querySelectorAll('.ln.hdr .sname').forEach(function(el){ el.style.fontSize=(fs*0.8).toFixed(2)+'px'; });
+    box.querySelectorAll('.ln.bs .bsm').forEach(function(el){ el.style.fontSize=(fs*0.62).toFixed(2)+'px'; });
+  }
+  function start(){
+    if(document.fonts&&document.fonts.load){
+      Promise.all([document.fonts.load('20px QCF600'),document.fonts.load('20px QCFBSML')]).then(fit).catch(fit);
+      if(document.fonts.ready)document.fonts.ready.then(fit);
+    } else fit();
+    setTimeout(fit,300); setTimeout(fit,1200);
+    window.addEventListener('resize',fit);
+    window.addEventListener('orientationchange',function(){setTimeout(fit,250)});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start); else start();
+  window.addEventListener('popstate',function(){ if(isOpen()){closeS();history.pushState({p:1},'')} });
+  var y0=0,x0=0,down=false;
+  sheet.addEventListener('touchstart',function(e){if(e.touches.length!==1)return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;down=true},{passive:true});
+  sheet.addEventListener('touchmove',function(e){ if(!down||e.touches.length!==1)return;
+    var dy=e.touches[0].clientY-y0,dx=e.touches[0].clientX-x0;
+    if(Math.abs(dx)>Math.abs(dy)){e.stopPropagation();return}
+    if(dy>0){sheet.style.transform='translateY('+dy+'px)';e.preventDefault()} },{passive:false});
+  sheet.addEventListener('touchend',function(e){ if(!down)return;down=false;
+    var dy=e.changedTouches[0].clientY-y0; sheet.style.transform=''; if(dy>70)closeS(); },{passive:true});
+})();
+</script>
+</body></html>
