@@ -853,16 +853,46 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       }
     }).catch(function(){});
   }
-  var RADIO = null, radioAudio = null, radioCur = -1;
-  function stopRadio(){ if(radioAudio){ try{ radioAudio.pause(); }catch(e){} } radioCur = -1; }
+  var RADIO = null, radioAudio = null, radioCur = -1, radioGen = 0, radioState = 'idle', radioRepaint = null;
+  function radioEl(){
+    if(!radioAudio){
+      radioAudio = new Audio();
+      radioAudio.preload = 'auto';
+      try{ radioAudio.setAttribute('playsinline',''); }catch(e){}
+      radioAudio.addEventListener('playing', function(){ if(radioCur >= 0){ radioState = 'playing'; if(radioRepaint) radioRepaint(); } });
+      radioAudio.addEventListener('waiting', function(){ if(radioCur >= 0){ radioState = 'loading'; if(radioRepaint) radioRepaint(); } });
+      radioAudio.addEventListener('stalled', function(){ if(radioCur >= 0 && radioState !== 'playing'){ radioState = 'loading'; if(radioRepaint) radioRepaint(); } });
+      radioAudio.addEventListener('error', function(){ if(radioCur >= 0){ radioCur = -1; radioState = 'idle'; toast('البث ما اشتغلش، جرّب محطة تانية'); if(radioRepaint) radioRepaint(); } });
+    }
+    return radioAudio;
+  }
+  function stopRadio(){
+    radioGen++;
+    radioCur = -1; radioState = 'idle';
+    if(radioAudio){
+      try{ radioAudio.pause(); }catch(e){}
+      try{ radioAudio.removeAttribute('src'); radioAudio.load(); }catch(e){}
+    }
+  }
   function playRadio(i, repaint){
-    if(!radioAudio){ radioAudio = new Audio(); radioAudio.preload = 'none'; }
-    if(radioCur === i){ stopRadio(); if(repaint) repaint(); return; }
-    radioCur = i;
-    radioAudio.src = RADIO.stations[i].url;
-    var p = radioAudio.play();
-    if(p && p.catch) p.catch(function(){ toast('البث ما اشتغلش، جرّب محطة تانية'); radioCur = -1; if(repaint) repaint(); });
-    if(repaint) repaint();
+    if(repaint) radioRepaint = repaint;
+    var a = radioEl();
+    if(radioCur === i){ stopRadio(); if(radioRepaint) radioRepaint(); return; }
+    radioGen++;
+    var gen = radioGen;
+    radioCur = i; radioState = 'loading';
+    if(radioRepaint) radioRepaint();
+    try{ a.src = RADIO.stations[i].url; a.load(); }catch(e){}
+    var p = a.play();
+    if(p && p.then) p.then(function(){
+      if(gen !== radioGen){ try{ a.pause(); }catch(e){} return; }
+      radioState = 'playing'; if(radioRepaint) radioRepaint();
+    }).catch(function(){
+      if(gen !== radioGen) return;
+      radioCur = -1; radioState = 'idle';
+      toast('البث ما اشتغلش، جرّب محطة تانية'); if(radioRepaint) radioRepaint();
+    });
+    if(radioRepaint) radioRepaint();
   }
   function openRadio(){
     var back = libSheet(
@@ -878,7 +908,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       list.innerHTML = RADIO.stations.map(function(st, i){
         return '<button type="button" class="rd-card' + (i === radioCur ? ' on' : '') + '" data-i="' + i + '">'
           + '<span class="rd-t"><b>' + st.name + '</b><small>' + (st.cat || '') + '</small></span>'
-          + '<i>' + (i === radioCur ? 'بيشتغل الآن' : 'تشغيل') + '</i></button>';
+          + '<i>' + (i === radioCur ? (radioState === 'playing' ? 'بيشتغل الآن' : 'بيبدأ…') : 'تشغيل') + '</i></button>';
       }).join('');
       list.querySelectorAll('.rd-card').forEach(function(b){
         b.onclick = function(){ playRadio(+b.getAttribute('data-i'), paint); };
