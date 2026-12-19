@@ -49,11 +49,11 @@
       /* علامة الآية: وردة */
       '.dp .amal-end i.orn{filter:drop-shadow(0 0 1px #a58a52)}',
       /* ---- إطار اسم السورة: مستطيل مزدوج + زخرفة أركان + خط المصحف ---- */
-      '.dp .amal-sbanner span,.amal-sbanner span{',
-      'position:relative!important;height:44px!important;line-height:42px!important;',
+      'body .dp .amal-lp .amal-sbanner span,body .amal-sbanner span{',
+      'position:relative!important;height:50px!important;line-height:48px!important;',
       'border:1.4px solid #8d7456!important;border-radius:2px!important;',
       'box-shadow:inset 0 0 0 3px #fdf8ea,inset 0 0 0 4.2px #c0a06a,inset 0 0 0 5.6px #fdf8ea!important;',
-      'font-family:AmalQuran,serif!important;font-weight:400!important;font-size:26px!important;',
+      'font-family:AmalQuran,serif!important;font-weight:400!important;font-size:29px!important;',
       'letter-spacing:.2px;-webkit-text-stroke:0!important;color:#4a2614!important;',
       'background-color:#fdf8ea!important;background-repeat:no-repeat!important;',
       'background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 20 20\'%3E%3Cg fill=\'none\' stroke=\'%238d7456\' stroke-width=\'1.1\'%3E%3Cpath d=\'M1.5 10c4.2-1.1 7.4-4.3 8.5-8.5 1.1 4.2 4.3 7.4 8.5 8.5-4.2 1.1-7.4 4.3-8.5 8.5-1.1-4.2-4.3-7.4-8.5-8.5z\'/%3E%3Ccircle cx=\'10\' cy=\'10\' r=\'2.1\'/%3E%3C/g%3E%3C/svg%3E")!important;',
