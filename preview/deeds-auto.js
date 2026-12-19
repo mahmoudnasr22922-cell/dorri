@@ -170,14 +170,16 @@
     var list = card.querySelector('[data-list]');
     if (list) {
       var html = '';
-      ids.forEach(function (id) {
-        var on = done.indexOf(id) >= 0;
-        var auto = AUTO[id] ? ' <i class="da-auto">تلقائي</i>' : '';
-        html += '<button type="button" class="da-row' + (on ? ' on' : '') + '" data-do="' + id + '">' +
-          '<span class="da-chk">' + (on ? '✓' : '') + '</span>' +
-          '<span class="da-name">' + titleOf(id) + auto + '</span></button>';
-      });
-      list.innerHTML = html;
+      if (!p.length) {
+        html = '<div class="da-done">خلّصت كل حاجة النهاردة — تقبّل الله</div>';
+      } else {
+        p.forEach(function (id) {
+          var auto = AUTO[id] ? ' data-auto="1"' : '';
+          html += '<button type="button" class="da-chip"' + auto + ' data-do="' + id + '">' +
+            '<span class="da-chk"></span><span>' + titleOf(id) + '</span></button>';
+        });
+      }
+      if (list.innerHTML !== html) list.innerHTML = html;
     }
     var ti = card.querySelector('[data-time]');
     if (ti && ti.value !== c.time) ti.value = c.time;
@@ -212,7 +214,11 @@
       '.da-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}',
       '.da-ttl{font-weight:800;font-size:14px;color:var(--ink,#1b4a38)}',
       '.da-sub{font-size:11.5px;color:var(--sub,#6d8a78)}',
-      '.da-list{display:flex;flex-direction:column;gap:4px}',
+      '.da-list{display:flex;flex-wrap:wrap;gap:6px}',
+      '.da-done{font-size:12.5px;color:var(--sub,#6d8a78);padding:4px 2px}',
+      '.da-chip{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--hair,#e2e8e0);border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;color:var(--ink,#1b4a38);cursor:pointer}',
+      '.da-chip[data-auto]::after{content:"· تلقائي";font-size:9px;color:var(--sub,#6d8a78);opacity:.85}',
+      '.da-chip .da-chk{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--dim,#c9d8cd);flex:0 0 auto}',
       '.da-row{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;padding:7px 2px;font:inherit;font-size:13.5px;color:var(--ink,#1b4a38);text-align:start;cursor:pointer}',
       '.da-row .da-chk{width:20px;height:20px;border-radius:50%;border:1.6px solid var(--dim,#c9d8cd);display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex:0 0 auto}',
       '.da-row.on .da-chk{background:var(--c,#c9a24a);border-color:var(--c,#c9a24a)}',
