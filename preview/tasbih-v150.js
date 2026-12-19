@@ -45,6 +45,7 @@
   function fxWrite(o) { try { localStorage.setItem('amal.fx.v1', JSON.stringify(o)); } catch (e) {} }
 
   var S = load();
+  var DONE_AT = 0;
   function load() {
     var o = { shape: 'ring', color: 'zumurrud', target: '33', dhikr: 0, c: {}, cy: {}, total: 0, day: dayKey(), haptic: true, sound: true };
     try { var j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j) for (var k in o) if (j[k] !== undefined && j[k] !== null) o[k] = j[k]; } catch (e) {}
@@ -81,7 +82,7 @@
     var st = document.createElement('style'); st.id = 'dt-css';
     st.textContent = [
       'html.dt-on,html.dt-on body{background:var(--dt-bg,#e3ede5)!important}',
-      '#dt-host{--ink:' + INK + ';--water:' + WATER + ';--gold:' + GOLD + ';--c:' + GOLD + ';--bg:' + BG + ';--chip:#fbfdfa;--sub:#6d8a78;--dim:#cddcd1;--ringtrack:#dfe8e0;--card:#ffffff;--hair:rgba(27,74,56,.08);background:var(--bg);min-height:100dvh;margin:0 -16px -24px;padding:0 0 22px;direction:rtl;display:flex;flex-direction:column;font-family:AmalUI,Cairo,system-ui,sans-serif;color:var(--ink);}',
+      '#dt-host{--ink:' + INK + ';--water:' + WATER + ';--gold:' + GOLD + ';--c:' + GOLD + ';--bg:' + BG + ';--chip:#fbfdfa;--sub:#6d8a78;--dim:#cddcd1;--ringtrack:#dfe8e0;--card:#ffffff;--hair:rgba(27,74,56,.08);background:var(--bg);box-sizing:border-box;min-height:100dvh;margin:0 -16px -24px;padding:0 0 22px;direction:rtl;display:flex;flex-direction:column;font-family:AmalUI,Cairo,system-ui,sans-serif;color:var(--ink);}',
       '#dt-host.dt-dark{--ink:#e8f2ea;--sub:#9dbdab;--dim:rgba(255,255,255,.17);--ringtrack:rgba(255,255,255,.15);--chip:rgba(255,255,255,.10)}',
       '#dt-host *{box-sizing:border-box}',
       '#dt-host .dt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 2px}',
@@ -109,7 +110,7 @@
       '#dt-host .dt-foot{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 20px 0;font-size:12px;color:var(--sub)}',
       '#dt-host .dt-foot b{color:var(--ink);font-size:13.5px;font-weight:800}',
       '#dt-host .dt-rst{border:0;background:transparent;color:var(--sub);font:inherit;font-size:11.5px;padding:6px 2px;text-decoration:underline;opacity:.85}',
-      '#dt-host .dt-msg{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:12px;color:var(--gold);font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none}',
+      '#dt-host .dt-msg{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-size:12px;color:var(--gold);font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none}',
       '#dt-host .dt-msg.on{opacity:1}',
       /* wave */
       '#dt-host .dt-hair{fill:none;stroke:var(--hair)!important;stroke-width:1}',
@@ -360,14 +361,16 @@
       petals[q].style.transform = 'scale(' + (on ? 1 : 0.62) + ')';
     }
     var cut = stageEl.querySelector('[data-cut]');
-    if (cut) cut.setAttribute('cx', (50 + 6 + p * 46).toFixed(1));
+    var pm = (S.shape === 'moon' && DONE_AT && (Date.now() - DONE_AT) < 3000) ? 1 : p;
+    if (cut) cut.setAttribute('cx', (50 + 6 + pm * 46).toFixed(1));
     var pdots = stageEl.querySelectorAll('[data-pdots] i');
     for (var d = 0; d < pdots.length; d++) {
       pdots[d].classList.toggle('on', d < n);
       pdots[d].classList.toggle('cur', d === n);
     }
+    var dn = (DONE_AT && (Date.now() - DONE_AT) < 3000) ? g : n;
     var nums = stageEl.querySelectorAll('[data-num]');
-    for (var k = 0; k < nums.length; k++) nums[k].textContent = ar(n);
+    for (var k = 0; k < nums.length; k++) nums[k].textContent = ar(dn);
     var subs = stageEl.querySelectorAll('[data-sub]');
     for (var m = 0; m < subs.length; m++) subs[m].textContent = 'من ' + ar(g);
     var cap = stageEl.querySelector('[data-cap]');
@@ -407,11 +410,11 @@
     if (S.day !== dayKey()) { S.day = dayKey(); S.total = 0; S.c = {}; S.cy = {}; }
     var g = goal(), n = num() + 1, done = false;
     S.total++;
-    if (S.target !== 'open' && n >= g) { S.c[S.dhikr] = 0; S.cy[S.dhikr] = cyc() + 1; done = true; }
+    if (S.target !== 'open' && n >= g) { S.c[S.dhikr] = 0; S.cy[S.dhikr] = cyc() + 1; done = true; DONE_AT = Date.now(); }
     else S.c[S.dhikr] = n;
     save();
     click(); buzz(done ? 200 : 9);
-    if (done) flash('تمّت الدورة — تقبّل الله منك');
+    if (done) { flash('تمّت الدورة — تقبّل الله منك'); setTimeout(function () { if (stageEl) paint(); }, 3060); }
     if (stageEl) {
       stageEl.classList.add('tap');
       setTimeout(function () { if (stageEl) stageEl.classList.remove('tap'); }, 110);
