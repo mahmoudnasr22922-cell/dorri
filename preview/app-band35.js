@@ -18,7 +18,7 @@
     var sc=h/SH;
     var e=document.createElement('span');
     e.className='ms-name';
-    e.style.cssText='display:inline-block;height:'+h+'px;width:'+Math.round(rec.w*sc)+'px;background-image:url('+SP+');background-repeat:no-repeat;background-size:'+Math.round(SW*sc)+'px '+Math.round(ST*sc)+'px;background-position:0 '+Math.round(-rec.y*sc)+'px';
+    var _w=Math.round(rec.w*sc);e.style.cssText='display:inline-block;height:'+h+'px;width:'+_w+'px;min-width:'+_w+'px;flex:0 0 auto;background-image:url('+SP+');background-repeat:no-repeat;background-size:'+Math.round(SW*sc)+'px '+Math.round(ST*sc)+'px;background-position:0 '+Math.round(-rec.y*sc)+'px';
     return e;
   }
   function mk(tag,cls){var e=document.createElement(tag);if(cls)e.className=cls;return e;}
