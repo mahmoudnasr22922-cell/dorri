@@ -43,5 +43,8 @@ body button[style*="z-index: 99999"]{top:auto!important;bottom:calc(var(--safe-b
 body .amal-mushaf .amal-scroll > .amal-note{display:none!important}
 
 /* printed surah name images */
-body .dp-hd .ms-strip span.ms-name{height:20px!important;display:inline-block!important;vertical-align:middle!important;border:0!important;background-color:transparent!important;flex:none!important}
-body .amal-mushaf .amal-sbanner span.ms-name{display:inline-block!important;vertical-align:middle!important;height:20px!important;position:relative!important;top:3px!important}
+body .dp-hd .ms-strip span.ms-name{height:33px!important;display:inline-block!important;vertical-align:middle!important;border:0!important;background-color:transparent!important;flex:none!important}
+body .amal-mushaf .amal-sbanner span.ms-name{display:inline-block!important;vertical-align:middle!important;height:33px!important;position:relative!important;top:3px!important}
+
+body .dp-hd .ms-strip span.ms-surahs{display:flex!important;align-items:center!important;justify-content:center!important;padding:0 10px!important}
+body .dp-hd .ms-strip span.ms-surahs>span.ms-name{margin:0 auto!important}
