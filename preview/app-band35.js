@@ -51,7 +51,13 @@
     b.setAttribute('data-name35','1');
     sp.textContent=''; sp.appendChild(im);
   }
-  function scan(){var a=document.querySelectorAll('.dp-hd');for(var i=0;i<a.length;i++)build(a[i]);cartouche();}
+  function upgrade(hd){
+    var su=hd.querySelector('.ms-surahs');
+    if(!su||su.querySelector('.ms-name'))return;
+    var im=nameEl(su.textContent,20);
+    if(im){su.textContent='';su.appendChild(im);}
+  }
+  function scan(){var a=document.querySelectorAll('.dp-hd');for(var i=0;i<a.length;i++){build(a[i]);upgrade(a[i]);}cartouche();}
   var t=null;
   var mo=new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;scan();},50);});
   function start(){scan();mo.observe(document.body,{childList:true,subtree:true});}
