@@ -965,20 +965,26 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
     else fetch('./assets/podcast.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.groups) PODCAST = d; paint(); }).catch(function(){ paint(); });
   }
   var SAHABA = null, STORIES = null;
-  
-   window.__fillLibCounts = function fillLibCounts(){
+  function fillLibCounts(){
      try{
        var els = document.querySelectorAll('small[data-c]');
        if(!els.length) return;
-       var people = (STORIES && STORIES.people) || [];
-       for(var i=0;i<els.length;i++){
-         var el = els[i], g = el.getAttribute('data-c'), u = el.getAttribute('data-u') || '';
-         var n = 0;
-         for(var j=0;j<people.length;j++){ if(groupOf(people[j]) === g) n++; }
-         if(n) el.textContent = num(n) + u;
-       }
+       var apply = function(people){
+         for(var i=0;i<els.length;i++){
+           var el = els[i], g = el.getAttribute('data-c'), u = el.getAttribute('data-u') || '';
+           var n = 0;
+           for(var j2=0;j2<people.length;j2++){ if(groupOf(people[j2]) === g) n++; }
+           if(n) el.textContent = num(n) + u;
+         }
+       };
+       if(window.__libPeople) return apply(window.__libPeople);
+       if(STORIES && STORIES.people && STORIES.people.length){ window.__libPeople = STORIES.people; return apply(STORIES.people); }
+       fetch('./assets/stories.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+         if(d && d.people){ window.__libPeople = d.people; if(!STORIES) STORIES = d; apply(d.people); }
+       }).catch(function(){});
      }catch(e){}
-   };
+   }
+   window.__fillLibCounts = fillLibCounts;
    function groupOf(p){
     var t = (p && p.tag) ? p.tag : '';
     if(t.indexOf('آل البيت') > -1) return 'آل البيت';
@@ -1043,7 +1049,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
       var sb2 = back.querySelector('.sb2');
       if(sb2) sb2.textContent = (STORIES && STORIES.people ? num(STORIES.people.length) + ' شخصًا · ' : '') + (SAHABA && SAHABA.cards ? num(SAHABA.cards.length) + ' بطاقة' : '');
     }
-    fetch('./assets/stories.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.people){ STORIES = d; fillLibCounts(); } }).catch(function(){}).then(function(){
+    fetch('./assets/stories.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.people) STORIES = d; }).catch(function(){}).then(function(){
       return fetch('./assets/sahaba.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.cards) SAHABA = d; }).catch(function(){});
     }).then(paint).catch(paint);
   }
