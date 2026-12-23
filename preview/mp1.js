@@ -801,7 +801,7 @@ function planHTML(){
   var todayPages=p.log[today]||0, done=todayPages>=p.daily;
   var streak=kpStreak(p);
   var week=kpWeek();
-  var KH_BG='background:linear-gradient(180deg,rgba(1,115,56,.45) 0%,rgba(125,196,171,.30) 30%,rgba(145,195,171,.18) 56%,rgba(209,227,217,.74) 100%),url("assets/mosque-khatma.jpg") center/cover no-repeat #85c1ad;';
+  var KH_BG='background:linear-gradient(180deg,rgba(1,115,56,.45) 0%,rgba(125,196,171,.30) 30%,rgba(145,195,171,.18) 56%,rgba(209,227,217,.74) 100%),url(assets/mosque-khatma.jpg) center/cover no-repeat #85c1ad;';
   var h='';
   /* الكارت الكبير */
   h+='<div style="position:relative;overflow:hidden;border-radius:24px;min-height:340px;display:flex;flex-direction:column;color:#fff;box-shadow:0 10px 26px #01733826;'+KH_BG+'">'
