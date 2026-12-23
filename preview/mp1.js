@@ -821,7 +821,7 @@ function planHTML(){
    +'<span style="margin-inline-start:auto;font-size:16px;font-weight:700;color:#0b3a29;opacity:.9;letter-spacing:1px;text-shadow:0 1px 8px #ffffffdd">\u2026</span>'
    +'</div>'
    +'<div style="margin-top:auto;text-align:right">'
-   +'<b style="display:block;font-size:46px;line-height:1.02;font-weight:800;color:#017338;letter-spacing:0;margin:0 0 8px;'+KH_NUM+'">'+NUM(ar(pct))+NUM('\u066a')+'</b>'
+   +'<b style="display:block;font-size:46px;line-height:1.02;font-weight:800;color:#017338;letter-spacing:0;margin:0 0 8px;'+KH_NUM+'">'+NUM(ar(pct))+NUM('%')+'</b>'
    +'<div style="height:6px;width:34%;margin:0 0 10px auto;border-radius:6px;background:#cfe9df;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(pct,1)+'%;border-radius:6px;background:#017338"></i></div>'
    +(virtual?'<b style="display:block;font-size:18px;font-weight:800;color:#0b3a29;'+KH_NUM+'">لسه ما بدأتش</b>':'<b style="display:block;font-size:18px;font-weight:800;color:#0b3a29;'+KH_NUM+'">بقي '+NUM(ar(left))+' يوم</b>')
    +'<b style="display:block;font-size:12px;font-weight:600;color:#4f7a6b;margin-top:3px;'+KH_NUM+'">متقدم '+NUM(ar(pages))+' صفحة</b>'
@@ -1529,7 +1529,7 @@ function showH2(on,silent){
 function mountH2(){
   h2CSS();
   var m=document.querySelector('.amal-main');
-  if(!m){ if(!h2.retry){ h2.retry=setTimeout(function(){ h2.retry=null; try{ mountH2(); }catch(e){} },700); } return; }
+  if(!m){ if(!h2.retry){ h2.retry=setInterval(function(){ if(document.querySelector('.amal-main')){ clearInterval(h2.retry); h2.retry=null; try{ mountH2(); }catch(e){} } },500); } return; }
   m.style.position='relative';
   if(!h2.el){ h2.el=elt('div'); h2.el.id='mp-h2'; }
   if(!h2.el.parentNode) m.appendChild(h2.el);
