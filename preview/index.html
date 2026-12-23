@@ -819,7 +819,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
 
   // ---------- library ----------
   var SEERAH = null;
-  function libSheet(html){ return sheet(html); }
+  function libSheet(html){ var __r = sheet(html); if(window.__fillLibCounts) setTimeout(window.__fillLibCounts, 0); return __r; }
   function libHome(){
     var back = libSheet(
       '<div class="tad-head"><div><b>المكتبة</b><small>سيرة، صحابة، بودكاست، راديو</small></div>'
@@ -966,7 +966,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
   }
   var SAHABA = null, STORIES = null;
   
-   function fillLibCounts(){
+   window.__fillLibCounts = function fillLibCounts(){
      try{
        var els = document.querySelectorAll('small[data-c]');
        if(!els.length) return;
@@ -978,7 +978,7 @@ t.onclick=function(e){e.stopPropagation();var m=document.getElementById('mdt');i
          if(n) el.textContent = num(n) + u;
        }
      }catch(e){}
-   }
+   };
    function groupOf(p){
     var t = (p && p.tag) ? p.tag : '';
     if(t.indexOf('آل البيت') > -1) return 'آل البيت';
