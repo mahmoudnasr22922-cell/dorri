@@ -9,20 +9,24 @@ function $(s,r){ return (r||document).querySelector(s); }
 function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
 function elt(t,c,h){ var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; }
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+var DIAC=/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g;
+function norm(s){ return String(s==null?'':s).replace(DIAC,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' '); }
 function mb(n){ return ar((n/1048576).toFixed(1))+' م.ب'; }
 function store(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
 function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 
 /* ===================== البيانات ===================== */
-var CDN='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
+var CDN='https://cdn.jsdelivr.net/gh/AhmedBaset/hadith-json@main/db/by_book/the_9_books/';
 var BOOKS=[
- {id:'bukhari', name:'صحيح البخاري',      size:9409647},
- {id:'muslim',  name:'صحيح مسلم',          size:8329204},
- {id:'abudawud',name:'سنن أبي داود',       size:6623115},
- {id:'tirmidhi',name:'سنن الترمذي',        size:6583667},
- {id:'nasai',   name:'سنن النسائي',        size:6447219},
- {id:'ibnmajah',name:'سنن ابن ماجه',       size:4971752},
- {id:'malik',   name:'موطأ مالك',          size:2008602}
+ {id:'bukhari', name:'صحيح البخاري', size:12751095},
+ {id:'muslim',  name:'صحيح مسلم',   size:11453925},
+ {id:'abudawud',name:'سنن أبي داود', size:7876864},
+ {id:'tirmidhi',name:'سنن الترمذي',  size:7660980},
+ {id:'nasai',   name:'سنن النسائي',  size:7886743},
+ {id:'ibnmajah',name:'سنن ابن ماجه', size:5723666},
+ {id:'malik',   name:'موطأ مالك',    size:3266633},
+ {id:'ahmed',   name:'مسند أحمد',    size:2377018},
+ {id:'darimi',  name:'سنن الدارمي',  size:3054859}
 ];
 var TFS=[
  {slug:'ar-tafsir-al-mukhtasar', name:'المختصر في التفسير', by:'مركز تفسير للدراسات القرآنية', size:2258310},
@@ -138,6 +142,7 @@ var CSS=''
 +'#mp2-ov .mp2-txt{background:#fff;border:1px solid var(--mp2-line,#e6d9bf);border-radius:14px;padding:13px 14px;font-size:15px;line-height:2;color:#2f2415;white-space:pre-wrap}'
 +'#mp2-ov .mp2-hd-item{border-bottom:1px dashed var(--mp2-line,#e6d9bf);padding:11px 2px;font-size:14.5px;line-height:2;color:#2f2415}'
 +'#mp2-ov .mp2-hd-item .n{display:inline-block;min-width:34px;font-size:11px;color:#a08b62}'
++'#mp2-ov .mp2-chap{font-size:12.5px;font-weight:700;color:#7d6a4a;background:#f3ecdc;border-radius:9px;padding:6px 10px;margin:14px 0 6px}'
 +'#mp2-ov .mp2-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}'
 +'#mp2-ov .mp2-sq{border:1px solid var(--mp2-line,#e6d9bf);background:#fff;border-radius:11px;padding:8px 4px;font-family:inherit;font-size:11.5px;color:var(--mp2-ink,#3a2c1c);text-align:center;line-height:1.5;position:relative;min-height:52px}'
 +'#mp2-ov .mp2-sq.off{background:#f6f0e3;border-color:#e0d3b6}'
@@ -198,7 +203,7 @@ function injectLibCards(){
     b.onclick=function(e){ e.preventDefault(); e.stopPropagation(); if(key==='books') booksScreen(); else if(key==='tf') tfScreen(); else recScreen(); };
     return b;
   };
-  var cards=[mk('books','حد','الكتب التسعة','٧ كتب حديث تتحمّل وتشتغل أوفلاين'),
+  var cards=[mk('books','حد','الكتب التسعة','٩ كتب حديث تتحمّل وتشتغل أوفلاين'),
              mk('tf','فسر','التفاسير','٩ تفاسير، تحميل سورة سورة'),
              mk('rec','صوت','القُرّاء','٢٤٦ قارئ · تحميل السور')];
   for(var i=cards.length-1;i>=0;i--) list.insertBefore(cards[i], list.firstChild);
@@ -213,7 +218,7 @@ function watchLib(){
 /* ===================== الكتب التسعة ===================== */
 function booksScreen(){
   var bd=sheet('الكتب التسعة','نفس كتب الحديث الستة وزيادة · تتحمّل وتشتغل من غير نت');
-  bd.appendChild(elt('div','mp2-note','الكتب بتيجي من مصدر مفتوح (fawazahmed0/hadith-api، ملك عام). كل كتاب بيتحمّل لوحده ويقعد على الجهاز، وتقدر تحذفه وقت ما تحب.'));
+  bd.appendChild(elt('div','mp2-note','الكتب التسعة كلها موجودة: البخاري، مسلم، أبو داود، الترمذي، النسائي، ابن ماجه، مالك، أحمد، الدارمي. النصوص من sunnah.com عبر مجموعة بيانات مفتوحة (hadith-json). كل كتاب بيتحمّل لوحده ويقعد على الجهاز، وتقدر تحذفه وقت ما تحب.'));
   var box=elt('div','');
   bd.appendChild(box);
   BOOKS.forEach(function(b){ box.appendChild(bookRow(b)); });
@@ -230,14 +235,14 @@ function bookRow(b){
   r.appendChild(acts);
   function paint(){
     acts.innerHTML='';
-    kvGet('book:'+b.id).then(function(rec){
+    kvGet('book2:'+b.id).then(function(rec){
       if(rec){
         var tg=elt('span','mp2-tag on','محفوظ أوفلاين'); acts.appendChild(tg);
         acts.appendChild(btn('فتح','',function(){ openBook(b); }));
-        acts.appendChild(btn('حذف','dl',function(){ kvDel('book:'+b.id).then(function(){ paint(); }); }));
+        acts.appendChild(btn('حذف','dl',function(){ kvDel('book2:'+b.id).then(function(){ paint(); }); }));
         sm.textContent=mb(b.size)+' · '+ar((rec.hadiths||[]).length)+' حديث';
-      } else if(JOBS['book:'+b.id]){
-        acts.appendChild(btn('إيقاف','gh',function(){ dlStop('book:'+b.id); setTimeout(paint,300); }));
+      } else if(JOBS['book2:'+b.id]){
+        acts.appendChild(btn('إيقاف','gh',function(){ dlStop('book2:'+b.id); setTimeout(paint,300); }));
         bar.style.display='block';
       } else {
         acts.appendChild(btn('تحميل','',function(){ startBook(b, paint, sm, bar); }));
@@ -251,13 +256,18 @@ function bookRow(b){
 function startBook(b, paint, sm, bar){
   bar.style.display='block';
   var i=bar.querySelector('i');
-  var k='book:'+b.id;
-  dlResumable(k, CDN+'ara-'+b.id+'.min.json', function(got,total){
+  var k='book2:'+b.id;
+  dlResumable(k, CDN+b.id+'.json', function(got,total){
+    if(total&&got>total) total=0;
     var pct=total?Math.min(100,got/total*100):0;
     i.style.width=pct+'%';
     sm.textContent=mb(got)+(total?' من '+mb(total):'')+' · '+ar(Math.round(pct))+'٪';
   }).then(function(obj){
-    var rec={meta:obj.metadata||{}, hadiths:obj.hadiths||[], ts:Date.now(), size:b.size};
+    var chs={};
+    (obj.chapters||[]).forEach(function(c){ if(c.arabic) chs[c.id]=c.arabic; });
+    var hs=obj.hadiths||[];
+    for(var i=0;i<hs.length;i++){ var h=hs[i]; h.n=(h.idInBook!=null?h.idInBook:h.id); h.c=h.chapterId; h.t=h.arabic||''; delete h.arabic; delete h.english; delete h.bookId; delete h.idInBook; delete h.chapterId; }
+    var rec={title:(obj.metadata&&obj.metadata.arabic&&obj.metadata.arabic.title)||b.name, chapters:chs, hadiths:hs, ts:Date.now(), size:b.size};
     bar.style.display='none';
     return kvSet(k,rec).then(function(){ paint(); });
   }).catch(function(e){
@@ -269,31 +279,30 @@ function startBook(b, paint, sm, bar){
 function openBook(b){
   var bd=sheet(b.name,'');
   bd.innerHTML='<div class="mp2-empty">بيتفتح…</div>';
-  kvGet('book:'+b.id).then(function(rec){
+  kvGet('book2:'+b.id).then(function(rec){
     if(!rec){ bd.innerHTML='<div class="mp2-empty">الكتاب مش محفوظ</div>'; return; }
     bd.innerHTML='';
-    var hs=rec.hadiths||[];
-    var secs=rec.meta&&rec.meta.sections?rec.meta.sections:null;
+    var hs=rec.hadiths||[], chs=rec.chapters||{};
     var tools=elt('div','mp2-hd2');
     var inp=elt('input','mp2-in'); inp.type='search'; inp.placeholder='دوّر في '+esc(b.name)+'…';
     tools.appendChild(inp);
-    var secsAr=false;
-    if(secs){ for(var sk in secs){ if(secs[sk] && !/[A-Za-z]/.test(secs[sk])) { secsAr=true; break; } } }
-    if(secs && secsAr){
-      var sel=elt('select','mp2-sel');
-      sel.appendChild(elt('option','','كل الأبواب'));
-      Object.keys(secs).forEach(function(k){ if(secs[k]) sel.appendChild(elt('option','',''+esc(secs[k]))).value=k; });
+    var sel=null;
+    var chIds=Object.keys(chs);
+    if(chIds.length){
+      sel=elt('select','mp2-sel');
+      var o0=elt('option','','كل الأبواب'); o0.value=''; sel.appendChild(o0);
+      chIds.forEach(function(k){ var o=elt('option','',esc(chs[k])); o.value=k; sel.appendChild(o); });
       tools.appendChild(sel);
     }
     bd.appendChild(tools);
     var list=elt('div',''); bd.appendChild(list);
-    var shown=0, filtered=hs;
+    var shown=0, filtered=hs, lastCh=null;
     function renderMore(){
       var slice=filtered.slice(shown, shown+30);
       slice.forEach(function(h){
+        if(h.c!==lastCh && chs[h.c]){ lastCh=h.c; list.appendChild(elt('div','mp2-chap',esc(chs[h.c]))); }
         var d=elt('div','mp2-hd-item');
-        var n=h.hadithnumber!=null?h.hadithnumber:'';
-        d.innerHTML='<span class="n">'+esc(ar(n))+'</span>'+esc(h.text||'');
+        d.innerHTML='<span class="n">'+esc(ar(h.n))+'</span>'+esc(h.t);
         list.appendChild(d);
       });
       shown+=slice.length;
@@ -302,12 +311,20 @@ function openBook(b){
         list.appendChild(more);
       } else if(!filtered.length){ list.appendChild(elt('div','mp2-empty','مفيش نتائج')); }
     }
-    inp.oninput=function(){
-      var q=inp.value.trim();
-      list.innerHTML=''; shown=0;
-      filtered=q?hs.filter(function(h){ return (h.text||'').indexOf(q)>=0 || String(h.hadithnumber)===q; }):hs;
+    function apply(){
+      var raw=inp.value.trim(), q=norm(raw);
+      var ch=sel?sel.value:'';
+      list.innerHTML=''; shown=0; lastCh=null;
+      filtered=!q&&!ch?hs:hs.filter(function(h){
+        if(ch && String(h.c)!==ch) return false;
+        if(!q) return true;
+        return norm(h.t).indexOf(q)>=0 || String(h.n)===q;
+      });
       renderMore();
-    };
+    }
+    var dT=null;
+    inp.oninput=function(){ clearTimeout(dT); dT=setTimeout(apply,140); };
+    if(sel) sel.onchange=apply;
     renderMore();
   });
 }
@@ -448,7 +465,7 @@ function recScreen(){
     var box=elt('div',''); bd.appendChild(box);
     function paint(q){
       box.innerHTML='';
-      var f=list.filter(function(x){ return !q || (x.name||'').indexOf(q)>=0; });
+      var f=list.filter(function(x){ return !q || norm(x.name||'').indexOf(q)>=0; });
       if(!f.length){ box.appendChild(elt('div','mp2-empty','مفيش قارئ بالاسم دا')); return; }
       f.slice(0,80).forEach(function(x){
         var r=elt('div','mp2-row');
@@ -461,7 +478,7 @@ function recScreen(){
       });
       if(f.length>80) box.appendChild(elt('div','mp2-note','فيه '+ar(f.length-80)+' قارئ كمان، اكتب الاسم في البحث.'));
     }
-    inp.oninput=function(){ paint(inp.value.trim()); };
+    inp.oninput=function(){ paint(norm(inp.value.trim())); };
     paint('');
   }).catch(function(){ bd.innerHTML='<div class="mp2-empty">محتاج نت أول مرة عشان تجيب لستة القُرّاء</div>'; });
 }
