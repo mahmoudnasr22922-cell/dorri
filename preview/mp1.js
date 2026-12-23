@@ -1554,7 +1554,19 @@ function mountH2(){
   }
   /* رجّع آخر صفحة */
   var want=store(K_H2,'1');
-  if(want==='2'){ if(!window.__dorriView||window.__dorriView==='home') showH2(true,true); }
+  if(want==='2'){
+    /* إعادة محاولة: التطبيق ممكن يتأخر في أول تحميل، فالصفحة التانية تفتح لوحدها */
+    var bootTries=0;
+    var bootTimer=setInterval(function(){
+      bootTries++;
+      var view=window.__dorriView;
+      if(view&&view!=='home'){ clearInterval(bootTimer); return; }
+      var pad=document.querySelector('.amal-pad');
+      var ready=!!(h2.el&&pad&&document.querySelector('.amal-main'));
+      if(ready){ clearInterval(bootTimer); if(!h2Active()){ try{ showH2(true,true); }catch(e){} } return; }
+      if(bootTries>60){ clearInterval(bootTimer); }
+    },250);
+  }
   setInterval(function(){
     var m2=document.querySelector('.amal-main'); if(!m2) return;
     if(h2.el&&!h2.el.parentNode){ m2.style.position='relative'; m2.appendChild(h2.el); if(h2Active()) h2.el.style.display='block'; }
