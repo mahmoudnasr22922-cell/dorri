@@ -813,21 +813,20 @@ function PCT(){ return PCTSVG; }
 var NUM=function(s){ return '<span style="font-size:1.5em;font-weight:800;letter-spacing:0;line-height:1">'+s+'</span>'; };
   var h='';
   /* الكارت الكبير */
-  h+='<div style="position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#eefaf6 0%,#e5f7f0 58%,#dff4ec 100%);border:1px solid #d5f0e6;box-shadow:0 10px 26px #0173381f">'
+  h+='<div style="position:relative;border-radius:24px;overflow:hidden;min-height:250px;background:linear-gradient(180deg,#eefaf6 0%,#e5f7f0 58%,#dff4ec 100%);border:1px solid #d5f0e6;box-shadow:0 10px 26px #0173381f">'
    +'<div style="padding-bottom:78%"></div>'
-   +'<div style="position:absolute;left:0;right:0;top:0;inset:0;background:'+KH_PHOTO+';background-size:100% auto;background-position:center top;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.94) 60%,rgba(0,0,0,.62) 76%,rgba(0,0,0,.28) 88%,transparent 97%);mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.94) 60%,rgba(0,0,0,.62) 76%,rgba(0,0,0,.28) 88%,transparent 97%)"></div>'
-   +'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(238,250,246,0) 30%,rgba(238,250,246,.22) 48%,rgba(238,250,246,.58) 68%,rgba(238,250,246,.7) 84%,#eefaf6 96%)"></div>'
-   +'<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:0 16px 14px">'
+   +'<div style="position:absolute;inset:0;background:'+KH_PHOTO+';background-size:cover;background-position:center center;background-repeat:no-repeat"></div>'
+   +'<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:0 16px 22px">'
    +'<div style="position:relative;height:60px;display:flex;align-items:center;padding-top:2px">'
    +'<button type="button" data-kp-p2="1" aria-label="الصفحة التانية" style="border:0;background:none;padding:0;margin:0;line-height:1;color:#0b3a29;display:grid;place-items:center;opacity:.9;text-shadow:0 1px 8px #ffffffdd"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>'
    +'<span style="position:absolute;left:50%;transform:translateX(-50%);font-size:16px;font-weight:600;letter-spacing:.2px;color:#0b3a29;text-shadow:0 1px 8px #ffffffdd">دُرّي</span>'
    +'<span style="margin-inline-start:auto;font-size:16px;font-weight:700;color:#0b3a29;opacity:.9;letter-spacing:1px;text-shadow:0 1px 8px #ffffffdd">\u2026</span>'
    +'</div>'
    +'<div style="margin-top:auto;text-align:right">'
-   +'<b style="display:block;font-size:46px;line-height:1.02;font-weight:800;color:#017338;letter-spacing:0;margin:0 0 8px;'+KH_NUM+'">'+NUM(ar(pct))+NUM(PCT())+'</b>'
-   +'<div style="height:6px;width:34%;margin:0 0 10px auto;border-radius:6px;background:#cfe9df;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(pct,1)+'%;border-radius:6px;background:#017338"></i></div>'
-   +(virtual?'<b style="display:block;font-size:18px;font-weight:800;color:#0b3a29;'+KH_NUM+'">لسه ما بدأتش</b>':'<b style="display:block;font-size:18px;font-weight:800;color:#0b3a29;'+KH_NUM+'">بقي '+NUM(ar(left))+' يوم</b>')
-   +'<b style="display:block;font-size:12px;font-weight:600;color:#4f7a6b;margin-top:3px;'+KH_NUM+'">متقدم '+NUM(ar(pages))+' صفحة</b>'
+   +'<b style="display:block;font-size:46px;line-height:1.02;font-weight:800;color:#017338;letter-spacing:0;margin:0 0 12px;text-shadow:0 0 9px #ffffff,0 0 3px #ffffffdd,0 1px 1px #ffffffbb;'+KH_NUM+'">'+NUM(ar(pct))+NUM(PCT())+'</b>'
+   +'<div style="height:6px;width:34%;margin:0 0 13px auto;border-radius:6px;background:rgba(255,255,255,.62);box-shadow:0 1px 3px #0b3a2922;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(pct,1)+'%;border-radius:6px;background:#017338"></i></div>'
+   +(virtual?'<b style="display:block;font-size:18px;font-weight:800;line-height:1.25;margin:0;color:#0b3a29;text-shadow:0 0 9px #ffffff,0 0 3px #ffffffdd,0 1px 1px #ffffffbb;'+KH_NUM+'">لسه ما بدأتش</b>':'<b style="display:block;font-size:18px;font-weight:800;line-height:1.25;margin:0;color:#0b3a29;text-shadow:0 0 9px #ffffff,0 0 3px #ffffffdd,0 1px 1px #ffffffbb;'+KH_NUM+'">بقي '+NUM(ar(left))+' يوم</b>')
+   +'<b style="display:block;font-size:12.5px;font-weight:700;line-height:1.35;margin:9px 0 0;color:#17453a;text-shadow:0 0 7px #ffffff,0 0 2px #ffffffee;'+KH_NUM+'">متقدم '+NUM(ar(pages))+' صفحة</b>'
    +'</div></div></div>';
   /* إحصائياتي */
   h+='<div style="margin-top:12px;background:#ffffff;border:1px solid #ccf0e4;border-radius:20px;padding:14px">'
