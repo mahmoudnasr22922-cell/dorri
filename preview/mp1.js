@@ -16,6 +16,7 @@ var AR='٠١٢٣٤٥٦٧٨٩';
 function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return AR[+d] }); }
 function en(s){ return String(s==null?'':s).replace(/[٠-٩]/g,function(d){ return d.charCodeAt(0)-1632 }).replace(/[۰-۹]/g,function(d){ return d.charCodeAt(0)-1776 }); }
 var DIAC=/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+function foldAr(s){ return String(s==null?'':s).replace(/[\u0627\u0648\u064A]/g,'\u066D'); }
 function norm(s){ return String(s==null?'':s).replace(DIAC,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/[^\u0621-\u064A0-9 ]/g,'').replace(/\s+/g,' ').trim(); }
 function $(s,r){ return (r||document).querySelector(s); }
 function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
@@ -50,7 +51,7 @@ function buildQ(j){
   for(i=0;i<surahs.length;i++){ Q.names.push(surahs[i].name); Q.txt.push(surahs[i].ayat); Q.cnt.push(surahs[i].ayat.length); }
   var pg=1;
   for(i=0;i<PAGEMAP.length;i++){ pg+=B36.indexOf(PAGEMAP.charAt(i)); Q.page.push(pg); }
-  for(s=0;s<Q.txt.length;s++) for(a=0;a<Q.txt[s].length;a++) Q.flat.push({s:s,a:a,n:norm(Q.txt[s][a])});
+  for(s=0;s<Q.txt.length;s++) for(a=0;a<Q.txt[s].length;a++){ var _n=norm(Q.txt[s][a]); Q.flat.push({s:s,a:a,n:_n,f:foldAr(_n)}); }
   Q.ready=true;
 }
 function loadQ(){
@@ -653,9 +654,16 @@ function drawSearch(){
   if(q.length<2){ box.innerHTML='<p class="mp-note">اكتب حرفين على الأقل. البحث شغّال بدون إنترنت في كل الـ'+ar(6236)+' آية.</p>'; return; }
   var sur=[],i;
   for(i=0;i<Q.names.length;i++){ if(norm(Q.names[i]).indexOf(q)>=0) sur.push(i); }
-  var ay=[],short=q.length<=3;
+  var ay=[],loose=[],short=q.length<=3;
   var re=short?new RegExp('(^| )'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')):null;
-  for(i=0;i<Q.flat.length;i++){ if(short?(re.test(Q.flat[i].n)):(Q.flat[i].n.indexOf(q)>=0)) ay.push(Q.flat[i]); }
+  var qf=q.length>=3?foldAr(q):'';
+  for(i=0;i<Q.flat.length;i++){
+    var e=Q.flat[i];
+    if(short?(re.test(e.n)):(e.n.indexOf(q)>=0)) ay.push(e);
+    else if(qf&&e.f&&e.f.indexOf(qf)>=0) loose.push(e);
+  }
+  var approx=false;
+  if(!ay.length&&loose.length){ ay=loose; approx=true; }
   var h='';
   h+='<div class="mp-cnt"><b>السور</b><i>'+ar(sur.length)+'</i></div>';
   if(!sur.length) h+='<p class="mp-note" style="margin:0 2px 10px">مفيش سورة بالاسم دا.</p>';
@@ -665,6 +673,7 @@ function drawSearch(){
      +'<span class="mp-rt"><b>'+esc(Q.names[s])+'</b><small>'+ar(Q.cnt[s])+' آية · صفحة '+ar(pageOf(s,0))+'</small></span></button>';
   }
   h+='<div class="mp-cnt"><b>الآيات</b><i>'+ar(ay.length)+'</i></div>';
+  if(approx) h+='<p class="mp-note" style="margin:0 2px 10px">مفيش آية بالرسم دا بالظبط — دي أقرب الآيات (الكلمة مكتوبة في المصحف برسم مختلف).</p>';
   if(!ay.length) h+='<p class="mp-note" style="margin:0 2px 10px">مفيش آية فيها الكلمة دي.</p>';
   var lim=Math.min(ay.length,40);
   for(i=0;i<lim;i++){
@@ -1484,7 +1493,7 @@ function h2Build(){
     var body=document.getElementById('mp-h2-body'); if(!body||!body.contains(e.target)) return;
     var pad=document.querySelector('.amal-pad'); if(!pad) return;
     var tgt=h2Follow(pad,h2Path(e.target,body));
-    if(tgt&&tgt!==pad){ e.preventDefault(); e.stopPropagation(); try{ tgt.click(); }catch(err){} }
+    if(tgt&&tgt!==pad){ e.preventDefault(); e.stopPropagation(); try{ tgt.click(); }catch(err){} setTimeout(function(){ try{ h2SyncView(); }catch(err){} },80); }
   };
   h2AyahLoad();
   if(!h2.timer) h2.timer=setInterval(function(){ if(h2Active()) h2Tick(); },1000);
@@ -1528,6 +1537,12 @@ function showH2(on,silent){
   }
 }
 
+function h2SyncView(){
+  var v=window.__dorriView;
+  if(!v) return;
+  if(v!=='home'){ if(h2Active()) showH2(false,true); return; }
+  if(!h2Active()&&store(K_H2,'1')==='2'){ try{ showH2(true,true); }catch(e){} }
+}
 function mountH2(){
   h2CSS();
   var m=document.querySelector('.amal-main');
@@ -1571,11 +1586,21 @@ function mountH2(){
   setInterval(function(){
     var m2=document.querySelector('.amal-main'); if(!m2) return;
     if(h2.el&&!h2.el.parentNode){ m2.style.position='relative'; m2.appendChild(h2.el); if(h2Active()) h2.el.style.display='block'; }
+    try{ h2SyncView(); }catch(e){}
     if(h2Active()){
       var sc=document.querySelector('.amal-scroll'); if(sc&&sc.style.display!=='none') sc.style.display='none';
     }
     /* ملاحظة المواقيت سايبينها زي الأصل في الصفحة الأولى */
-  },1200);
+  },600);
+  if(!h2.navHook){
+    h2.navHook=true;
+    document.addEventListener('click',function(e){
+      var t=e.target; if(!t||!t.closest||!h2Active()) return;
+      if(t.closest('.amal-nav')||t.closest('.amal-mbar')||t.closest('.amal-tile')||t.closest('.amal-prow')||t.closest('.amal-menu')){
+        setTimeout(function(){ try{ h2SyncView(); }catch(err){} },90);
+      }
+    },true);
+  }
 }
 window.__mp1h2={show:showH2,mount:mountH2,build:h2Build,active:h2Active,html:h2HTML};
 
