@@ -819,27 +819,27 @@ function PCT(){ return PCTSVG; }
 var NUM=function(s){ return '<span style="font-size:1.5em;font-weight:800;letter-spacing:0;line-height:1">'+s+'</span>'; };
   var h='';
   /* الكارت الكبير */
-  h+='<div style="position:relative;border-radius:24px;overflow:hidden;min-height:250px;background:linear-gradient(180deg,#eefaf6 0%,#e5f7f0 58%,#dff4ec 100%);border:1px solid #d5f0e6;box-shadow:0 10px 26px #0173381f">'
+  h+='<div style="position:relative;border-radius:24px;overflow:hidden;min-height:250px;background:linear-gradient(180deg,#eefaf6 0%,#e5f7f0 58%,#dff4ec 100%);border:1px solid #d5f0e6;box-shadow:0 10px 26px #4a26141f">'
    +'<div style="padding-bottom:78%"></div>'
    +'<div style="position:absolute;inset:0;background:'+KH_PHOTO+';background-size:cover;background-position:center center;background-repeat:no-repeat"></div>'
    +'<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:0 16px 22px">'
    +'<div style="position:relative;height:60px;display:flex;align-items:center;padding-top:2px">'
-   +'<button type="button" data-kp-p2="1" aria-label="الصفحة التانية" style="border:0;background:none;padding:0;margin:0;line-height:1;color:#0b3a29;display:grid;place-items:center;opacity:.9;text-shadow:0 1px 8px #ffffffdd"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>'
-   +'<span style="position:absolute;left:50%;transform:translateX(-50%);font-size:16px;font-weight:600;letter-spacing:.2px;color:#0b3a29;text-shadow:0 1px 8px #ffffffdd">دُرّي</span>'
-   +'<span style="margin-inline-start:auto;font-size:16px;font-weight:700;color:#0b3a29;opacity:.9;letter-spacing:1px;text-shadow:0 1px 8px #ffffffdd">\u2026</span>'
+   +'<button type="button" data-kp-p2="1" aria-label="الصفحة التانية" style="border:0;background:none;padding:0;margin:0;line-height:1;color:#2d221c;display:grid;place-items:center;opacity:.9;text-shadow:0 1px 8px #ffffffdd"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>'
+   +'<span style="position:absolute;left:50%;transform:translateX(-50%);font-size:16px;font-weight:600;letter-spacing:.2px;color:#2d221c;text-shadow:0 1px 8px #ffffffdd">دُرّي</span>'
+   +'<span style="margin-inline-start:auto;font-size:16px;font-weight:700;color:#2d221c;opacity:.9;letter-spacing:1px;text-shadow:0 1px 8px #ffffffdd">\u2026</span>'
    +'</div>'
    +'<div style="margin-top:auto;text-align:right">'
-   +'<b style="display:block;font-size:46px;line-height:1.02;font-weight:800;color:#017338;letter-spacing:0;margin:0 0 12px;text-shadow:0 0 9px #ffffff,0 0 3px #ffffffdd,0 1px 1px #ffffffbb;'+KH_NUM+'">'+NUM(ar(pct))+NUM(PCT())+'</b>'
-   +'<div style="height:6px;width:34%;margin:0 0 13px auto;border-radius:6px;background:rgba(255,255,255,.62);box-shadow:0 1px 3px #0b3a2922;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(pct,1)+'%;border-radius:6px;background:#017338"></i></div>'
-   +(virtual?'<b style="display:block;font-size:18px;font-weight:800;line-height:1.25;margin:0;color:#0b3a29;text-shadow:0 0 9px #ffffff,0 0 3px #ffffffdd,0 1px 1px #ffffffbb;'+KH_NUM+'">لسه ما بدأتش</b>':'<b style="display:block;font-size:18px;font-weight:800;line-height:1.25;margin:0;color:#0b3a29;text-shadow:0 0 9px #ffffff,0 0 3px #ffffffdd,0 1px 1px #ffffffbb;'+KH_NUM+'">بقي '+NUM(ar(left))+' يوم</b>')
+   +'<b style="display:block;font-size:46px;line-height:1.02;font-weight:800;color:#4a2614;letter-spacing:0;margin:0 0 12px;text-shadow:0 0 9px #ffffff,0 0 3px #ffffffdd,0 1px 1px #ffffffbb;'+KH_NUM+'">'+NUM(ar(pct))+NUM(PCT())+'</b>'
+   +'<div style="height:6px;width:34%;margin:0 0 13px auto;border-radius:6px;background:rgba(255,255,255,.62);box-shadow:0 1px 3px #2d221c22;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(pct,1)+'%;border-radius:6px;background:#4a2614"></i></div>'
+   +(virtual?'<b style="display:block;font-size:18px;font-weight:800;line-height:1.25;margin:0;color:#2d221c;text-shadow:0 0 9px #ffffff,0 0 3px #ffffffdd,0 1px 1px #ffffffbb;'+KH_NUM+'">لسه ما بدأتش</b>':'<b style="display:block;font-size:18px;font-weight:800;line-height:1.25;margin:0;color:#2d221c;text-shadow:0 0 9px #ffffff,0 0 3px #ffffffdd,0 1px 1px #ffffffbb;'+KH_NUM+'">بقي '+NUM(ar(left))+' يوم</b>')
    +'<b style="display:block;font-size:12.5px;font-weight:700;line-height:1.35;margin:9px 0 0;color:#17453a;text-shadow:0 0 7px #ffffff,0 0 2px #ffffffee;'+KH_NUM+'">متقدم '+NUM(ar(pages))+' صفحة</b>'
    +'</div></div></div>';
   /* إحصائياتي */
-  h+='<div style="margin-top:12px;background:#ffffff;border:1px solid #ccf0e4;border-radius:20px;padding:14px">'
+  h+='<div style="margin-top:12px;background:#ffffff;border:1px solid #efe9d6;border-radius:20px;padding:14px">'
    +'<div style="display:flex;align-items:center;gap:10px">'
-   +'<div style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#e8f7f2;color:#017338"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A1.5 1.5 0 014.5 4H10v16H4.5A1.5 1.5 0 013 18.5z"/><path d="M21 5.5A1.5 1.5 0 0019.5 4H14v16h5.5A1.5 1.5 0 0021 18.5z"/></svg></div>'
-   +'<div style="flex:1"><b style="display:block;font-size:14px;color:#0b3a29">إحصائياتي</b><small style="display:block;font-size:11px;color:#5f7a72;margin-top:2px">تقدمك مع القرآن هذا الأسبوع</small></div>'
-   +(streak?'<span style="display:inline-flex;align-items:center;gap:4px;background:#e8f7f2;color:#017338;border-radius:12px;padding:5px 9px;font-size:11.5px;font-weight:800">🔥 '+ar(streak)+'</span>':'')
+   +'<div style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f6efdc;color:#4a2614"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A1.5 1.5 0 014.5 4H10v16H4.5A1.5 1.5 0 013 18.5z"/><path d="M21 5.5A1.5 1.5 0 0019.5 4H14v16h5.5A1.5 1.5 0 0021 18.5z"/></svg></div>'
+   +'<div style="flex:1"><b style="display:block;font-size:14px;color:#2d221c">إحصائياتي</b><small style="display:block;font-size:11px;color:#8a7a66;margin-top:2px">تقدمك مع القرآن هذا الأسبوع</small></div>'
+   +(streak?'<span style="display:inline-flex;align-items:center;gap:4px;background:#f6efdc;color:#4a2614;border-radius:12px;padding:5px 9px;font-size:11.5px;font-weight:800">🔥 '+ar(streak)+'</span>':'')
    +'</div>';
   h+='<div style="display:flex;gap:6px;align-items:flex-start;margin-top:12px;direction:rtl">';
   for(var i=0;i<week.length;i++){
@@ -847,44 +847,44 @@ var NUM=function(s){ return '<span style="font-size:1.5em;font-weight:800;letter
     var pctDay=Math.min(100,Math.round(v/p.daily*100));
     h+='<div style="flex:1;text-align:center">'
      +'<div style="width:34px;height:34px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-size:11px;font-weight:800;'
-     +(isToday?'background:conic-gradient(#017338 '+pctDay+'%,#d3f3e8 0);color:#0b3a29':'background:'+(v?'#017338':'#d3f3e8')+';color:'+(v?'#fff':'#8fb3a6'))
+     +(isToday?'background:conic-gradient(#4a2614 '+pctDay+'%,#e8dfd1 0);color:#2d221c':'background:'+(v?'#4a2614':'#e8dfd1')+';color:'+(v?'#fff':'#a89a86'))
      +'">'+(v?ar(v):'')+'</div>'
-     +'<span style="display:block;font-size:9.5px;color:#5f7a72;margin-top:5px">'+w.name+'</span></div>';
+     +'<span style="display:block;font-size:9.5px;color:#8a7a66;margin-top:5px">'+w.name+'</span></div>';
   }
   h+='</div></div>';
   /* تقدّم الختمة */
-  h+='<div style="margin-top:12px;background:#ffffff;border:1px solid #ccf0e4;border-radius:18px;padding:12px 14px">'
+  h+='<div style="margin-top:12px;background:#ffffff;border:1px solid #efe9d6;border-radius:18px;padding:12px 14px">'
    +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'
-   +'<span style="color:#017338"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span>'
-   +'<b style="font-size:12.5px;color:#0b3a29">تقدّم الختمة</b>'
-   +'<small style="margin-inline-start:auto;font-size:11.5px;color:#5f7a72">اليوم '+ar(dayNo)+' من '+ar(p.days)+'</small>'
-   +'<b style="font-size:12.5px;color:#017338">'+ar(pct)+PCT()+'</b></div>'
-   +'<div style="height:7px;border-radius:6px;background:#d3f3e8;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(pct,1)+'%;background:#017338;border-radius:6px"></i></div></div>';
+   +'<span style="color:#4a2614"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span>'
+   +'<b style="font-size:12.5px;color:#2d221c">تقدّم الختمة</b>'
+   +'<small style="margin-inline-start:auto;font-size:11.5px;color:#8a7a66">اليوم '+ar(dayNo)+' من '+ar(p.days)+'</small>'
+   +'<b style="font-size:12.5px;color:#4a2614">'+ar(pct)+PCT()+'</b></div>'
+   +'<div style="height:7px;border-radius:6px;background:#e8dfd1;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(pct,1)+'%;background:#4a2614;border-radius:6px"></i></div></div>';
   /* التذكير + الخطة */
-  h+='<div style="margin-top:12px;background:#ffffff;border:1px solid #ccf0e4;border-radius:18px;overflow:hidden">'
+  h+='<div style="margin-top:12px;background:#ffffff;border:1px solid #efe9d6;border-radius:18px;overflow:hidden">'
    +'<div style="display:flex;align-items:center;gap:10px;padding:12px 14px">'
-   +'<span style="width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#e8f7f2;color:#017338"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></span>'
-   +'<div style="flex:1"><b style="display:block;font-size:12.5px;color:#0b3a29">التذكير اليومي</b><small style="display:block;font-size:11px;color:#5f7a72;margin-top:2px">'+hm(p.rem.time)+'</small></div>'
-   +'<button type="button" data-kp-rem="1" style="width:46px;height:26px;border-radius:14px;border:0;background:'+(p.rem.on?'#017338':'#d3f3e8')+';position:relative;transition:.2s"><i style="position:absolute;top:3px;'+(p.rem.on?'inset-inline-start:23px':'inset-inline-start:3px')+';width:20px;height:20px;border-radius:50%;background:#fff;display:block"></i></button>'
+   +'<span style="width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#f6efdc;color:#4a2614"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></span>'
+   +'<div style="flex:1"><b style="display:block;font-size:12.5px;color:#2d221c">التذكير اليومي</b><small style="display:block;font-size:11px;color:#8a7a66;margin-top:2px">'+hm(p.rem.time)+'</small></div>'
+   +'<button type="button" data-kp-rem="1" style="width:46px;height:26px;border-radius:14px;border:0;background:'+(p.rem.on?'#4a2614':'#e8dfd1')+';position:relative;transition:.2s"><i style="position:absolute;top:3px;'+(p.rem.on?'inset-inline-start:23px':'inset-inline-start:3px')+';width:20px;height:20px;border-radius:50%;background:#fff;display:block"></i></button>'
    +'</div>';
-  if(p.rem.on) h+='<div style="display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 12px">'+[300,480,960,1200,1260,1320].map(function(m){ return '<button type="button" data-kp-remtime="'+m+'" style="border:1px solid '+(p.rem.time===m?'#017338':'#ccf0e4')+';background:'+(p.rem.time===m?'#017338':'#fff')+';color:'+(p.rem.time===m?'#fff':'#5f7a72')+';border-radius:10px;padding:6px 10px;font-family:inherit;font-size:11px;font-weight:700">'+hm(m)+'</button>'; }).join('')+'</div>';
-  h+='<div style="border-top:1px solid #e8f7f2;display:flex;align-items:center;gap:10px;padding:12px 14px">'
-   +'<span style="width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#e8f7f2;color:#017338"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></span>'
-   +'<div style="flex:1"><b style="display:block;font-size:12.5px;color:#0b3a29">الخطة</b><small style="display:block;font-size:11px;color:#5f7a72;margin-top:2px">كل الأيام ('+ar(p.days)+') · '+ar(p.daily)+' صفحة يوميًا</small></div>'
-   +'<span style="color:#5f7a72;font-size:15px">‹</span></div>';
+  if(p.rem.on) h+='<div style="display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 12px">'+[300,480,960,1200,1260,1320].map(function(m){ return '<button type="button" data-kp-remtime="'+m+'" style="border:1px solid '+(p.rem.time===m?'#4a2614':'#efe9d6')+';background:'+(p.rem.time===m?'#4a2614':'#fff')+';color:'+(p.rem.time===m?'#fff':'#8a7a66')+';border-radius:10px;padding:6px 10px;font-family:inherit;font-size:11px;font-weight:700">'+hm(m)+'</button>'; }).join('')+'</div>';
+  h+='<div style="border-top:1px solid #f6efdc;display:flex;align-items:center;gap:10px;padding:12px 14px">'
+   +'<span style="width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#f6efdc;color:#4a2614"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></span>'
+   +'<div style="flex:1"><b style="display:block;font-size:12.5px;color:#2d221c">الخطة</b><small style="display:block;font-size:11px;color:#8a7a66;margin-top:2px">كل الأيام ('+ar(p.days)+') · '+ar(p.daily)+' صفحة يوميًا</small></div>'
+   +'<span style="color:#8a7a66;font-size:15px">‹</span></div>';
   if(virtual){
-    h+='<div style="border-top:1px solid #e8f7f2;padding:12px 14px">'
-     +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">'+[3,7,15,30,60,90,120,180,240].map(function(d){ return '<button type="button" data-kp-days="'+d+'" style="border:1px solid '+(d===30?'#017338':'#ccf0e4')+';background:'+(d===30?'#017338':'#fff')+';color:'+(d===30?'#fff':'#5f7a72')+';border-radius:10px;padding:6px 10px;font-family:inherit;font-size:11px;font-weight:700">'+ar(d)+' يوم</button>'; }).join('')+'</div>'
+    h+='<div style="border-top:1px solid #f6efdc;padding:12px 14px">'
+     +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">'+[3,7,15,30,60,90,120,180,240].map(function(d){ return '<button type="button" data-kp-days="'+d+'" style="border:1px solid '+(d===30?'#4a2614':'#efe9d6')+';background:'+(d===30?'#4a2614':'#fff')+';color:'+(d===30?'#fff':'#8a7a66')+';border-radius:10px;padding:6px 10px;font-family:inherit;font-size:11px;font-weight:700">'+ar(d)+' يوم</button>'; }).join('')+'</div>'
      +'<div style="display:flex;gap:8px;align-items:center">'
-     +'<input id="mp-kp-daysin" type="number" min="3" max="240" inputmode="numeric" placeholder="٣٠" style="flex:1;min-width:0;border:1px solid #ccf0e4;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14px;background:#fff;color:#0b3a29">'
-     +'<button type="button" data-kp-start="1" style="border:0;border-radius:12px;background:#017338;color:#fff;font-family:inherit;font-size:13px;font-weight:800;padding:11px 18px">ابدأ الخطة</button></div>'
-     +'<small id="mp-kp-out" style="display:block;color:#5f7a72;font-size:11px;margin-top:8px">الورد اليومي: '+ar(Math.ceil(TOTAL_PAGES/30))+' صفحة</small>'
+     +'<input id="mp-kp-daysin" type="number" min="3" max="240" inputmode="numeric" placeholder="٣٠" style="flex:1;min-width:0;border:1px solid #efe9d6;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14px;background:#fff;color:#2d221c">'
+     +'<button type="button" data-kp-start="1" style="border:0;border-radius:12px;background:#4a2614;color:#fff;font-family:inherit;font-size:13px;font-weight:800;padding:11px 18px">ابدأ الخطة</button></div>'
+     +'<small id="mp-kp-out" style="display:block;color:#8a7a66;font-size:11px;margin-top:8px">الورد اليومي: '+ar(Math.ceil(TOTAL_PAGES/30))+' صفحة</small>'
      +'</div>';
   } else {
-    h+='<div style="border-top:1px solid #e8f7f2;padding:10px 14px"><button type="button" data-kp-reset="1" style="border:0;background:none;color:#a33;font-family:inherit;font-size:11.5px;font-weight:700;padding:2px">إعادة ضبط الخطة</button></div>';
+    h+='<div style="border-top:1px solid #f6efdc;padding:10px 14px"><button type="button" data-kp-reset="1" style="border:0;background:none;color:#a33;font-family:inherit;font-size:11.5px;font-weight:700;padding:2px">إعادة ضبط الخطة</button></div>';
   }
   h+='</div>';
-  h+='<small style="display:block;color:#5f7a72;font-size:10.5px;margin:10px 2px 0;line-height:1.7">الخطة محفوظة على جهازك، والتذكير بيظهر جوّه التطبيق لما تفتحه بعد ميعاده.</small>';
+  h+='<small style="display:block;color:#8a7a66;font-size:10.5px;margin:10px 2px 0;line-height:1.7">الخطة محفوظة على جهازك، والتذكير بيظهر جوّه التطبيق لما تفتحه بعد ميعاده.</small>';
   return h;
 }
 function hm(m){ var h=Math.floor(m/60), mm=m%60; var ap=h<12?'ص':'م'; var hh=h%12; if(hh===0) hh=12; return ar(hh)+':'+ar(pad2(mm))+'\u00a0'+ap; }
@@ -1153,9 +1153,9 @@ function prayerCardEl(){
   return a.parentElement||null;
 }
 function thirdInner(t,green){
-  var lab=green?'#5f7a72':'var(--amal-mute,#8a7a66)';
-  var v1=green?'#017338':'var(--amal-gold,#a87f2a)';
-  var v2=green?'#017338':'var(--amal-mid,#8a6a3a)';
+  var lab=green?'#8a7a66':'var(--amal-mute,#8a7a66)';
+  var v1=green?'#4a2614':'var(--amal-gold,#a87f2a)';
+  var v2=green?'#4a2614':'var(--amal-mid,#8a6a3a)';
   return '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;line-height:1.4">'
    +'<span style="font-size:10.5px;font-weight:700;color:'+lab+';white-space:nowrap">بداية الثلث الأخير'
    +'<b style="font-size:12px;font-weight:800;color:'+v1+';margin-inline-start:4px">'+hm(t.third)+'</b></span>'
@@ -1388,30 +1388,30 @@ function h2CSS(){
   if(document.getElementById('mp-h2css')) return;
   var st=document.createElement('style'); st.id='mp-h2css';
   st.textContent=''
-   +'body.mp-p2 .amal-top{background:linear-gradient(180deg,#eaf9f4 0%,#d9f4ea 100%)!important;color:#017338!important;box-shadow:0 1px 0 #ccf0e4!important}'
-   +'body.mp-p2 .amal-top .amal-logo{color:#017338!important}'
-   +'body.mp-p2 .amal-top .amal-badge{background:#ffffff!important;color:#017338!important;box-shadow:0 2px 8px #0173381f!important}'
-   +'body.mp-p2 .amal-top .amal-sub,body.mp-p2 .amal-top small{color:#5f7a72!important}'
+   +'body.mp-p2 .amal-top{background:linear-gradient(180deg,#faf6ea 0%,#f7f1e3 100%)!important;color:#4a2614!important;box-shadow:0 1px 0 #efe9d6!important}'
+   +'body.mp-p2 .amal-top .amal-logo{color:#4a2614!important}'
+   +'body.mp-p2 .amal-top .amal-badge{background:#ffffff!important;color:#4a2614!important;box-shadow:0 2px 8px #4a26141f!important}'
+   +'body.mp-p2 .amal-top .amal-sub,body.mp-p2 .amal-top small{color:#8a7a66!important}'
    +'body.mp-p2 .amal-top *{text-shadow:none!important}'
-   +'body.mp-p2 .amal-nav{background:#fbfdfc!important;border-top:1px solid #d3f3e8!important;box-shadow:0 -6px 18px #0173380d!important}'
-   +'body.mp-p2 .amal-nav button,body.mp-p2 .amal-nav a{color:#8fb3a6!important}'
-   +'body.mp-p2 .amal-nav button.on,body.mp-p2 .amal-nav button[aria-current],body.mp-p2 .amal-nav a.on{color:#017338!important}'
+   +'body.mp-p2 .amal-nav{background:#faf6ea!important;border-top:1px solid #e8dfd1!important;box-shadow:0 -6px 18px #4a26140d!important}'
+   +'body.mp-p2 .amal-nav button,body.mp-p2 .amal-nav a{color:#a89a86!important}'
+   +'body.mp-p2 .amal-nav button.on,body.mp-p2 .amal-nav button[aria-current],body.mp-p2 .amal-nav a.on{color:#4a2614!important}'
    +'#mp-h2{position:absolute;inset:0;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;'
-   +'--amal-paper:#ffffff;--amal-cream:#eefaf5;--amal-soft:#ccf0e4;--amal-green:#017338;--amal-deep:#006f30;--amal-mid:#3f7a68;--amal-gold:#0b6b3a;--amal-ink:#0b3a29;--amal-mute:#6f8f84;'
-   +'background:linear-gradient(180deg,#e8f7f2 0%,#dff5ee 45%,#d0f1e6 100%);padding:16px 14px 96px;'
-   +'font-family:inherit;color:#0b3a29;box-sizing:border-box}'
+   +'--amal-paper:#ffffff;--amal-cream:#faf6ea;--amal-soft:#efe9d6;--amal-green:#4a2614;--amal-deep:#351b0e;--amal-mid:#7c462b;--amal-gold:#a87f2a;--amal-ink:#2d221c;--amal-mute:#8a7a66;'
+   +'background:linear-gradient(180deg,#f6efdc 0%,#f7f1e3 45%,#f3ecdd 100%);padding:16px 14px 96px;'
+   +'font-family:inherit;color:#2d221c;box-sizing:border-box}'
    +'#mp-h2 *{box-sizing:border-box}'
-   +'#mp-h2 .h2c{background:#fff;border:1px solid #ccf0e4;border-radius:22px;box-shadow:0 8px 22px #0173380f}'
-   +'#mp-h2 .h2t{font-size:12.5px;font-weight:800;color:#5f7a72;margin:16px 4px 8px;display:flex;align-items:center;gap:6px}'
-   +'#mp-h2 .h2chip{border:1px solid #d3f3e8;background:#f4fcf8;border-radius:13px;padding:6px 2px;text-align:center;flex:1;min-width:0}'
-   +'#mp-h2 .h2chip.on{background:#017338;border-color:#017338;box-shadow:0 6px 14px #01733833}'
-   +'#mp-h2 .h2chip b{display:block;font-size:9.5px;font-weight:700;color:#5f7a72;white-space:nowrap}'
-   +'#mp-h2 .h2chip.on b{color:#d8f2e6}'
-   +'#mp-h2 .h2chip i{display:block;font-style:normal;font-size:11px;font-weight:800;color:#0b3a29;margin-top:3px;direction:ltr;unicode-bidi:isolate}'
+   +'#mp-h2 .h2c{background:#fff;border:1px solid #efe9d6;border-radius:22px;box-shadow:0 8px 22px #4a26140f}'
+   +'#mp-h2 .h2t{font-size:12.5px;font-weight:800;color:#8a7a66;margin:16px 4px 8px;display:flex;align-items:center;gap:6px}'
+   +'#mp-h2 .h2chip{border:1px solid #e8dfd1;background:#fdf8ec;border-radius:13px;padding:6px 2px;text-align:center;flex:1;min-width:0}'
+   +'#mp-h2 .h2chip.on{background:#4a2614;border-color:#4a2614;box-shadow:0 6px 14px #4a261433}'
+   +'#mp-h2 .h2chip b{display:block;font-size:9.5px;font-weight:700;color:#8a7a66;white-space:nowrap}'
+   +'#mp-h2 .h2chip.on b{color:#f0e4c8}'
+   +'#mp-h2 .h2chip i{display:block;font-style:normal;font-size:11px;font-weight:800;color:#2d221c;margin-top:3px;direction:ltr;unicode-bidi:isolate}'
    +'#mp-h2 .h2chip.on i{color:#fff}'
    +'#mp-h2 .h2cir{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;padding:2px 0 4px}'
-   +'#mp-h2 .h2cir button{width:100%;aspect-ratio:1/1;border-radius:50%;border:0;font-family:inherit;font-size:9.8px;font-weight:800;color:#0b3a29;line-height:1.1;'
-   +'background:linear-gradient(150deg,#7dc4ab 0%,#92cfb4 55%,#b1dbc7 100%);box-shadow:0 6px 14px #0173381f,inset 0 0 0 2px #ffffff88}'
+   +'#mp-h2 .h2cir button{width:100%;aspect-ratio:1/1;border-radius:50%;border:0;font-family:inherit;font-size:9.8px;font-weight:800;color:#2d221c;line-height:1.1;'
+   +'background:linear-gradient(150deg,#c9a227 0%,#d9ae52 55%,#efe0c0 100%);box-shadow:0 6px 14px #4a26141f,inset 0 0 0 2px #ffffff88}'
    +'#mp-h2 .h2cir button:active{transform:scale(.96)}';
   document.head.appendChild(st);
 }
@@ -1454,7 +1454,7 @@ function h2HTML(){
 function h2Clone(){
   var body=document.getElementById('mp-h2-body'); if(!body) return;
   var pad=document.querySelector('.amal-pad');
-  if(!pad){ body.innerHTML='<div style="padding:20px;text-align:center;color:#5f7a72">جارٍ التحميل…</div>'; return; }
+  if(!pad){ body.innerHTML='<div style="padding:20px;text-align:center;color:#8a7a66">جارٍ التحميل…</div>'; return; }
   body.innerHTML=pad.innerHTML;
   var ids=body.querySelectorAll('[id]');
   for(var i=0;i<ids.length;i++) ids[i].removeAttribute('id');
