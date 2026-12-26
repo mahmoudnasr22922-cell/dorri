@@ -3015,4 +3015,252 @@ window.__adhanExtra=[
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',kick); else kick();
 })();
 </script>
+<style id="bk-css">
+#bk{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483603;background:#f7f2e9;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 34px;padding-top:env(safe-area-inset-top,0px);direction:rtl;font-family:Cairo,system-ui,sans-serif;color:#241d16;touch-action:pan-y}
+#bk.on{display:block}
+#bk .bk-top{position:relative;background:#f7f2e9;padding:14px 14px 8px;border-bottom:1px solid #e6dccb}
+#bk .bk-top h3{margin:0;font-size:18px}
+#bk .bk-x{position:fixed;left:12px;top:10px;z-index:2147483647;background:#fff;border:1px solid #d9cdb8;border-radius:50%;width:40px;height:40px;min-width:40px;font-size:20px;font-weight:700;line-height:38px;text-align:center;color:#3b2a16;box-shadow:0 1px 4px rgba(0,0,0,.14);padding:0}
+#bk .bk-body{padding:12px 14px 24px}
+#bk .bk-p{font-size:14px;line-height:1.9;margin:0 0 12px;color:#4a3d2c}
+#bk .bk-card{display:block;width:100%;box-sizing:border-box;text-align:right;background:#fff;border:1px solid #e8dfd1;border-radius:14px;padding:14px;margin:0 0 10px;font:inherit;color:#241d16}
+#bk .bk-card:active{background:#fbf6ec}
+#bk .bk-card b{display:block;font-size:15px;font-weight:700;margin-bottom:4px}
+#bk .bk-card small{display:block;font-size:12.5px;color:#6b5c48;line-height:1.75}
+#bk .bk-mini{display:flex;gap:8px;margin:0 0 14px}
+#bk .bk-mini button{flex:1;background:#fff;border:1px solid #d9cdb8;border-radius:12px;padding:10px;font:inherit;font-size:13px;font-weight:700;color:#1f6b4a}
+#bk .bk-info{background:#fff;border:1px dashed #ddd0b8;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.9;color:#5b4a34;margin:0 0 12px}
+#bk .bk-info span{display:block}
+#bk .bk-note{background:#f2ead9;border:1px solid #e3d6bd;border-radius:12px;padding:11px 12px;font-size:12.5px;line-height:1.85;color:#5b4a34;margin:0 0 12px}
+#bk .bk-msg{font-size:13px;line-height:1.8;border-radius:12px;padding:10px 12px;margin:0 0 12px;display:none}
+#bk .bk-msg.on{display:block}
+#bk .bk-msg.ok{background:#e8f3ec;border:1px solid #b9d8c4;color:#1f5c3c}
+#bk .bk-msg.warn{background:#fdf1e2;border:1px solid #eccfa4;color:#7a4a12}
+#bk .bk-txt{width:100%;box-sizing:border-box;min-height:110px;border:1px solid #d9cdb8;border-radius:12px;padding:10px;font-family:ui-monospace,Menlo,monospace;font-size:11px;direction:ltr;background:#fff;color:#241d16;margin:0 0 8px}
+#bk .bk-confirm{background:#fff;border:1px solid #e8dfd1;border-radius:14px;padding:14px;margin:0 0 12px;display:none}
+#bk .bk-confirm.on{display:block}
+#bk .bk-confirm p{margin:0 0 10px;font-size:13.5px;line-height:1.85}
+#bk .bk-confirm .row{display:flex;gap:8px}
+#bk .bk-confirm .row button{flex:1;border-radius:12px;padding:11px;font:inherit;font-size:14px;font-weight:700;border:1px solid #d9cdb8;background:#fff;color:#3b2a16}
+#bk .bk-confirm .row button.go{background:#1f6b4a;border-color:#1f6b4a;color:#fff}
+#bk .bk-hide{display:none}
+#bk .bk-link{background:none;border:0;padding:6px 0;font:inherit;font-size:12.5px;font-weight:700;color:#8a6a3a;text-decoration:underline}
+</style>
+<script id="bk-js">
+(function(){
+  if(window.__dorriBackup) return; window.__dorriBackup=1;
+  var LAST='dorri.backup.at', REST='dorri.backup.restored', PREV='dorri.backup.prev';
+  function $(id){ return document.getElementById(id); }
+  function ar(n){ try{ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }catch(e){ return String(n); } }
+  function skipKey(k){ return !k || k.indexOf('dorri.backup.')===0; }
+  function collect(){ var d={},i,k; try{ for(i=0;i<localStorage.length;i++){ k=localStorage.key(i); if(skipKey(k)) continue; d[k]=localStorage.getItem(k); } }catch(e){} return d; }
+  function stamp(){ var d=new Date(); function p(n){ return (n<10?'0':'')+n; } return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+  function arDate(iso){ if(!iso) return ''; try{ var d=new Date(iso); if(isNaN(d.getTime())) return ''; return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})+' — '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
+  function isApk(){ try{ return !!window.DorriNative || /appassets\.local$/.test(location.hostname); }catch(e){ return false; } }
+  function count(d){ var n=0,k; for(k in d) if(!skipKey(k)) n++; return n; }
+  function say(t,kind){ var m=$('bk-msg'); if(!m) return; m.className='bk-msg on '+(kind||''); m.textContent=t; }
+  function clearSay(){ var m=$('bk-msg'); if(m) m.className='bk-msg'; }
+
+  function payload(){ var d=collect(); return {app:'dorri',kind:'backup',v:1,at:new Date().toISOString(),count:count(d),data:d}; }
+
+  function info(){
+    var box=$('bk-info'); if(!box) return;
+    var n=count(collect()), a='', b='';
+    try{ a=localStorage.getItem(LAST)||''; }catch(e){}
+    try{ b=localStorage.getItem(REST)||''; }catch(e){}
+    var html='<span>النشاط المحفوظ على الجهاز: <b>'+ar(n)+'</b> حاجة</span>';
+    if(a) html+='<span>آخر تصدير: '+arDate(a)+'</span>';
+    if(b) html+='<span>آخر استيراد: '+arDate(b)+'</span>';
+    box.innerHTML=html;
+    var u=$('bk-undo'); if(u) u.className=(function(){ try{ return localStorage.getItem(PREV)?'bk-link':'bk-link bk-hide'; }catch(e){ return 'bk-link bk-hide'; } })();
+  }
+
+  function showTxt(txt,note){
+    var w=$('bk-txtwrap'); if(!w) return;
+    w.classList.remove('bk-hide');
+    var t=$('bk-txt'); if(t) t.value=txt||'';
+    var nt=$('bk-txtnote'); if(nt) nt.textContent=note||'';
+  }
+  function copyTxt(){
+    var t=$('bk-txt'); if(!t||!t.value) return;
+    function fallback(){ try{ t.focus(); t.select(); if(document.execCommand('copy')) say('اتنسخ — احفظه في الملاحظات أو ابعت لنفسك على تليجرام.','ok'); else say('علّم على النص وانسخه بإيدك.','warn'); }catch(e){ say('علّم على النص وانسخه بإيدك.','warn'); } }
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t.value).then(function(){ say('اتنسخ — احفظه في الملاحظات أو ابعت لنفسك على تليجرام.','ok'); },fallback); return; } }catch(e){}
+    fallback();
+  }
+
+  function doExport(){
+    clearSay();
+    var p=payload();
+    if(!p.count){ say('مفيش نشاط محفوظ على الجهاز لحد الآن.','warn'); return; }
+    try{ localStorage.setItem(LAST,p.at); }catch(e){}
+    var txt=JSON.stringify(p), name='dorri-backup-'+stamp()+'.json';
+    info();
+    if(window.DorriNative && typeof window.DorriNative.saveBackup==='function'){
+      try{
+        window.DorriNative.saveBackup(name,txt);
+        say('اختار مكان حفظ الملف من الشاشة اللي فتحت.','');
+        return;
+      }catch(e){}
+    }
+    var ua=''; try{ ua=navigator.userAgent||''; }catch(e){}
+    var file=null;
+    try{ if(window.File) file=new File([txt],name,{type:'application/json'}); }catch(e){}
+    if(file && navigator.canShare && /iPhone|iPad|iPod/.test(ua)){
+      try{ if(navigator.canShare({files:[file]})){ navigator.share({files:[file],title:'نسخة دُرّي الاحتياطية'}).then(function(){ say('النسخة ('+ar(p.count)+' حاجة) اتجهزت — اختار «حفظ في الملفات».','ok'); },function(){ showTxt(txt,'لو المشاركة اتلغت، انسخ النص ده واحفظه.'); }); return; } }catch(e){}
+    }
+    if(!isApk()){
+      try{
+        var blob=new Blob([txt],{type:'application/json'}), url=URL.createObjectURL(blob);
+        var a=document.createElement('a'); a.href=url; a.download=name; a.rel='noopener';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} },5000);
+        say('النسخة ('+ar(p.count)+' حاجة) اتحفظت في ملف '+name+'.','ok');
+        return;
+      }catch(e){}
+    }
+    showTxt(txt,'مفيش مكان أحفظ فيه ملف على الجهاز ده. انسخ النص ده واحفظه في الملاحظات أو ابعت لنفسك على تليجرام، ولما ترجّع التطبيق اضغط «لصق نسخة».');
+    say('انسخ النص اللي تحت واحفظه بره التطبيق.','warn');
+  }
+
+  function parseTxt(txt){
+    var o; try{ o=JSON.parse(txt); }catch(e){ return {err:'الكلام ده مش نسخة صالحة من دُرّي.'}; }
+    if(!o||typeof o!=='object'||Array.isArray(o)) return {err:'الكلام ده مش نسخة صالحة من دُرّي.'};
+    var data=null, at='';
+    if(o.app==='dorri'&&o.data&&typeof o.data==='object'){ data=o.data; at=o.at||''; }
+    else if(o.data&&typeof o.data==='object'){ data=o.data; at=o.at||''; }
+    else { data=o; }
+    var clean={},k,n=0;
+    for(k in data){ if(skipKey(k)) continue; if(typeof data[k]==='string'){ clean[k]=data[k]; n++; } }
+    if(!n) return {err:'الملف مفيهوش أي نشاط.'};
+    if(n>5000) return {err:'الملف كبير بشكل غريب — مش هي نسخة دُرّي.'};
+    return {data:clean, at:at, count:n};
+  }
+
+  function stage(txt){
+    clearSay();
+    var r=parseTxt(txt);
+    if(r.err){ say(r.err,'warn'); return; }
+    var c=$('bk-confirm');
+    if(c){
+      $('bk-confirm-txt').innerHTML='الملف فيه <b>'+ar(r.count)+'</b> حاجة'+(r.at?(' من '+arDate(r.at)):'')+'.<br>لو استوردته، النشاط اللي على الجهاز دلوقتي هيتستبدل بيه (وتقدر ترجّعه بعدها من «تراجع»).';
+      c.classList.add('on');
+      try{ c.scrollIntoView({block:'center',behavior:'smooth'}); }catch(x){}
+    }
+    pending=r;
+  }
+  var pending=null;
+
+  function applyImport(){
+    if(!pending) return;
+    var cur=collect(), k, n=count(cur);
+    if(n){ try{ localStorage.setItem(PREV,JSON.stringify({at:new Date().toISOString(),data:cur})); }catch(e){} }
+    for(k in cur){ try{ localStorage.removeItem(k); }catch(e){} }
+    for(k in pending.data){ try{ localStorage.setItem(k,pending.data[k]); }catch(e){} }
+    try{ localStorage.setItem(REST,new Date().toISOString()); }catch(e){}
+    say('تم — '+ar(pending.count)+' حاجة رجعت. جاري إعادة تشغيل التطبيق…','ok');
+    pending=null;
+    setTimeout(function(){ try{ location.reload(); }catch(e){} },1000);
+  }
+
+  function undo(){
+    var raw=null; try{ raw=JSON.parse(localStorage.getItem(PREV)||'null'); }catch(e){}
+    if(!raw||!raw.data){ say('مفيش حاجة أرجعها.','warn'); return; }
+    var cur=collect(),k;
+    for(k in cur){ try{ localStorage.removeItem(k); }catch(e){} }
+    for(k in raw.data){ try{ localStorage.setItem(k,raw.data[k]); }catch(e){} }
+    try{ localStorage.removeItem(PREV); }catch(e){}
+    say('رجّعت اللي كان قبل الاستيراد. جاري إعادة التشغيل…','ok');
+    setTimeout(function(){ try{ location.reload(); }catch(e){} },1000);
+  }
+
+  function readFile(f){
+    if(!f) return;
+    try{
+      var r=new FileReader();
+      r.onload=function(){ stage(String(r.result||'')); };
+      r.onerror=function(){ say('مش قادر أقرا الملف ده.','warn'); };
+      r.readAsText(f);
+    }catch(e){ say('مش قادر أقرا الملف ده.','warn'); }
+  }
+
+  function build(){
+    if($('bk')) return;
+    var d=document.createElement('div');
+    d.id='bk';
+    d.innerHTML=''+
+     '<div class="bk-top"><button class="bk-x" id="bk-x" aria-label="إغلاق">✕</button><h3>النسخة الاحتياطية</h3></div>'+
+     '<div class="bk-body">'+
+      '<p class="bk-p">لو مسحت التطبيق أو غيّرت الموبايل، تقدر ترجّع كل نشاطك: الموضع اللي وقفت فيه في الورد، الختمة، المفضلة، السبحة، الأذكار والإعدادات.</p>'+
+      '<button type="button" class="bk-card" id="bk-exp"><b>تصدير نسخة</b><small>بيتحفظ ملف صغير فيه نشاطك كله — احفظه في التنزيلات أو ابعت لنفسك على تليجرام.</small></button>'+
+      '<button type="button" class="bk-card" id="bk-imp"><b>استيراد نسخة</b><small>اختار الملف اللي صدّرته، وكل حاجة ترجع زي ما كانت.</small></button>'+
+      '<div class="bk-mini"><button type="button" id="bk-paste">لصق نسخة</button><button type="button" id="bk-copy">نسخ النص</button></div>'+
+      '<div class="bk-info" id="bk-info"></div>'+
+      '<button type="button" class="bk-link bk-hide" id="bk-undo">تراجع عن آخر استيراد</button>'+
+      '<div class="bk-msg" id="bk-msg"></div>'+
+      '<div class="bk-confirm" id="bk-confirm"><p id="bk-confirm-txt"></p><div class="row"><button type="button" class="go" id="bk-do">استيراد</button><button type="button" id="bk-no">إلغاء</button></div></div>'+
+      '<div id="bk-txtwrap" class="bk-hide"><div class="bk-note" id="bk-txtnote"></div><textarea class="bk-txt" id="bk-txt" spellcheck="false"></textarea><div class="bk-mini"><button type="button" id="bk-copy2">نسخ النص</button><button type="button" id="bk-use">استيراد النص ده</button></div></div>'+
+      '<div class="bk-note">النسخة بتشمل نشاطك بس. صفحات المصحف المحمّلة والأصوات بتتحمّل تاني لوحدها لما تفتح التطبيق.<br>وعلى أندرويد جوجل بيرجّع بيانات التطبيق لوحده لما تنزّله تاني على نفس حساب جوجل، بس مش مضمون — النسخة اليدوية هي الأمان.</div>'+
+      '<input type="file" id="bk-file" accept=".json,application/json,text/plain,application/octet-stream" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />'+
+     '</div>';
+    document.body.appendChild(d);
+    $('bk-x').addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); close(); },true);
+    $('bk-exp').addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); doExport(); },true);
+    $('bk-copy').addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); var p=payload(); if(!p.count){ say('مفيش نشاط محفوظ على الجهاز لحد الآن.','warn'); return; } showTxt(JSON.stringify(p),'انسخ النص ده واحفظه بره التطبيق (ملاحظات أو تليجرام).'); },true);
+    $('bk-copy2').addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); copyTxt(); },true);
+    $('bk-use').addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); var t=$('bk-txt'); if(t) stage(t.value||''); },true);
+    $('bk-imp').addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      if(window.DorriNative && typeof window.DorriNative.pickBackup==='function'){
+        try{ window.DorriNative.pickBackup(); return; }catch(x){}
+      }
+      var f=$('bk-file'); if(f){ try{ f.value=''; f.click(); }catch(x){} }
+    },true);
+    $('bk-paste').addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); var w=$('bk-txtwrap'); if(!w) return; w.classList.remove('bk-hide'); var t=$('bk-txt'); if(t){ t.value=''; try{t.focus();}catch(x){} } var n=$('bk-txtnote'); if(n) n.textContent='الصق النسخة هنا (اللي نسختها من التطبيق قبل كده) وبعدين اضغط «استيراد النص ده».'; },true);
+    $('bk-file').addEventListener('change',function(){ readFile(this.files&&this.files[0]); },true);
+    $('bk-do').addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); applyImport(); },true);
+    $('bk-no').addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); pending=null; var c=$('bk-confirm'); if(c) c.classList.remove('on'); },true);
+    $('bk-undo').addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); undo(); },true);
+  }
+
+  var prevBack=null;
+  function wrapBack(){ try{ if(window.__dorriBack!==wrap){ prevBack=window.__dorriBack; window.__dorriBack=wrap; } }catch(e){} }
+  function wrap(){ close(); }
+  function open(){
+    build(); var e=$('bk'); if(!e) return;
+    e.classList.add('on'); try{ e.scrollTop=0; }catch(x){}
+    clearSay(); info(); wrapBack();
+  }
+  function close(){
+    var e=$('bk'); if(e) e.classList.remove('on');
+    try{ if(window.__dorriBack===wrap){ window.__dorriBack=prevBack; } }catch(x){}
+  }
+  function isOpen(){ var e=$('bk'); return !!(e&&e.classList.contains('on')); }
+  window.__dorriBackupOpen=open;
+  window.__dorriBackupClose=close;
+  window.__dorriImportBackupText=function(txt){ build(); open(); stage(String(txt||'')); };
+  window.__dorriBackupSaved=function(where){ var n=count(collect()); say('النسخة ('+ar(n)+' حاجة) اتحفظت'+(where?(' — '+where):'')+'.','ok'); info(); };
+  window.__dorriBackupCancelled=function(){ say('الحفظ اتلغى. لو تحب، استخدم «نسخ النص».','warn'); };
+
+  var obs=null;
+  function row(){
+    var list=document.querySelector('#set .set-list');
+    if(!list||document.getElementById('set-bk')) return;
+    var b=document.createElement('button');
+    b.type='button'; b.className='set-row'; b.id='set-bk';
+    b.innerHTML='<span>النسخة الاحتياطية</span><b>›</b>';
+    b.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      var s=document.getElementById('set'); if(s) s.classList.remove('on');
+      open();
+    },true);
+    list.appendChild(b);
+    try{ if(obs){ obs.disconnect(); obs=null; } }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',row); else row();
+  var t=null;
+  function kick(){ if(t) return; t=setTimeout(function(){ t=null; row(); },800); }
+  try{ obs=new MutationObserver(kick); obs.observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
+</script>
+
 </body></html>
