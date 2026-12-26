@@ -3125,13 +3125,14 @@ window.__adhanExtra=[
   function parseTxt(txt){
     var o; try{ o=JSON.parse(txt); }catch(e){ return {err:'الكلام ده مش نسخة صالحة من دُرّي.'}; }
     if(!o||typeof o!=='object'||Array.isArray(o)) return {err:'الكلام ده مش نسخة صالحة من دُرّي.'};
-    var data=null, at='';
-    if(o.app==='dorri'&&o.data&&typeof o.data==='object'){ data=o.data; at=o.at||''; }
+    var data=null, at='', strict=(o.app==='dorri');
+    if(strict&&o.data&&typeof o.data==='object'){ data=o.data; at=o.at||''; }
     else if(o.data&&typeof o.data==='object'){ data=o.data; at=o.at||''; }
     else { data=o; }
     var clean={},k,n=0;
     for(k in data){ if(skipKey(k)) continue; if(typeof data[k]==='string'){ clean[k]=data[k]; n++; } }
     if(!n) return {err:'الملف مفيهوش أي نشاط.'};
+    if(!strict){ var ok=false; for(k in clean){ if(/^(amal|dorri)[._-]/i.test(k)){ ok=true; break; } } if(!ok) return {err:'الملف ده مش نسخة من دُرّي.'}; }
     if(n>5000) return {err:'الملف كبير بشكل غريب — مش هي نسخة دُرّي.'};
     return {data:clean, at:at, count:n};
   }
