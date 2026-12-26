@@ -1,0 +1,39 @@
+name: apk159-publish
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: join parts
+        run: |
+          cat apk159-p00 apk159-p01 apk159-p02 apk159-p03 apk159-p04 apk159-p05 apk159-p06 apk159-p07 apk159-p08 apk159-p09 apk159-p10 apk159-p11 apk159-p12 apk159-p13 apk159-p14 apk159-p15 apk159-p16 apk159-p17 apk159-p18 apk159-p19 apk159-p20 apk159-p21 apk159-p22 apk159-p23 apk159-p24 apk159-p25 apk159-p26 apk159-p27 apk159-p28 apk159-p29 > dorri.apk
+          ls -l dorri.apk
+          echo "c6d5223b16c3d37d4d6a9af316a49fefe6e4158c2e50f5a2dc68c259a50ed784  dorri.apk" | sha256sum -c -
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > notes.md <<'NOTES'
+          دُرّي 159
+          - ملفات البيانات (الصحابة، القصص، السيرة، الراديو، البودكاست، نص القرآن، كلمات القرآن، القرآن) بقت جوّه التطبيق — ده سبب إن شيت الصحابة والبودكاست كانوا فاضيين على أندرويد
+          - الأذان بقى بيتشغّل بـMediaPlayer على صوت المنبه، والإشعار بقى ساكت
+          - أذان محمود ورفعت ومصطفى إسماعيل والمنشاوي وعبد الباسط بيشتغلوا (كانوا بيتقصّوا على ٥ أصوات فيشتغل أذان مكة)
+          - قنوات إشعار الأذان بقت adhan_v2_0..5، والقنوات القديمة بتتمسح
+          - فحص إذن الإشعارات قبل الإرسال
+          - safe area للشيتات، ولودر لملفات البيانات الناقصة، والرجوع/السحب
+          - علامة الربع ۞ من جدول ٢٤٠ ربع، وخط السجدة
+          NOTES
+          gh release create v159 --target main --title "دُرّي 159" --notes-file notes.md ./dorri.apk#dorri.apk
+      - name: cleanup
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git rm -q apk159-p0* apk159-p1* apk159-p2* apk159.yml || true
+          git commit -m "cleanup apk159 chunks" || true
+          git push || true
