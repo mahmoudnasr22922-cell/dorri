@@ -1,0 +1,35 @@
+name: apk160-publish
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: join parts
+        run: |
+          cat apk160-p00 apk160-p01 apk160-p02 apk160-p03 apk160-p04 apk160-p05 apk160-p06 apk160-p07 apk160-p08 apk160-p09 apk160-p10 apk160-p11 apk160-p12 apk160-p13 apk160-p14 apk160-p15 apk160-p16 apk160-p17 apk160-p18 apk160-p19 apk160-p20 apk160-p21 apk160-p22 apk160-p23 apk160-p24 apk160-p25 apk160-p26 apk160-p27 apk160-p28 apk160-p29 > dorri.apk
+          ls -l dorri.apk
+          echo "a9a9a652acdec301275c6654dc74067f1a17f21d2ccdad46a7976eea03237335  dorri.apk" | sha256sum -c -
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > notes.md <<'NOTES'
+          دُرّي 160
+          - النسخ الاحتياطي بقى شغال: allowBackup=true + قواعد نسخ تشمل بيانات الـWebView (النشاط كله) وتستثني الكاش والـIndexedDB عشان الكوتة
+          - شاشة «النسخة الاحتياطية» في الإعدادات: تصدير نسخة لملف، استيراد، نسخ/لصق نص، وتراجع عن آخر استيراد
+          - شاشة الاستيراد بترفض أي ملف JSON مش نسخة دُرّي برسالة واضحة
+          NOTES
+          gh release create v160 --target main --title "دُرّي 160" --notes-file notes.md ./dorri.apk#dorri.apk
+      - name: cleanup
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git rm -q apk160-p0* apk160-p1* apk160-p2* .github/workflows/apk160.yml || true
+          git commit -m "cleanup apk160 chunks" || true
+          git push || true
