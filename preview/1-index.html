@@ -61,7 +61,7 @@
 .tad-head{padding-top:calc(15px + env(safe-area-inset-top,0px)) !important}
 </style>
 
-  <script type="module" crossorigin src="./2-index-fix155.js"></script>
+  <script type="module" crossorigin src="./2-index-fix156.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Zr95css.css">
 <style>
 #dw{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;direction:rtl;touch-action:pan-y;font-family:Cairo,"Noto Naskh Arabic",system-ui,sans-serif;transition:background .3s}
@@ -3264,4 +3264,13 @@ window.__adhanExtra=[
 })();
 </script>
 
+
+<style data-fix="157">
+/* v157: شريط أنواع الأذكار يغطي النص اللي بيمرق تحته، وأرقام الآيات جوه نص الأذكار */
+.amal-setbar{background:#fbf6ea!important;isolation:isolate;z-index:30!important;transform:translateZ(0);box-shadow:0 8px 14px -10px #4a261455}
+.amal-setbar::before{content:"";position:absolute;left:-24px;right:-24px;top:-80px;bottom:0;background:#fbf6ea;z-index:-1}
+.amal-setbar .amal-chips{-webkit-mask-image:none!important;mask-image:none!important}
+.amal-scroll{scroll-padding-top:150px}
+.amal-dua p .amal-ayn{display:inline-flex!important;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;margin:0 .18em;padding:0 .2em;border-radius:50%;border:1.5px solid #b8935a;background:#f7efdc;color:#8a5a1e!important;font-size:.58em!important;font-weight:800!important;line-height:1;vertical-align:.22em;font-family:Cairo,system-ui,sans-serif!important;box-sizing:border-box}
+</style>
 </body></html>
